@@ -69,7 +69,7 @@ button.srch{display:flex;align-items:center;gap:8px;text-align:left;color:var(--
 .bn>.ico{position:absolute;right:38px;top:16px;transform:rotate(8deg);pointer-events:none}
 .bn>em{position:absolute;right:10px;bottom:9px;font:500 10px/18px var(--f);color:#fff;background:rgba(34,37,45,.5);padding:0 7px;border-radius:9px;letter-spacing:0;pointer-events:none}
 .bn .dec{position:absolute;right:0;top:0;height:100%;width:150px;pointer-events:none}
-.pet{position:absolute;right:30px;top:4px;width:88px;height:88px}
+.pet{position:absolute;right:46px;top:0;width:92px;height:92px}
 .pet svg{width:100%;height:100%;display:block;overflow:visible}
 .bod{transform-origin:100px 178px;animation:breathe 3.6s ease-in-out infinite}
 .eye{transform-origin:100px 104px;animation:blink 4.8s infinite}
@@ -514,6 +514,50 @@ main{padding-bottom:calc(var(--bot) + 150px)}
 .pop .fab svg{transition:rotate .36s cubic-bezier(.3,1.8,.5,1)}.pop .fab:active{transform:scale(.92)}.pop .fab:active svg{rotate:90deg}
 .pop .sw.hit .sa{font-size:14px;background:var(--main);color:var(--on)}.pop .sa{transition:font-size .2s cubic-bezier(.3,2,.5,1),background .15s,color .15s}
 @media (min-width:960px){.pop .tl:hover i{transform:translateY(-2px)}.fun .fab.min{padding:0 17px 0 13px;gap:4px}.fun .fab.min .fx{max-width:40px;opacity:1}}
+/* 글자를 치는 동안에는 흐림 효과를 쉬게 해요 */
+.typing .tabs{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}
+</style>
+<style data-skin="mint pop cloud friends" media="not all">
+/* v32 : 모든 디자인에서 함께 쓰는 반응 */
+.pop .tl,.pop .crc button{transition:translate .36s cubic-bezier(.3,1.7,.5,1)}
+.pop .bn,.pop .gl button{transition:transform .36s cubic-bezier(.3,1.7,.5,1)}
+.pop #pet{touch-action:pan-y;-webkit-touch-callout:none}
+.pop .ck i{transition:transform .3s cubic-bezier(.3,2,.5,1),background .15s,border-color .15s}.pop .ck:active i{transform:scale(.76)}
+.pop .sd svg{transition:transform .26s cubic-bezier(.3,2,.5,1)}.pop .sw.full .sd svg{transform:scale(1.3) rotate(-14deg)}
+.pop .mnav button svg{transition:transform .3s cubic-bezier(.3,2,.5,1)}.pop .mnav [data-v="1"]:active svg{transform:translateX(5px)}.pop .mnav [data-v="-1"]:active svg{transform:translateX(-5px)}
+.pop .go svg:last-child,.pop .mr svg{transition:transform .3s cubic-bezier(.3,2,.5,1)}.pop .go:active svg:last-child,.pop .mr:active svg{transform:translateX(5px)}
+.pop .dz svg{transition:transform .34s cubic-bezier(.3,1.9,.5,1)}.pop .dz:active svg{transform:scale(.94)}
+</style>
+<style data-skin="pop cloud friends" media="not all">
+.ghost0{position:fixed;z-index:4;pointer-events:none;margin:0!important;overflow:hidden;background:#fff}
+.fun .push .body,.fun .push .ht,.fun .pull .body,.fun .pull .ht,.fun .push .pet,.fun .pull .pet{animation:none}
+.fun .tl:active{transform:none}
+.fun .tl i,.fun .tc,.fun .gl .ico,.fun .btn,.fun .qb,.fun .hp,.fun .chips button,.fun .qt button,.fun .fq button,.fun .co button,.fun .sts button,.fun .th span,.fun .fab{transition:transform .2s ease-out,background-color .18s,color .18s}
+.fun .tl:active i,.fun .tl:active .tc,.fun .th:active span{transform:scale(.94)}
+.fun .btn:active,.fun .qb:active,.fun .hp:active,.fun .chips button:active,.fun .qt button:active,.fun .fq button:active,.fun .co button:active,.fun .sts button:active{transform:scale(.97)}
+.pop .tl i,.pop .tc,.pop .btn,.pop .qb,.pop .hp,.pop .fab,.pop .chips button,.pop .qt button,.pop .fq button,.pop .co button,.pop .sts button,.pop .th span,.pop .tabs button svg,.pop .menu svg,.pop .back svg{transition:transform .34s cubic-bezier(.3,1.9,.5,1),background-color .18s,color .18s}
+.pop .tl:active i,.pop .tl:active .tc,.pop .th:active span{transform:scale(.88)}.pop .qb:active,.pop .hp:active,.pop .menu:active svg,.pop .back:active svg,.pop .tabs button:active svg{transform:scale(.84)}
+.pop .btn:active,.pop .chips button:active,.pop .qt button:active,.pop .fq button:active,.pop .co button:active,.pop .sts button:active{transform:scale(.94)}
+.pop .fab svg{transition:rotate .36s cubic-bezier(.3,1.8,.5,1)}.pop .fab:active{transform:scale(.92)}.pop .fab:active svg{rotate:90deg}
+.pop .sw.hit .sa{font-size:16px}.pop .sa{transition:font-size .2s cubic-bezier(.3,2,.5,1),background .15s,color .15s}
+.fun .tabs button,.fun .seg button{position:relative;isolation:isolate}
+.fun .tabs button[aria-current=page]::before,.fun .seg button[aria-pressed=true]::after{content:"";position:absolute;z-index:-1;transform-origin:0 50%}
+</style>
+<style data-skin="pop" media="not all">
+.fun .tabs button[aria-current=page]::before{left:50%;margin-left:-13px;top:-1px;width:26px;height:3px;border-radius:0 0 3px 3px;background:var(--main)}
+.fun .seg button[aria-pressed=true]{border-color:transparent}.fun .seg button[aria-pressed=true]::after{left:0;right:0;bottom:-2px;height:2px;background:var(--ink)}
+</style>
+<style data-skin="cloud" media="not all">
+.fun .tabs button[aria-current=page] svg{background:none}.fun .tabs button[aria-current=page]::before{left:50%;margin-left:-21px;top:6px;width:42px;height:28px;border-radius:14px;background:var(--main-bg)}
+</style>
+<style data-skin="friends" media="not all">
+.fun .tabs button[aria-current=page]::before{left:50%;margin-left:-22px;top:5px;width:44px;height:30px;border-radius:15px;background:var(--main-bg)}
+</style>
+<style data-skin="cloud friends" media="not all">
+.fun .seg button[aria-pressed=true]{background:none}.fun .seg button[aria-pressed=true]::after{inset:0;border-radius:22px;background:var(--main)}
+</style>
+<style data-skin="friends" media="not all">
+.fun .seg button[aria-pressed=true]::after{background:var(--mint)}
 </style>
 <style data-skin="cloud" media="not all">
 :root{--s14:13px;--bg:#fbfaff;--card:#fff;--ink:#4a4580;--sub:#7672a0;--line:#f1eefb;--fill:#f6f3fe;--chip:#eeeafc;--dark:#5b5596;
@@ -1237,6 +1281,14 @@ main{padding-bottom:80px}
 @media (min-width:960px){.dzs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .dz{text-align:center;font-size:var(--s14);color:var(--sub);min-width:0}.dz svg{display:block;width:100%;border-radius:16px;margin-bottom:8px;box-shadow:0 0 0 1px var(--line)}
 .dz b{display:block;font-size:15px;color:var(--ink)}.dz[aria-pressed=true] svg{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--acc)}
+/* 어느 디자인에서나 쓰는 것 : 메뉴 순서 바꾸기 */
+.og{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 2px;margin:12px -6px 14px;position:relative}
+.ot{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 0 7px;border-radius:16px;font-size:12px;line-height:1.3;white-space:nowrap;color:var(--ink);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab;position:relative;min-width:0}
+.ot .ico{pointer-events:none}.ot[aria-pressed=true]{background:var(--main-bg)}
+.ot.lift{z-index:3;background:var(--card,#fff);box-shadow:0 8px 22px rgba(30,30,60,.2);cursor:grabbing}
+.ob{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.ob .btn{min-height:44px}.ob .btn:disabled{opacity:.4}
+.odr{display:block;width:100%;padding:14px 0;text-align:center}
+.tl,.crc button,.gl button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 </style>
 <script>
 /* 마지막에 고른 디자인으로 바로 열기 */
@@ -1321,6 +1373,10 @@ let R={
  sync:{n:'기기 연결'},jobset:{n:'외주 설정'},fixed:{n:'고정 지출',k:'fixed',i:'money'},find:{n:'찾기'},set:{n:'앱 관리'},backup:{n:'백업'},trash:{n:'최근 삭제'}
 };
 let PINS=['cal','todo','rec','events','jobs','todos','habits','plants','memo','idea','links','money','weights','periods'];
+/* 메뉴 순서 : 내가 정한 순서(S.meta.order)대로 늘어놓아요. 정하지 않았으면 원래 순서 그대로 */
+let MENU=['events','cal','todos','jobs','habits','plants','memo','idea','links','money','fixed','weights','periods','backup','set'];
+let ord=l=>{let o=S&&S.meta.order;if(!Array.isArray(o)||!o.length)return l;let n=k=>{let i=o.indexOf(k);return i<0?99:i};return [...l].sort((a,b)=>n(a)-n(b))};
+let ordG=g=>{let o=S&&S.meta.order;if(!Array.isArray(o)||!o.length)return g;let n=x=>Math.min(...x[1].map(k=>{let i=o.indexOf(k);return i<0?99:i}));return g.map(([a,l])=>[a,ord(l)]).sort((a,b)=>n(a)-n(b))};
 let mid=()=>(Array.isArray(S.meta.tabs)?S.meta.tabs:['cal','todo','rec']).filter(r=>PINS.includes(r)).slice(0,4);
 let tabsNow=()=>['all','today',...mid()];
 let start=()=>['all','today','cal'].includes(S.meta.start)?S.meta.start:'all';
@@ -1390,7 +1446,7 @@ let ICON={
 };
 ICON.clock=ICON.events;ICON.notes=ICON.memo;
 DEFS=DEFS.replace('</defs>','<linearGradient id="iV" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#d3c6ff"/><stop offset="1" stop-color="#a792f3"/></linearGradient><linearGradient id="iP" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#ffcfe2"/><stop offset="1" stop-color="#f792ba"/></linearGradient><linearGradient id="iM" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#bdf0dc"/><stop offset="1" stop-color="#72cfae"/></linearGradient><linearGradient id="iO" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#ffdcb8"/><stop offset="1" stop-color="#f9ae78"/></linearGradient><linearGradient id="iY" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff0b3"/><stop offset="1" stop-color="#fbcf63"/></linearGradient><linearGradient id="iB" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#cde5ff"/><stop offset="1" stop-color="#88b9f5"/></linearGradient><linearGradient id="iW" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ece6ff"/></linearGradient></defs>');
-let icon=(k,s=40)=>`<svg class="ico" width="${s=s>29&&s<37?30:s===64?40:s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true">${ICON[k]}</svg>`;
+let icon=(k,s=40)=>`<svg class="ico" data-i="${k}" width="${s=s>29&&s<37?30:s===64?40:s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true">${ICON[k]}</svg>`;
 let LOBE=[...Array(10)].map((_,i)=>{let a=(i*36-90)*Math.PI/180;return `<circle cx="${(100+60*Math.cos(a)).toFixed(1)}" cy="${(100+58*Math.sin(a)).toFixed(1)}" r="23" fill="url(#gL)"/>`}).join('');
 let FACE={
  open:'<g class="eye"><ellipse cx="79" cy="98" rx="6" ry="8" fill="#43301f"/><ellipse cx="121" cy="98" rx="6" ry="8" fill="#43301f"/><circle cx="81" cy="94.5" r="2.3" fill="#fff"/><circle cx="123" cy="94.5" r="2.3" fill="#fff"/></g>',
@@ -1416,7 +1472,7 @@ let STC={'대기':['var(--ink)','#fff'],'진행':['var(--job-o)','var(--job-s)']
 let tile=r=>{let k=r==='cal'?r:R[r].i;return `<button class="tl" data-a="go" data-r="${r}"><i class="c-${HUE[r]}">${icon(k,40)}</i><b>${R[r].n}</b><span class="ts">${TILE[r]()}</span></button>`;}
 let leftToday=()=>{let t=now();return S.todos.filter(x=>show('todos')&&!x.done&&(!x.date||x.date<=t)).length+S.habits.filter(x=>show('habits')&&habitOn(x,t)&&!habitDone(x,t)).length};
 let banner=()=>{let n=leftToday(),hr=new Date().getHours();return `<div class="bn"><svg class="cl" viewBox="0 0 150 80" aria-hidden="true">${CLOUD1}</svg><button class="bt" data-a="go" data-r="today"><b>${n?`챙길 일 ${n}개`:'오늘은 여유로워요'}</b>오늘 화면 보러 가기</button><button class="pet" id="pet" data-a="poke" aria-label="하루 콕 누르기">${haru(hr>=22||hr<5?'sleep':'hi')}</button></div>`};
-let home=()=>hero(hello(),md(now()))+`<div class="hs"><button class="srch lead1" data-a="go" data-r="find">${SVG(LENS,20)}모든 기록에서 찾기</button><button class="hp" data-a="paste" aria-label="복사한 링크 저장">${SVG(R.links.p,22)}</button></div>${banner()}`+[['내 메뉴',['events','cal','todos','jobs','habits','plants','memo','idea','links','money','weights','periods']]].map(([n,l])=>`<section class="menus"><h2>${n}</h2><div class="g3">${l.map(tile).join('')}</div></section>`).join('');
+let home=()=>hero(hello(),md(now()))+`<div class="hs"><button class="srch lead1" data-a="go" data-r="find">${SVG(LENS,20)}모든 기록에서 찾기</button><button class="hp" data-a="paste" aria-label="복사한 링크 저장">${SVG(R.links.p,22)}</button></div>${banner()}`+ordG([['내 메뉴',['events','cal','todos','jobs','habits','plants','memo','idea','links','money','weights','periods']]]).map(([n,l])=>`<section class="menus"><h2>${n}</h2><div class="g3">${l.map(tile).join('')}</div></section>`).join('');
 let legend=()=>`</div><div class="chips lg">${[['event','일정'],['job','외주'],['todo','할 일'],['period','생리 주기'],['hol','공휴일'],['water','물 주기']].map(([k,n])=>`<button data-a="hide" data-k="${k}" aria-pressed="${!U.hide[k]}"><i style="background:${k==='water'?'#9fd0ff':k==='hol'?'var(--hol)':`var(--${k}-s)`}"></i>${n}</button>`).join('')}</div>`;
 let evs=e=>e.g?`color:var(--${e.c})`:`background:var(--${e.c}-s);color:var(--${e.c}-o)`;
 let more1={stamp:DONE,fqi:'',title:' $1요일',tilt:()=>'',tag:'background:var(--main-bg);color:var(--main-ink)',line:['var(--acc)',3,'var(--acc)'],conf:['#ffe08f','#a8e6cf','#ffb8d4','#b9c2fa','#cfc3fc'],
@@ -1468,7 +1524,7 @@ let ICON={
  idea:'<path d="M24 4a15 15 0 0 0-9 27c1.5 1 2 2.5 2 4h14c0-1.5.5-3 2-4A15 15 0 0 0 24 4z" fill="url(#gF)"/><path d="M19 22l5 4 5-4M24 26v9" fill="none" stroke="#f58f1f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="17" y="35" width="14" height="8" rx="4" fill="url(#gB)"/>',
  can:'<path d="M31 20c12-5 14 16 0 15" fill="none" stroke="#35b7b4" stroke-width="4.5"/><path d="M14 27L3 15" stroke="#7ee0db" stroke-width="6" stroke-linecap="round"/><rect x="12" y="16" width="22" height="25" rx="7" fill="url(#gM)"/><circle cx="2" cy="24" r="2.2" fill="#fff"/><circle cx="-3" cy="31" r="2.2" fill="#fff"/>'
 };
-let icon=(k,s=40)=>`<svg class="ico" width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true">${ICON[k]}</svg>`;
+let icon=(k,s=40)=>`<svg class="ico" data-i="${k}" width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true">${ICON[k]}</svg>`;
 let LOBE=[...Array(10)].map((_,i)=>{let a=(i*36-90)*Math.PI/180;return `<circle cx="${(100+60*Math.cos(a)).toFixed(1)}" cy="${(100+58*Math.sin(a)).toFixed(1)}" r="23" fill="url(#gL)"/>`}).join('');
 let FACE={
  open:'<g class="eye"><ellipse cx="79" cy="98" rx="6" ry="8" fill="#43301f"/><ellipse cx="121" cy="98" rx="6" ry="8" fill="#43301f"/><circle cx="81" cy="94.5" r="2.3" fill="#fff"/><circle cx="123" cy="94.5" r="2.3" fill="#fff"/></g>',
@@ -1516,7 +1572,7 @@ let bar=c=>`<i class="bar" style="background:var(--${c})"></i>`;
 let STC={'대기':['#4c4e59','#e6e8ef'],'진행':['#99490a','#ffdcb8'],'수정':['#3443c9','#dde2ff'],'완료':['#0a6a4a','#c5f0df']};
 let tile=r=>{let [c,p,f,a]=CAST[r],t=now();if(r==='todos'&&S.todos.length&&S.todos.every(x=>x.done))f='star';
   return `<button class="tl" data-a="go" data-r="${r}"><span class="tc" style="background:${c}">${haru('hold',p,f,a)}</span><b>${R[r].n}</b><span class="ts">${TILE[r]()}</span></button>`};
-let home=()=>hero('전체 메뉴',hello(),new Date().getHours()>=22||new Date().getHours()<5?'sleep':'hi')+`<div class="hs"><button class="srch lead1" data-a="go" data-r="find">${SVG(LENS,20)}모든 기록에서 찾기</button><button class="hp" data-a="paste" aria-label="복사한 링크 저장">${SVG(R.links.p,24)}</button></div>`+[['일정과 할 일',['events','cal','jobs','todos','habits','plants']],['기록',['memo','idea','links']],['나',['money','weights','periods']]].map(([n,l])=>`<h2 class="gh">${n}</h2><div class="g3">${l.map(tile).join('')}</div>`).join('');
+let home=()=>hero('전체 메뉴',hello(),new Date().getHours()>=22||new Date().getHours()<5?'sleep':'hi')+`<div class="hs"><button class="srch lead1" data-a="go" data-r="find">${SVG(LENS,20)}모든 기록에서 찾기</button><button class="hp" data-a="paste" aria-label="복사한 링크 저장">${SVG(R.links.p,24)}</button></div>`+ordG([['일정과 할 일',['events','cal','jobs','todos','habits','plants']],['기록',['memo','idea','links']],['나',['money','weights','periods']]]).map(([n,l])=>`<h2 class="gh">${n}</h2><div class="g3">${l.map(tile).join('')}</div>`).join('');
 let legend=()=>`</div><div class="chips">${[['event','일정'],['job','외주'],['todo','할 일'],['period','생리 주기'],['hol','공휴일'],['water','물 주기']].map(([k,n])=>`<button data-a="hide" data-k="${k}" aria-pressed="${!U.hide[k]}" style="${U.hide[k]?'background:var(--chip);color:var(--sub)':`background:${k==='hol'?'#ffe3e3':k==='water'?'#dcf1ff':`var(--${k}-bg)`};color:${k==='water'?'#17609c':`var(--${k})`}`}">${n}</button>`).join('')}</div>`;
 let evs=e=>`background:var(--${e.c}-bg);color:var(--${e.c})`;
 let more1={stamp:SUN,fqi:SUN,title:' <br>$1요일',tilt:i=>`transform:rotate(${(i*7)%5*5-10}deg)`,tag:'background:#fff0cc;color:#8a5200',line:['#ffb93a',4,'#f58f1f'],conf:['#ffb93a','#7ee0db','#ff86a9','#fff','#8fa0ff'],
@@ -1570,7 +1626,7 @@ Object.defineProperty(ICON,'cal',{get:()=>`<rect x="5" y="8" width="38" height="
 ICON.clock=ICON.events;ICON.notes=ICON.memo;
 let GR=(id,a,b)=>`<linearGradient id="${id}" x1=".1" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 let DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${GR('iV','#b08cff','#6c38ee')}${GR('iP','#ff9fc4','#f8488a')}${GR('iG','#55dd94','#12a765')}${GR('iB','#86ccff','#2f8cf2')}${GR('iO','#ffbd6e','#ff7d2b')}${GR('iY','#ffe680','#ffbc1c')}${GR('iS','#c3cbd9','#8792a6')}${GR('hF','#fff6d8','#ffe59a')}${GR('hL','#ffd765','#ffab2e')}</defs></svg>`;
-let icon=(k,s=40)=>`<svg class="ico" width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true">${ICON[k]}</svg>`;
+let icon=(k,s=40)=>`<svg class="ico" data-i="${k}" width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true">${ICON[k]}</svg>`;
 /* 속을 채운 한 색 아이콘 : 아래 메뉴와 옆 메뉴 */
 let CUT=p=>`<g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</g>`;
 let FI={
@@ -1592,14 +1648,9 @@ let FI={
  periods:'<path d="M12 20.500C5.500 16.500 2.500 13 2.500 9A5 5 0 0 1 12 7a5 5 0 0 1 9.500 2c0 4-3 7.500-9.500 11.500z"/>'
 };
 let fi=k=>`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${FI[k]}</svg>`;
-/* 하루 : 첫 화면 배너에만 나와요. mood 는 hi 인사, sleep 밤 */
-let LOBE=[...Array(9)].map((_,i)=>{let a=(i*40-90)*Math.PI/180;return `<circle cx="${(100+58*Math.cos(a)).toFixed(1)}" cy="${(92+56*Math.sin(a)).toFixed(1)}" r="25" fill="url(#hL)"/>`}).join('');
-function haru(mood){
-  let zz=mood==='sleep',eye=zz?'<path d="M66 102q8 8 16 0M118 102q8 8 16 0" fill="none" stroke="#4a3322" stroke-width="5" stroke-linecap="round"/>':'<g class="eye"><circle cx="75" cy="101" r="6.500" fill="#4a3322"/><circle cx="125" cy="101" r="6.500" fill="#4a3322"/><circle cx="77.300" cy="98.500" r="2.200" fill="#fff"/><circle cx="127.300" cy="98.500" r="2.200" fill="#fff"/></g>';
-  let mouth=zz?'<ellipse cx="100" cy="113" rx="4" ry="5" fill="#9a3b3b"/>':'<path d="M91 108h18c0 14-18 14-18 0z" fill="#9a3b3b"/>';
-  /* 한 손에는 체크 목록, 한 손은 인사 */
-  return `<svg viewBox="0 0 200 200" aria-hidden="true"><g class="bod"><path d="M64 140h72l6 62H58z" fill="url(#iV)"/>${LOBE}<circle cx="100" cy="94" r="54" fill="url(#hF)"/><ellipse cx="62" cy="114" rx="9" ry="6" fill="#ff8fb0" opacity=".75"/><ellipse cx="138" cy="114" rx="9" ry="6" fill="#ff8fb0" opacity=".75"/>${eye}${mouth}<g class="${zz?'':'wave'}"><circle cx="160" cy="${zz?166:140}" r="14" fill="url(#hF)" stroke="#ffc65a" stroke-width="2"/></g><g transform="rotate(-8 66 168)"><rect x="34" y="136" width="58" height="66" rx="9" fill="#fff"/><rect x="50" y="129" width="26" height="13" rx="5" fill="#f8488a"/><path d="M45 158l4 4 7-8M45 178l4 4 7-8" fill="none" stroke="#12a765" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 158h18M64 178h13" stroke="#d3d8e2" stroke-width="5" stroke-linecap="round"/></g><circle cx="92" cy="172" r="12" fill="url(#hF)" stroke="#ffc65a" stroke-width="2"/></g></svg>`;
-}
+/* 하루 : 첫 화면 배너에만 나와요. '하루 친구들' 디자인의 동그란 하루를 그대로 써요. mood 는 hi 인사, sleep 밤 */
+let FR=SKIN.friends(),haru=mood=>mood==='sleep'?FR.haru('sleep'):FR.haru('hold','todos','big');
+DEFS+=FR.DEFS.replace('position:absolute','position:absolute;--g1:#c9b3ff;--g2:#8f62f5;--g3:#5a2fd0');
 let DONE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" style="fill:var(--ok)"/><path d="M7.300 12.400l3.200 3.200 6.200-7" fill="none" stroke="#fff" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 let DROP=`<svg viewBox="0 0 48 48" aria-hidden="true">${ICON.drop}</svg>`;
 let empty=(t,k)=>`<div class="card"><p class="empty">${k?icon(k,34):''}${t}</p></div>`;
@@ -1620,15 +1671,15 @@ let banner=()=>{
   if(j)b('green','jobs',`다음 외주 ${dday2(j)}`,esc(jobName(j)),'jobs');
   if(m)b('violet','money',`${+now().slice(5,7)}월에 쓴 돈`,won(m),'money');
   return `<div class="bns">${l.map(([c,r,s,t,i],k)=>`<div class="bn c-${c}">${DEC}<button class="bt" data-a="go" data-r="${r}">${s}<b>${t}</b></button>${i?icon(i,58):`<button class="pet" id="pet" data-a="poke" aria-label="하루 콕 누르기">${haru(hr>=22||hr<5?'sleep':'hi')}</button>`}${l.length>1?`<em>${k+1}/${l.length}</em>`:''}</div>`).join('')}</div>`};
-let glance=()=>`<div class="gl">${['habits','plants','money','weights','periods','memo','links'].map(r=>`<button class="c-${HUE[r]}" data-a="go" data-r="${r}">${R[r].n}<b>${TILE[r]()}</b>${icon(R[r].i,30)}</button>`).join('')}</div>`;
+let glance=()=>`<div class="gl">${ord(['habits','plants','money','weights','periods','memo','links']).map(r=>`<button class="c-${HUE[r]}" data-a="go" data-r="${r}">${R[r].n}<b>${TILE[r]()}</b>${icon(R[r].i,30)}</button>`).join('')}</div>`;
 let moreBtn=r=>`<button class="mr" data-a="go" data-r="${r}">더보기${CHEV}</button>`;
 let home=()=>{
   let t=now(),td=show('todos')?S.todos.filter(x=>!x.done&&(!x.date||x.date<=t)).sort(byTodo):[],hb=show('habits')?S.habits.filter(x=>habitOn(x,t)&&!habitDone(x,t)):[],l=[...td.map(todoRow),...hb.map(habitRow)];
-  return hero(hello(),md(t))+`<button class="srch" data-a="go" data-r="find">${SVG(LENS,18)}어떤 기록을 찾으세요?</button>${banner()}<div class="g5">${['events','cal','todos','jobs','habits','plants','memo','idea','links','money','fixed','weights','periods','backup','set'].map(r=>tile(r)).join('')}</div>`
+  return hero(hello(),md(t))+`<button class="srch" data-a="go" data-r="find">${SVG(LENS,18)}어떤 기록을 찾으세요?</button>${banner()}<div class="g5">${ord(MENU).map(r=>tile(r)).join('')}</div>`
   +`<section class="card"><h2>한눈에 보기</h2>${glance()}</section><section class="card" style="margin-top:0;overflow:hidden"><h2>오늘 챙길 일${moreBtn('today')}</h2>${l.slice(0,5).join('')||'<p class="empty">남은 일이 없어요</p>'}</section>`};
 let legend=()=>`</div><div class="chips lg">${[['event','일정'],['job','외주'],['todo','할 일'],['period','생리 주기'],['hol','공휴일'],['water','물 주기']].map(([k,n])=>`<button data-a="hide" data-k="${k}" aria-pressed="${!U.hide[k]}"><i style="background:${k==='water'?'#7cc3ff':k==='hol'?'var(--hol)':`var(--${k})`}"></i>${n}</button>`).join('')}</div>`;
 let evs=e=>e.g?`color:var(--${e.c})`:`background:var(--${e.c}-s);color:var(--${e.c}-o)`;
-let nav=()=>{let r=(k,ic,nm,s)=>`<button class="dr" data-a="go" data-r="${k}" ${U.r===k?'aria-current="page"':''}>${ic}<b>${nm}</b>${s?`<span>${s}</span>`:''}</button>`;return `<div class="dl"><button class="srch" data-a="go" data-r="find">${SVG(LENS,17)}모든 기록에서 찾기</button><div class="moa">${['all','today','cal','todo','rec'].map(k=>`<button data-a="go" data-r="${k}" ${U.r===k?'aria-current="page"':''}>${fi(k)}${R[k].n}</button>`).join('')}</div>${['events','jobs','todos','habits','plants','memo','idea','links','money','fixed','weights','periods'].map(k=>r(k,icon(ICON[k]?k:R[k].i,24),R[k].n,k==='fixed'?S.fixed.length+'건':TILE[k]())).join('')}</div>`};
+let nav=()=>{let r=(k,ic,nm,s)=>`<button class="dr" data-a="go" data-r="${k}" ${U.r===k?'aria-current="page"':''}>${ic}<b>${nm}</b>${s?`<span>${s}</span>`:''}</button>`;return `<div class="dl"><button class="srch" data-a="go" data-r="find">${SVG(LENS,17)}모든 기록에서 찾기</button><div class="moa">${['all','today','cal','todo','rec'].map(k=>`<button data-a="go" data-r="${k}" ${U.r===k?'aria-current="page"':''}>${fi(k)}${R[k].n}</button>`).join('')}</div>${ord(['events','jobs','todos','habits','plants','memo','idea','links','money','fixed','weights','periods']).map(k=>r(k,icon(ICON[k]?k:R[k].i,24),R[k].n,k==='fixed'?S.fixed.length+'건':TILE[k]())).join('')}</div>`};
 /* 함께 쓰는 화면에서는 그림을 한 단계 작게 */
 let small=(k,s=40)=>icon(k,s>36?34:s>28?24:22);
 let more1={stamp:DONE,fqi:'',title:' $1요일',tilt:()=>'',tag:'background:var(--main-bg);color:var(--main-ink)',line:['var(--acc)',3,'var(--acc)'],conf:['#ffbc1c','#12a765','#f8488a','#2f8cf2','#8250f5'],
@@ -1670,10 +1721,9 @@ let flag=r=>{let t=now(),n;
 let tile=(r,a)=>{let f=a?'':flag(r);return `<button class="tl" ${a||`data-a="go" data-r="${r}"`}><i class="${r==='money'?'y':''}">${icon(picOf(r),r==='weights'||r==='jobs'?45:42)}${f?`<u>${f}</u>`:''}</i>${R[r].n}</button>`};
 /* 첫 화면 분류 : [이름, 메뉴, 더보기로 갈 곳] */
 let GRP={all:['전체 메뉴',['events','cal','todos','jobs','habits','plants','memo','idea','links','money']],plan:['일정·할 일',['events','cal','todos','jobs','habits','plants'],'today'],rec:['기록',['memo','idea','links'],'rec'],life:['돈·건강',['money','fixed','weights','periods'],'money'],set:['관리',['backup','jobset','set'],'set']};
-let REST=['fixed','weights','periods','backup','set'];
 let circles=()=>{
   let c=cycle(),t=now(),hb=TILE.habits().replace('오늘 ',''),l=[['habits','#19e6cd',hb,hb==='시작 전'?'':'오늘',1],['plants','#652d90',TILE.plants().replace('오늘 줬어요','오늘'),lastWater()>=0?'물 준 날':''],['money','#ffcb05',TILE.money(),+t.slice(5,7)+'월 지출',1],['weights','#e00019',S.weights.length?+[...S.weights].sort((a,b)=>a.date<b.date?1:-1)[0].kg+'kg':'기록 전',''],['periods','#e00019',TILE.periods(),c?'예상일':''],['memo','#ffb400',TILE.memo(),'',1],['idea','#2d7ff9',TILE.idea(),''],['links','#652d90',TILE.links(),'']];
-  return `<div class="crc">${l.map(([r,bg,v,f,k])=>`<button data-a="go" data-r="${r}"><i class="${k?'k':''}" style="background:${bg}">${f?`<u>${f}</u>`:''}<b style="font-size:${v.length>8?10:v.length>6?11.5:v.length>4?13:16}px">${v}</b></i>${R[r].n}</button>`).join('')}</div>`};
+  return `<div class="crc">${ord(l.map(x=>x[0])).map(r=>l.find(x=>x[0]===r)).map(([r,bg,v,f,k])=>`<button data-a="go" data-r="${r}"><i class="${k?'k':''}" style="background:${bg}">${f?`<u>${f}</u>`:''}<b style="font-size:${v.length>8?10:v.length>6?11.5:v.length>4?13:16}px">${v}</b></i>${R[r].n}</button>`).join('')}</div>`};
 let banner=()=>{
   let l=[],e=coming()[0],j=openJobs().find(x=>x.end>=now()),m=spent(now().slice(0,7));
   if(e)l.push(['events','다음 일정',esc(e.x.title),`${e.d<=now()?'오늘':when(e.d)}${e.x.time?' '+tm(e.x.time):' 하루 종일'}`,'#ffdfb8']);
@@ -1685,11 +1735,11 @@ let home=()=>{
   let t=now(),n=leftToday(),hr=new Date().getHours(),g=GRP[U.mt]?U.mt:'all',[nm,ls,to]=GRP[g],
   td=show('todos')?S.todos.filter(x=>!x.done&&(!x.date||x.date<=t)).sort(byTodo):[],hb=show('habits')?S.habits.filter(x=>habitOn(x,t)&&!habitDone(x,t)):[],l=[...td.map(todoRow),...hb.map(habitRow)];
   return hero(md(t))+`<div class="mz"><button class="srch" data-a="go" data-r="find">어떤 기록을 찾으세요?${SVG(LENS,19)}</button><div class="pm"><div><h1 id="say">${hello()}</h1><p>${n?`오늘 챙길 일이 ${n}개 있어요~`:'오늘 할 일을 다 챙겼어요~'}</p><button class="kb" data-a="go" data-r="today">오늘 할 일 바로가기${CHEV}</button></div><div class="pb2"><button class="pet" id="pet" data-a="poke" aria-label="하루 콕 누르기">${icon(hr>=22||hr<5?'harus':'haru',60)}</button><em class="tk">${n?n+'개':'완료'}</em></div></div></div>`
-  +`<div class="mw"><div class="ctab" role="group" aria-label="메뉴 분류">${Object.entries(GRP).map(([k,v])=>`<button data-a="mtab" data-v="${k}" aria-pressed="${k===g}">${v[0]}${k==='plan'&&n?`<u>오늘 ${n}개</u>`:''}</button>`).join('')}</div><div class="g5">${[...ls,...(g==='all'&&U.mx?REST:[])].map(r=>tile(r)).join('')}</div>`
+  +`<div class="mw"><div class="ctab" role="group" aria-label="메뉴 분류">${Object.entries(GRP).map(([k,v])=>`<button data-a="mtab" data-v="${k}" aria-pressed="${k===g}">${v[0]}${k==='plan'&&n?`<u>오늘 ${n}개</u>`:''}</button>`).join('')}</div><div class="g5">${(g==='all'?ord(MENU).slice(0,U.mx?15:10):ord(ls)).map(r=>tile(r)).join('')}</div>`
   +(to?`<button class="gm" data-a="go" data-r="${to}"><span><b>${nm}</b>에서 더보기</span>${CHEV}</button>`:`<button class="gm ${U.mx?'x':'d'}" data-a="mmore" aria-expanded="${!!U.mx}"><span><b>${nm}</b>${U.mx?' 접기':'에서 더보기'}</span>${CHEV}</button>`)+'</div>'
   +circles()+banner()+`<section class="card" style="overflow:hidden"><h2>오늘 챙길 일<button class="mr" data-a="go" data-r="today">더보기${CHEV}</button></h2>${l.slice(0,5).join('')||'<p class="empty">남은 일이 없어요</p>'}</section>`};
 let fi=k=>ic(R[k].p)+B.fi(k);
-let nav=()=>{let r=(k,s)=>`<button class="dr" data-a="go" data-r="${k}" ${U.r===k?'aria-current="page"':''}>${icon(picOf(k),27)}<b>${R[k].n}</b><span>${s}</span></button>`;return `<div class="dl"><button class="srch" data-a="go" data-r="find">모든 기록에서 찾기${SVG(LENS,17)}</button><div class="moa">${['all','today','cal','todo','rec'].map(k=>`<button data-a="go" data-r="${k}" ${U.r===k?'aria-current="page"':''}>${fi(k)}${R[k].n}</button>`).join('')}</div>${['events','jobs','todos','habits','plants','memo','idea','links','money','fixed','weights','periods'].map(k=>r(k,k==='fixed'?S.fixed.length+'건':TILE[k]())).join('')}</div>`};
+let nav=()=>{let r=(k,s)=>`<button class="dr" data-a="go" data-r="${k}" ${U.r===k?'aria-current="page"':''}>${icon(picOf(k),27)}<b>${R[k].n}</b><span>${s}</span></button>`;return `<div class="dl"><button class="srch" data-a="go" data-r="find">모든 기록에서 찾기${SVG(LENS,17)}</button><div class="moa">${['all','today','cal','todo','rec'].map(k=>`<button data-a="go" data-r="${k}" ${U.r===k?'aria-current="page"':''}>${fi(k)}${R[k].n}</button>`).join('')}</div>${ord(['events','jobs','todos','habits','plants','memo','idea','links','money','fixed','weights','periods']).map(k=>r(k,k==='fixed'?S.fixed.length+'건':TILE[k]())).join('')}</div>`};
 let stamp=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" style="fill:var(--ok)"/><path d="M7.300 12.400l3.200 3.200 6.200-7" fill="none" style="stroke:var(--on)" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 let empty=(t,k)=>`<div class="card"><p class="empty">${k?icon(k,52):''}${t}</p></div>`;
 return {...B,TH,themeKey,palette,applyTheme,ICON,icon:small,hero,tile,home,empty,fi,nav,stamp,pick:r=>tile(r,`data-a="new" data-k="${R[r].k}" data-n="${r}"`),gear:icon('set',27),
@@ -1715,7 +1765,7 @@ let PIC={
  cloud:'<rect width="120" height="84" fill="#fbfaff"/><rect width="120" height="34" fill="#d3c9fb"/><rect y="20" width="120" height="16" fill="#f5d8f0"/><path d="M84 34a16 16 0 0 1 32 0" fill="none" stroke="#ffc2d6" stroke-width="4"/><path d="M88 34a12 12 0 0 1 24 0" fill="none" stroke="#fff2b8" stroke-width="4"/><g fill="#fbfaff"><ellipse cx="14" cy="36" rx="18" ry="7"/><ellipse cx="48" cy="37" rx="20" ry="6"/><ellipse cx="84" cy="36" rx="19" ry="7"/><ellipse cx="114" cy="37" rx="14" ry="6"/></g><rect x="10" y="10" width="44" height="7" rx="3.5" fill="#6a5bc2" opacity=".75"/>'+[['#ddd5fe',10],['#ffd9e7',37],['#cff0e2',64],['#ffe4c9',91]].map(([c,x])=>`<rect x="${x}" y="47" width="19" height="19" rx="7" fill="${c}"/><rect x="${x+3}" y="70" width="13" height="4" rx="2" fill="#b9b3dc"/>`).join(''),
  friends:'<rect width="120" height="84" fill="#f4f5fe"/><path d="M0 0h120v26a10 10 0 0 1-10 10H10A10 10 0 0 1 0 26z" fill="#4b5bf0"/><rect x="10" y="10" width="40" height="7" rx="3.5" fill="#fff"/><g fill="#ffb93a"><circle cx="98" cy="22" r="12"/></g><circle cx="98" cy="22" r="9" fill="#ffe27a"/><circle cx="95" cy="21" r="1.4" fill="#43301f"/><circle cx="101" cy="21" r="1.4" fill="#43301f"/>'+[['#ffe1ea',8],['#e3e8ff',45],['#ffe6d1',82]].map(([c,x])=>`<rect x="${x}" y="42" width="30" height="36" rx="8" fill="#fff"/><rect x="${x+3}" y="45" width="24" height="20" rx="6" fill="${c}"/><circle cx="${x+15}" cy="56" r="7.500" fill="#ffb93a"/><circle cx="${x+15}" cy="56" r="5.500" fill="#ffe27a"/><rect x="${x+8}" y="69" width="14" height="4" rx="2" fill="#8d90a0"/>`).join('')
 };
-let SKN=[['mint','민트','버전 30'],['pop','작은 아이콘','버전 18'],['cloud','구름','버전 15'],['friends','하루 친구들','버전 11']];
+let SKN=[['mint','민트','버전 32'],['pop','작은 아이콘','버전 18'],['cloud','구름','버전 15'],['friends','하루 친구들','버전 11']];
 /* ===== 공휴일 : 연도별 월일+이름 (임시공휴일이 새로 생기면 여기에 더하면 돼요) ===== */
 let HOLS={
  2025:'0101새해 첫날,0127임시공휴일,0128설날 연휴,0129설날,0130설날 연휴,0301삼일절,0303대체공휴일,0505부처님오신날·어린이날,0506대체공휴일,0603대통령 선거,0606현충일,0815광복절,1003개천절,1005추석 연휴,1006추석,1007추석 연휴,1008대체공휴일,1009한글날,1225크리스마스',
@@ -2062,18 +2112,20 @@ V.find=()=>{
 /* ===== 햄버거 메뉴 ===== */
 function navList(){
   let n=0,cir=p=>`<i class="cir">${SVG(p,21)}</i>`,r=(k,ic,nm,s)=>`<button class="dr" style="--i:${n++}" data-a="go" data-r="${k}" ${U.r===k?'aria-current="page"':''}>${ic}<b>${nm}</b>${s?`<span>${s}</span>`:''}</button>`;
-  return (K.nav?K.nav():`<div class="dl">${r('find',cir(LENS),'모든 기록에서 찾기')}<h3>모아보기</h3>${['all','today','cal','todo','rec'].map(k=>r(k,cir(R[k].p),R[k].l||R[k].n)).join('')}<h3>하나씩 보기</h3>${['events','jobs','todos','habits','plants','memo','idea','links','money','weights','periods'].map(k=>r(k,icon(R[k].i,34),R[k].n,TILE[k]())).join('')}</div>`)+`
+  return (K.nav?K.nav():`<div class="dl">${r('find',cir(LENS),'모든 기록에서 찾기')}<h3>모아보기</h3>${['all','today','cal','todo','rec'].map(k=>r(k,cir(R[k].p),R[k].l||R[k].n)).join('')}<h3>하나씩 보기</h3>${ord(['events','jobs','todos','habits','plants','memo','idea','links','money','weights','periods']).map(k=>r(k,icon(R[k].i,34),R[k].n,TILE[k]())).join('')}</div>`)+`
   <button class="dm" data-a="go" data-r="set" ${U.r==='set'?'aria-current="page"':''}>${K.gear||`<i class="cir">${SVG(GEAR,24)}</i>`}<b>앱 관리<span>${CL&&AU?'기기 연결 <span data-sw></span>':'디자인, 컬러, 백업'}</span></b>${CHEV}</button>`}
 function drawer(){
   return `<div class="dim" data-a="dim"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="메뉴"><div class="dh">${K.dh}<button class="ib" data-a="dim" aria-label="메뉴 닫기">${SVG('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>${navList()}</aside>`}
 /* PC처럼 넓은 화면에서는 메뉴가 왼쪽에 늘 펼쳐져 있어요 */
 let WIDE=matchMedia('(min-width:960px)');
+{let n0=navList;navList=()=>{let h=n0(),i=h.lastIndexOf('</div>');return h.slice(0,i)+'<button class="txt odr" data-a="order">메뉴 순서 바꾸기</button>'+h.slice(i)}}
 let side=()=>{let e=$('#side'),l=e.querySelector('.dl'),y=l?l.scrollTop:0;e.innerHTML=WIDE.matches?`<div class="sh">${K.sh}</div>${navList()}`:'';let n=e.querySelector('.dl');if(n)n.scrollTop=y};
 V.set=()=>{
   let t=themeKey(myTheme()),cu=TH[t]?'':t,m=mid(),dn=S.todos.filter(x=>x.done).length;
   let h=hero('앱 관리','어떤 색이 좋아요?','joy');
   h+=`<section class="card"><h2>디자인</h2><p class="hint">모양만 바뀌고 기록은 그대로예요.</p><div class="dzs">${SKN.map(([k,n,v])=>`<button class="dz" data-a="skin" data-v="${k}" aria-pressed="${k===SK}"><svg viewBox="0 0 120 84" aria-hidden="true">${PIC[k]}</svg><b>${n}</b><span>${v}</span></button>`).join('')}</div></section>`;
   h+=`<section class="card"><h2>컬러 테마</h2><div class="ths">${Object.entries(TH).map(([k,v])=>`<button class="th" data-a="theme" data-v="${k}" aria-pressed="${k===t}">${K.sw(v,k===t)}${v.n}</button>`).join('')}<label class="th" aria-pressed="${!!cu}"><span style="background:${cu?palette(cu).m:'conic-gradient(#ff7a7a,#ffc53d,#6ed39a,#5cc4f2,#9b7bf5,#ff7a7a)'}">${K.cust(cu)}</span>${K.custn}<input type="color" id="tc" value="${cu||'#ffd1e3'}" aria-label="테마 색 직접 고르기"></label></div></section>`;
+  h+=`<section class="card"><h2>메뉴 순서</h2><p class="hint">식물, 체중 같은 메뉴를 원하는 순서로 놓을 수 있어요. 첫 화면의 그림을 꾹 눌러도 열려요.</p><button class="btn big gray" data-a="order">순서 바꾸기</button></section>`;
   h+=`<section class="card"><h2>하단 메뉴<small>${m.length} / 4</small></h2><p class="hint">전체와 오늘 옆에 둘 메뉴를 4개까지 고르세요.</p><div class="chips">${PINS.map(r=>`<button data-a="tabset" data-r="${r}" aria-pressed="${m.includes(r)}">${R[r].l||R[r].n}</button>`).join('')}</div></section>`;
   h+=`<section class="card"><h2>처음 열 화면</h2><p class="hint">앱을 켜면 바로 보이는 화면이에요.</p><div class="chips">${['all','today','cal'].map(r=>`<button data-a="start" data-r="${r}" aria-pressed="${start()===r}">${R[r].l||R[r].n}</button>`).join('')}</div></section>`;
   h+=`<section class="card"><h2>오늘 화면에 보일 내용</h2>${[['events','일정'],['jobs','외주 작업'],['todos','할 일'],['habits','습관'],['plants','식물 물 주기']].map(([k,n])=>`<button class="swt" role="switch" aria-checked="${show(k)}" data-a="show" data-k="${k}">${icon(R[k].i,30)}<b>${n}</b><i></i></button>`).join('')}</section>`;
@@ -2294,7 +2346,7 @@ async function signOut(wipe){
   let rest=async()=>{while(SX.busy)await new Promise(r=>setTimeout(r,60))};await rest();
   if(wipe){await sync();await rest();if(SX.st!=='ok')return toast('아직 서버에 못 올린 기록이 있어요. 인터넷을 확인해 주세요')}
   let old=AU.a;clearTimeout(SX.t);await lock(async()=>{AU=null;SX.st='';SX.at=0;await kv('auth',null);await kv('sync',null)});call('/auth/v1/logout?scope=local',{method:'POST'},old).catch(()=>{});
-  if(wipe){let m=S.meta;S=blank();migrate(S);['theme','theme11','theme17','theme27','skin','g27'].forEach(k=>{if(m[k])S.meta[k]=m[k]});await kv('state',S);if(bc)bc.postMessage('s')}
+  if(wipe){let m=S.meta;S=blank();migrate(S);['theme','theme11','theme17','theme27','skin','g27','order'].forEach(k=>{if(m[k])S.meta[k]=m[k]});await kv('state',S);if(bc)bc.postMessage('s')}
   close();U.r='x';go('all');toast(wipe?'이 기기의 기록을 지우고 로그아웃했어요':'로그아웃했어요. 기록은 이 기기에 남아 있어요')}
 /* ----- 맞추기 ----- */
 let plan=(ms=1200)=>{if(!CL||!AU||SX.st==='auth')return;clearTimeout(SX.t);SX.t=setTimeout(sync,ms)};
@@ -2643,8 +2695,20 @@ document.addEventListener('change',e=>{let g=e.target;
   if(g.id==='jend'&&g.value){dirty=true;$('#jd').innerHTML=dayPick(g.value);return}
   if(g.dataset.jd&&g.value){let x=find('jobs',g.dataset.jd);x.end=x.date=g.value;save();let y=scrollY;render();scrollTo(0,y);toast(`작업일자를 ${when(x.end)}로 바꿨어요`);return}
   if(e.target.id==='tc'){S.meta[K.tk]=e.target.value;save();let y=scrollY;render();scrollTo(0,y)}});
+['focusin','focusout'].forEach(n=>document.addEventListener(n,e=>document.documentElement.classList.toggle('typing',n==='focusin'&&e.target.matches('input,textarea'))));
 document.addEventListener('compositionend',e=>{if(e.target.id==='q')search(e.target)});
-function search(t){U.q=t.value;if(U.pick)U.pick=new Set();let p=t.selectionStart;render();let n=$('#q');if(n){n.focus({preventScroll:true});n.setSelectionRange(p,p)}}
+/* 찾기 : 글자를 치는 칸은 그대로 두고, 잠깐 멈추면 둘레의 결과만 바꿔요 (한글 조합이 끊기지 않게) */
+let findT=0;
+function search(t){U.q=t.value;clearTimeout(findT);findT=setTimeout(()=>{if(t.isConnected&&t.id==='q')found(t)},110)}
+function found(t){
+  if(U.pick){U.pick=new Set();let p=t.selectionStart;render();let n=$('#q');if(n){n.focus({preventScroll:true});n.setSelectionRange(p,p)}return}
+  let app=$('#app'),box=document.createElement('div');box.innerHTML=V[U.r]()+'</div>';let n=box.querySelector('#q'),o=t,way=[];
+  while(n&&o&&n!==box&&o!==app){if(n.tagName!==o.tagName)break;way.push([o,n]);o=o.parentNode;n=n.parentNode}
+  if(n!==box||o!==app)return render();
+  way.forEach(([o,n])=>{
+    if(o!==t)o.className=n.className;
+    while(o.previousSibling)o.previousSibling.remove();while(o.nextSibling)o.nextSibling.remove();
+    let a=[],b=[],x=n;while(x=x.previousSibling)a.unshift(x);x=n;while(x=x.nextSibling)b.push(x);o.before(...a);o.after(...b)})}
 document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&(e.target.id||'').startsWith('cb-')){e.preventDefault();if(e.isComposing||e.keyCode===229)return;let k=e.target.id.slice(3),q=e.target.value.trim(),l=q?opts(k).filter(o=>fits(q,o)):[];if(q&&!same(k,q)&&l.length===1)setOpt(k,l[0]);else if(q&&k==='memo')setOpt(k,q);else e.target.blur();return}
   if(e.key==='Escape'&&modal())tryClose()});
@@ -2654,16 +2718,16 @@ document.addEventListener('touchend',e=>{if(tx===null)return;let c=e.changedTouc
 let seen=now();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkNew();if(db&&S)adopt().then(c=>{if(c)redraw();plan(0)})}if(!document.hidden&&seen!==now()){let made=runFixed();if(made.length)setTimeout(()=>tellFixed(made),400);seen=now();U.sel=seen;U.ym=U.mm=U.hm=U.wm=U.jm=seen.slice(0,7);if(!modal()&&!U.qv)render()}});
 WIDE.addEventListener('change',()=>{if($('.drawer'))close();redraw()});
-/* ===== 움직임 (버전 30, 민트 디자인) =====
+/* ===== 움직임 (버전 32, 모든 디자인) =====
    기록을 다루는 코드는 그대로 두고, 화면을 그리기 전과 후의 위치를 비교해 짧게 이어 줘요.
    저절로 움직이거나 터지는 효과는 넣지 않아요. 세기는 끄기 / 차분하게 / 통통하게 (S.meta.fx = 0 / 'calm' / 그 밖) */
-let FUN=()=>SK==='mint'&&S.meta.fx!==0&&!still();
+let FUN=()=>!!SK&&S.meta.fx!==0&&!still();
 let POP=()=>FUN()&&S.meta.fx!=='calm',SP='cubic-bezier(.3,1.5,.5,1)';
 let EZ='cubic-bezier(.25,.8,.3,1)';
 let an=(el,kf,o)=>el&&el.animate(kf,{duration:240,easing:EZ,fill:'backwards',...o});
 let qa=(s,r=document)=>[...r.querySelectorAll(s)];
 let inView=r=>r.bottom>0&&r.top<innerHeight&&r.width>0;
-let act=null,from='';
+let act=null,from='',HI=()=>$('#pet .ico,#pet svg');
 /* 그림마다 다른 몸짓. 누른 그림이 다음 화면에서 한 번만 움직여요 */
 let rot=(l,o='50% 50%')=>l.map(d=>({transform:`rotate(${d}deg)`,transformOrigin:o}));
 let SIG={
@@ -2681,15 +2745,16 @@ let SIG={
  backup:[[{transform:'none'},{transform:'translateY(-9px) scale(1.05)'},{transform:'translateY(3px)'},{transform:'none'}],820],set:[rot([0,200,180]),760],
  drop:[[{transform:'translateY(-14px) scale(.9,1.15)'},{transform:'translateY(2px) scale(1.18,.8)'},{transform:'none'}],520],
  haru:[[{transform:'none'},{transform:'translateY(5px) scale(1.14,.84)'},{transform:'translateY(-18px) scale(.94,1.1) rotate(10deg)'},{transform:'scale(1.1,.88)'},{transform:'none'}],620]};
-let sign=(e,delay=0)=>{let i=e&&(e.closest('.ico')||e.querySelector('.ico'));if(!i||!POP())return;let [k,d]=SIG[i.dataset.i]||SIG.haru;i.getAnimations().forEach(a=>a.cancel());i.animate(k,{duration:d,easing:'ease-in-out',delay})};
+SIG.clock=SIG.events;SIG.notes=SIG.memo;SIG.can=SIG.plants;SIG.trash=SIG.set;
+let sign=(e,delay=0)=>{let i=e&&(e.closest('.ico')||e.querySelector('.ico,.tc>svg'));if(!i||!POP())return;let [k,d]=SIG[i.dataset.i]||SIG.haru;i.getAnimations().forEach(a=>a.cancel());i.animate(k,{duration:d,easing:'ease-in-out',delay})};
 
 let keyOf=b=>Object.entries(b.dataset).join();
 let secs=()=>{let m=new Map();qa('#app .body>*').forEach(e=>{if(e.matches('.sw,.mz,.sayb'))return;let h=e.matches('h2')?e:e.querySelector('h2'),w=e.querySelector('.sw[data-id]'),k=(h?h.firstChild.textContent:w?w.dataset.id:e.className.split(' ')[0])+e.tagName;if(!m.has(k))m.set(k,e)});return m};
 let rowsOf=()=>new Map(qa('#app .sw[data-id]').slice(0,80).map(e=>[e.dataset.k+'/'+e.dataset.id,e]));
 let NUMS='.num,.two b,.sum b,.cat .amt',NRE=/^([\d,]+(?:\.\d+)?)(원|kg|개|번|일|건)$/;
 /* 화면을 그린 직후의 상태. 다음에 그릴 때 '이전'이 돼요 */
-let ST={},stat=()=>({p:[SK,U.r,U.r==='todo'?U.todo:'',U.r==='rec'?U.rec:'',U.r==='jobs'?U.job:'',U.pick?1:0].join(),r:U.r,mt:U.mt,mx:!!U.mx,ym:[U.ym,U.hm,U.wm,U.jm,U.mm].join(),y:U.ym,n:LISTS.reduce((s,k)=>s+S[k].length,0)});
-let snap=()=>{let r=e=>e&&e.getBoundingClientRect(),sc=s=>{let e=$(s);return e?e.scrollLeft:0};return {...ST,tab:r($('.tabs [aria-current]')),ct:r($('.ctab [aria-pressed=true]')),sg:r($('.seg [aria-pressed=true]')),
+let ST={},stat=()=>({p:[SK,U.r,U.r==='todo'?U.todo:'',U.r==='rec'?U.rec:'',U.r==='jobs'?U.job:'',U.pick?1:0].join(),r:U.r,mt:U.mt,mx:!!U.mx,ym:[U.ym,U.hm,U.wm,U.jm,U.mm].join(),y:U.ym,sel:U.sel,n:LISTS.reduce((s,k)=>s+S[k].length,0)});
+let snap=()=>{let r=e=>e&&e.getBoundingClientRect(),sc=s=>{let e=$(s);return e?e.scrollLeft:0};return {...ST,qi:r($('.qin')),gl:sc('.gl'),tab:r($('.tabs [aria-current]')),ct:r($('.ctab [aria-pressed=true]')),sg:r($('.seg [aria-pressed=true]')),
   rows:new Map([...rowsOf()].map(([k,e])=>[k,{e,r:r(e)}])),secs:new Map([...secs()].map(([k,e])=>[k,r(e)])),
   sw:new Map(qa('#app [role=switch]').map(b=>[keyOf(b),b.getAttribute('aria-checked')])),nums:qa(NUMS).map(e=>e.dataset.v||e.textContent),bn:sc('.bns'),cr:sc('.crc')}};
 /* 금액이 바뀌면 숫자가 짧게 이어져요 */
@@ -2700,56 +2765,113 @@ let fade=(e,y=6)=>an(e,[{transform:`translateY(${y}px)`,opacity:0},{transform:'n
 let glide=(el,ps,o,n)=>{let dx=o.left-n.left;if(!el||Math.abs(dx)<2)return;try{el.animate(POP()?[{transform:`translateX(${dx}px) scaleX(${o.width/n.width})`},{transform:`translateX(${dx*.4}px) scaleX(${1+Math.min(.45,Math.abs(dx)/n.width*.2)})`,offset:.45},{transform:'none'}]:[{transform:`translateX(${dx}px) scaleX(${o.width/n.width})`},{transform:'none'}],{duration:POP()?320:240,easing:EZ,pseudoElement:ps})}catch(e){}};
 let shift=(e,dy,d)=>an(e,[{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:260,delay:d});
 /* 앱을 처음 열 때 한 번 : 메뉴가 차례로 나타나고 하루가 인사해요 */
-function opening(){qa('.g5 .tl').forEach((e,i)=>an(e,[{transform:'translateY(14px) scale(.8)',opacity:0},{transform:'none',opacity:1}],{delay:60+i*28,duration:360,easing:SP}));an($('.pet .ico'),[{transform:'translateY(40px)'},{transform:'none'}],{delay:260,duration:480,easing:SP})}
+function opening(){qa('#app .tl').filter(e=>inView(e.getBoundingClientRect())).forEach((e,i)=>an(e,[{transform:'translateY(14px) scale(.8)',opacity:0},{transform:'none',opacity:1}],{delay:60+i*28,duration:360,easing:SP}));an(HI(),SK==='mint'?[{transform:'translateY(40px)'},{transform:'none'}]:[{transform:'translateY(18px) scale(.7)',opacity:0},{transform:'none',opacity:1}],{delay:260,duration:480,easing:SP});qa('.gl button,.crc button').forEach((e,i)=>an(e,[{transform:'translateX(26px)',opacity:0},{transform:'none',opacity:1}],{delay:240+i*45,duration:380,easing:SP}))}
 /* 새 화면에 도착했을 때 : 머리의 그림이 몸짓하고 막대가 차올라요 */
 function arrive(f){
-  let i=$('.sayb .ico');if(i&&f===i.dataset.i)sign(i,140);else an(i,[{transform:'scale(.6)',opacity:0},{transform:'none',opacity:1}],{duration:340,easing:SP});
-  an($('.tabs [aria-current] svg+svg'),[{transform:'scale(.6)'},{transform:'none'}],{duration:340,easing:SP});
+  let i=$('.sayb .ico');if(!i&&HI())an(HI(),H[1],{duration:520,easing:'ease-in-out',delay:120});else if(i&&i&&f===i.dataset.i)sign(i,140);else an(i,[{transform:'scale(.6)',opacity:0},{transform:'none',opacity:1}],{duration:340,easing:SP});
+  an($('.tabs [aria-current] svg:last-of-type'),[{transform:'scale(.6)'},{transform:'none'}],{duration:340,easing:SP});
   qa('.cat p i').forEach((e,k)=>an(e,[{transform:'scaleX(0)',transformOrigin:'0 50%'},{transform:'none',transformOrigin:'0 50%'}],{delay:120+k*50,duration:520}));
   qa('.card polyline').forEach(e=>{let n=e.getTotalLength();e.animate([{strokeDasharray:n,strokeDashoffset:n},{strokeDasharray:n,strokeDashoffset:0}],{duration:620,delay:120,easing:EZ,fill:'backwards'})})}
 function play(o){
   document.documentElement.classList.toggle('fun',FUN());document.documentElement.classList.toggle('pop',POP());if(!FUN())return;onScroll();let A0=act,F0=from;act=null;from='';if(!o){if(U.r==='all'&&POP())opening();return}
-  let n=snap(),tb=$('.tabs [aria-current]');
+  let n=snap(),tb=$('.tabs [aria-current]');pan();
   if(tb&&o.r!==n.r&&o.tab&&n.tab&&n.tab.width&&o.tab.width)glide(tb,'::before',o.tab,n.tab);
   if(o.ct&&n.ct)glide($('.ctab [aria-pressed=true]'),'::after',o.ct,n.ct);if(o.r===n.r&&o.sg&&n.sg)glide($('.seg [aria-pressed=true]'),'::after',o.sg,n.sg);
   /* 다른 화면으로 : 내용만 살짝 떠오르며 나타나요 */
   if(o.p!==n.p){if(o.p.slice(0,-1)!==n.p.slice(0,-1))qa('#app .body>*').forEach(e=>{if(!e.matches('.mz,.sayb,.mcap,.seg')&&inView(e.getBoundingClientRect()))fade(e)});if(POP()&&o.r!==n.r)arrive(F0);return}
-  if(U.r==='all'){let b=$('.bns'),c=$('.crc');if(b&&o.bn){b.style.scrollSnapType='none';b.scrollLeft=o.bn;b.style.scrollSnapType=''}if(c)c.scrollLeft=o.cr;if(o.mt!==n.mt)fade($('.g5'));else if(n.mx&&!o.mx)qa('.g5 .tl').slice(10).forEach((e,i)=>POP()?an(e,[{transform:'scale(.7)',opacity:0},{transform:'none',opacity:1}],{delay:i*35,duration:320,easing:SP}):fade(e))}
-  if(o.ym!==n.ym){let cal=o.y!==n.y,d=(cal?o.y<n.y:o.ym<n.ym)?1:-1;qa(cal?'.cal .wk':'.bdg').forEach(e=>an(e,[{transform:`translateX(${d*16}px)`,opacity:0},{transform:'none',opacity:1}],{duration:220}))}
-  qa('#app [role=switch]').forEach(b=>{let v=o.sw.get(keyOf(b)),i=b.querySelector('i');if(v===undefined||v===b.getAttribute('aria-checked')||!i)return;let on=v==='false';try{i.animate([{transform:`translateX(${on?0:16}px)`},{transform:`translateX(${on?16:0}px)`}],{duration:200,easing:EZ,pseudoElement:'::after'})}catch(e){}});
+  if(U.r==='all'){let b=$('.bns'),c=$('.crc'),g=$('.gl');if(g)g.scrollLeft=o.gl;if(b&&o.bn){b.style.scrollSnapType='none';b.scrollLeft=o.bn;b.style.scrollSnapType=''}if(c)c.scrollLeft=o.cr;if(o.mt!==n.mt)fade($('.g5'));else if(n.mx&&!o.mx)qa('.g5 .tl').slice(10).forEach((e,i)=>POP()?an(e,[{transform:'scale(.7)',opacity:0},{transform:'none',opacity:1}],{delay:i*35,duration:320,easing:SP}):fade(e))}
+  if(o.ym!==n.ym){let cal=o.y!==n.y,d=(cal?o.y<n.y:o.ym<n.ym)?1:-1;qa(cal?'.cal .wk':'.bdg').forEach((e,i)=>an(e,[{transform:`translateX(${d*(POP()?26:16)}px)`,opacity:0},{transform:'none',opacity:1}],{duration:POP()?300:220,delay:POP()?i*26:0}))}
+  /* 달력에서 고른 날이 통 튀고, 그날 기록이 따라 올라와요 */
+  else if(POP()&&n.r==='cal'&&o.sel!==n.sel){let c=qa('.day').find(b=>b.dataset.d===n.sel);an(c&&(c.querySelector('i,b,span')||c),[{transform:'scale(.7)'},{transform:'scale(1.18)',offset:.5},{transform:'none'}],{duration:380,easing:'ease-out'});rowsOf().forEach((e,k)=>fade(e,12));return}
+  qa('#app [role=switch]').forEach(b=>{let v=o.sw.get(keyOf(b)),i=b.querySelector('i');if(v===undefined||v===b.getAttribute('aria-checked')||!i)return;let on=v==='false';sign(b);try{i.animate([{transform:`translateX(${on?0:16}px)`},{transform:`translateX(${on?16:0}px)`}],{duration:200,easing:EZ,pseudoElement:'::after'})}catch(e){}});
   rollAll(o.nums);
   if(o.ym!==n.ym)return;
   /* 목록 : 빠진 줄은 옅어지고 남은 줄이 미끄러져 자리를 채워요 */
-  let done=A0&&A0.on,hold=done?210:0,moved=new Map();
+  let done=A0&&A0.on,hold=done?240:0,moved=new Map();
   secs().forEach((e,k)=>{let a=o.secs.get(k),b=n.secs.get(k);if(!a||!b)return;let dy=a.top-b.top;if(Math.abs(dy)>1&&Math.abs(dy)<500&&(inView(a)||inView(b))){moved.set(e,dy);shift(e,dy,hold)}});
   rowsOf().forEach((e,k)=>{let a=o.rows.get(k),b=n.rows.get(k).r;
-    if(!a){fade(e);if(n.n>o.n&&!done&&inView(b)&&!e.matches('.box'))e.lastElementChild.animate([{backgroundColor:mix(palette(myTheme()).m,'#ffffff',.75)},{backgroundColor:'#ffffff'}],{duration:700,easing:'ease-out'});return}
+    if(!a){let q=n.n>o.n&&!done&&POP()&&o.qi&&inView(o.qi)&&inView(b)&&b.top>o.qi.top?o.qi:null;/* 적은 줄은 입력칸에서 내려와요 */if(q)an(e,[{transform:`translateY(${Math.max(-420,q.top-b.top)}px) scale(.92)`,opacity:.2},{transform:'none',opacity:1}],{duration:460,easing:'cubic-bezier(.3,1.25,.5,1)'});else fade(e);if(n.n>o.n&&!done&&inView(b)&&!e.matches('.box'))e.lastElementChild.animate([{backgroundColor:mix(palette(myTheme()).m,'#ffffff',.75)},{backgroundColor:'#ffffff'}],{duration:700,easing:'ease-out'});return}
     let par=e.closest('.body>*'),dy=a.r.top-b.top-(par!==e&&moved.get(par)||0);if(Math.abs(dy)>1&&Math.abs(dy)<900&&(inView(a.r)||inView(b)))shift(e,dy,hold)});
   o.rows.forEach((v,k)=>{if(n.rows.has(k)||v.r.height<8||!inView(v.r))return;let mine=done&&A0.id===v.e.dataset.id;if(!mine&&(n.n>=o.n||v.e.classList.contains('moved')))return;ghost(v,mine)})}
 function ghost({e,r},done){
   e.classList.remove('drag','moved','hit','full');e.classList.add('ghost0');Object.assign(e.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});e.setAttribute('aria-hidden','true');e.inert=true;let c=e.lastElementChild;if(c)c.style.transform='';
-  if(done){let k=e.querySelector('.ck'),w=e.querySelector('.row');if(k){k.setAttribute('aria-pressed','true');if(POP())an(k.querySelector('i'),[{transform:'scale(.6)'},{transform:'scale(1.2)',offset:.55},{transform:'none'}],{duration:220,easing:'ease-out'})}if(w)w.classList.add('done')}
-  document.body.append(e);let a=e.animate(done?[{opacity:1},{opacity:1,offset:.6},{opacity:0}]:[{opacity:1},{opacity:0}],{duration:done?260:160,easing:'ease-out',fill:'forwards'});a.onfinish=a.oncancel=()=>e.remove()}
+  if(done){let k=e.querySelector('.ck'),w=e.querySelector('.row');if(k){k.setAttribute('aria-pressed','true');if(POP())an(k.querySelector('i'),[{transform:'scale(.6)'},{transform:'scale(1.2)',offset:.55},{transform:'none'}],{duration:220,easing:'ease-out'})}if(w){w.classList.add('done');let b=w.querySelector('b');/* 줄이 왼쪽부터 그어져요 */if(b&&POP()){b.style.cssText='display:inline;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 56%/100% 1.5px no-repeat';b.animate([{backgroundSize:'0% 1.5px'},{backgroundSize:'100% 1.5px'}],{duration:170,easing:'ease-out'})}}}
+  document.body.append(e);let a=e.animate(done?[{opacity:1},{opacity:1,offset:.68},{opacity:0}]:[{opacity:1},{opacity:0}],{duration:done?320:160,easing:'ease-out',fill:'forwards'});a.onfinish=a.oncancel=()=>e.remove()}
+/* 하루의 여러 몸짓 */
+let H=[];
 {let r0=render,q=false,first=null;render=function(){let o=document.documentElement.classList.contains('fun')&&FUN()&&$('#app').firstChild?snap():null;r0();ST=stat();if(!q){q=true;first=o;queueMicrotask(()=>{q=false;play(first)})}};
  /* 체크한 줄은 표시가 채워진 걸 보여준 다음 옅어져요 */
  let t0=A.todo;A.todo=e=>{let x=find('todos',e.id);act={id:e.id,on:!x.done};t0(e)};
+ /* 습관 : 이번 주 도장이 차례로 콩콩콩, 며칠째 딱지도 통 */
+ let g0=A.habit;A.habit=e=>{let on=!habitDone(find('habits',e.id),e.d||now());act={id:e.id,on};g0(e);if(!on||!POP())return;queueMicrotask(()=>{let w=qa('#app .sw[data-k=habits]').find(w=>w.dataset.id===e.id);if(!w)return;qa('.stamps i',w).forEach((i,n)=>an(i,[{transform:'none'},{transform:'translateY(-6px) scale(1.12)'},{transform:'none'}],{delay:40+n*48,duration:300,easing:'ease-out'}));an(w.querySelector('.tag'),[{transform:'scale(.6)'},{transform:'none'}],{delay:380,duration:380,easing:SP})})};
+ /* 알림 줄이 통 튀며 올라와요 */
+ let t1=toast;toast=function(...a){t1(...a);if(POP())an($('.toast'),[{transform:'translateY(46px) scale(.92)',opacity:0},{transform:'none',opacity:1}],{duration:380,easing:SP})};Object.defineProperty(toast,'fn',{get:()=>t1.fn,set:v=>t1.fn=v});
  /* 하루 : 누를 때마다 다른 몸짓과 한마디 */
- let H=[SIG.haru[0],[{transform:'none'},{transform:'scale(1.16,.84)'},{transform:'scale(.9,1.12)'},{transform:'scale(1.04,.97)'},{transform:'none'}],rot([0,-14,12,-8,5,0],'50% 90%'),rot([0,380,360]),[{transform:'none'},{transform:'translateY(46px)',offset:.35},{transform:'translateY(46px)',offset:.5},{transform:'translateY(-5px)',offset:.82},{transform:'none'}]],hi=0;
- let bob=()=>an($('#pet .ico')||POP()&&$('.sayb .ico'),[{transform:'none'},{transform:'translateY(-4px)',offset:.4},{transform:'none'}],{duration:300,easing:'ease-in-out'});
- let h0=hop;hop=function(){FUN()?bob():h0()};let p0=party;party=function(){SK==='mint'?hop():p0()};
- let k0=A.poke;A.poke=e=>{k0(e);if(!POP())return;let i=$('#pet .ico');$('#pet').style.overflow='hidden';i.getAnimations().forEach(a=>a.cancel());i.animate(H[hi++%H.length],{duration:560,easing:'ease-in-out'});fade($('#say'),5)};
+ H=[SIG.haru[0],[{transform:'none'},{transform:'scale(1.16,.84)'},{transform:'scale(.9,1.12)'},{transform:'scale(1.04,.97)'},{transform:'none'}],rot([0,-14,12,-8,5,0],'50% 90%'),rot([0,380,360]),[{transform:'none'},{transform:'translate(-7px,0) rotate(-9deg)'},{transform:'translate(7px,0) rotate(9deg)'},{transform:'translate(-5px,0) rotate(-6deg)'},{transform:'none'}],[{transform:'none',transformOrigin:'50% 100%'},{transform:'scale(1.2,.66)',transformOrigin:'50% 100%'},{transform:'scale(1.2,.66)',transformOrigin:'50% 100%'},{transform:'scale(.88,1.18)',transformOrigin:'50% 100%'},{transform:'none',transformOrigin:'50% 100%'}],[{transform:'none'},{transform:'translateY(46px)',offset:.35},{transform:'translateY(46px)',offset:.5},{transform:'translateY(-5px)',offset:.82},{transform:'none'}]];let hi=0,hn=()=>SK==='mint'?H.length:H.length-1;
+ let bob=()=>an(HI()||POP()&&$('.sayb .ico'),[{transform:'none'},{transform:'translateY(-4px)',offset:.4},{transform:'none'}],{duration:300,easing:'ease-in-out'});
+ let h0=hop;hop=function(){FUN()?bob():h0()};party=function(){hop()};
+ let k0=A.poke;A.poke=e=>{k0(e);if(!POP())return;let i=HI();if(!i)return;$('#pet').classList.remove('hop');if(SK==='mint')$('#pet').style.overflow='hidden';i.getAnimations().forEach(a=>a.cancel());i.animate(H[hi++%hn()],{duration:560,easing:'ease-in-out'});fade($('#say'),5)};
  /* 창이 열릴 때 고를 그림이 차례로 */
- let s0=sheet;sheet=function(h){s0(h);if(!POP())return;qa('.sheet .pick .tl').forEach((e,i)=>an(e,[{transform:'scale(.75)',opacity:0},{transform:'none',opacity:1}],{delay:90+i*24,duration:300,easing:SP}));sign($('.sheet h2 .ico'),220)};
+ let s0=sheet;sheet=function(h){s0(h);if(!POP())return;qa('.sheet .pick .tl,.sheet .pick>button,.sheet .ot').forEach((e,i)=>an(e,[{transform:'scale(.75)',opacity:0},{transform:'none',opacity:1}],{delay:90+i*24,duration:300,easing:SP}));sign($('.sheet h2 .ico'),220)};
  /* 물 주기 : 물방울이 톡 떨어져요 */
  let w0=A.wtr;A.wtr=e=>{w0(e);if(!POP()||!wlog()[e.d])return;let b=qa('.bdg [data-a=wtr]').find(b=>b.dataset.d===e.d),v=b&&b.querySelector('svg');if(v){b.classList.remove('pop');an(v,SIG.drop[0],{duration:460,easing:'ease-in'})}else sign(qa('.swt').find(b=>b.dataset.a==='wtr'))};
  let c0=A.theme;A.theme=e=>{c0(e);if(POP())an(qa('.th').find(b=>b.dataset.v===e.v)?.querySelector('span'),[{transform:'scale(.7)'},{transform:'none'}],{duration:360,easing:SP})};
- document.addEventListener('click',e=>{let b=e.target.closest('[data-a=go]'),i=b&&b.querySelector('.ico');from=i?i.dataset.i:'';if(b&&b.dataset.r===U.r)from=''},true);
+ document.addEventListener('click',e=>{let b=e.target.closest('[data-a=go]'),i=b&&b.querySelector('.ico');from=i?i.dataset.i:'';if(b&&b.dataset.r===U.r)from='';if(b&&b.closest('.tabs')&&b.dataset.r===U.r)setTimeout(()=>{if(POP())an($('.tabs [aria-current] svg:last-of-type'),SIG.todos[0],{duration:460,easing:'ease-in-out'})})},true);
  document.addEventListener('mouseover',e=>{let b=e.target.closest('.tl');if(b&&!b.contains(e.relatedTarget)&&matchMedia('(hover:hover)').matches)sign(b)})}
+/* ----- 손가락을 따라오는 움직임 : 누르고 있는 동안만 반응하고, 떼면 제자리로 돌아와요 ----- */
+{let near=[],tilt=null,pet=null,lp=null;
+ let calm=()=>{near.forEach(e=>e.style.translate='');near=[];if(tilt){tilt.style.transform='';tilt=null}if(lp){clearTimeout(lp.t);lp=null}};
+ document.addEventListener('pointerdown',e=>{
+  if(e.button||modal())return;calm();
+  let b=e.target.closest('#app .tl,#app .crc button,#app .gl button');
+  /* 첫 화면의 메뉴를 꾹 누르면 순서 바꾸기가 열려요 */
+  if(b&&U.r==='all')lp={x:e.clientX,y:e.clientY,t:setTimeout(()=>{calm();quiet=Date.now()+900;A.order({v:b.dataset.r})},520)};
+  if(!POP())return;
+  /* 누른 그림 둘레의 그림들이 살짝 비켜서요 */
+  if(b&&b.matches('.tl,.crc button')){let r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;near=[...b.parentNode.children].filter(n=>{if(n===b)return false;let q=n.getBoundingClientRect(),dx=q.left+q.width/2-x,dy=q.top+q.height/2-y,d=Math.hypot(dx,dy),m=r.width*2;if(!d||d>m)return false;let k=7*(1-d/m)/d;n.style.translate=`${(dx*k).toFixed(1)}px ${(dy*k).toFixed(1)}px`;return true})}
+  /* 배너와 카드는 누른 쪽으로 기울어요 */
+  let c=e.target.closest('#app .bn,#app .gl button');if(c&&!e.target.closest('#pet')){let r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt=c;c.style.transform=`perspective(600px) rotateY(${(x*(r.width>200?7:16)).toFixed(1)}deg) rotateX(${(-y*12).toFixed(1)}deg) scale(.985)`}
+  /* 하루를 쓰다듬으면 손가락을 따라 몸을 기울여요 */
+  let p=e.target.closest('#pet');if(p)pet={x:e.clientX,y:e.clientY,id:e.pointerId,far:0}});
+ document.addEventListener('pointermove',e=>{
+  if(lp&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>9){clearTimeout(lp.t);lp=null}
+  if(!pet||pet.id!==e.pointerId)return;let i=HI(),dx=e.clientX-pet.x,dy=e.clientY-pet.y,s=v=>40*Math.tanh(v/90);pet.far=Math.max(pet.far,Math.hypot(dx,dy));if(i&&pet.far>6)i.style.transform=pet.t=`translate(${(s(dx)*.4).toFixed(1)}px,${(s(dy)*.25).toFixed(1)}px) rotate(${(s(dx)*.45).toFixed(1)}deg)`});
+ let up=()=>{calm();if(!pet)return;let p=pet,i=HI();pet=null;if(!i||!p.t)return;i.style.transform='';an(i,[{transform:p.t},{transform:'none'}],{duration:620,easing:'cubic-bezier(.3,2.2,.5,1)'});if(p.far>16){quiet=Date.now()+350;let s=$('#say');if(s){s.textContent='헤헤, 기분 좋아요';fade(s,5)}}};
+ ['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,up));
+ document.addEventListener('contextmenu',e=>{if(e.target.closest('#app .tl,#app .crc button,#app .gl button,.ot')&&!matchMedia('(hover:hover)').matches)e.preventDefault()});
+ /* 첫 글자를 적으면 추가 단추가 통 하고 켜져요 */
+ let had=false;document.addEventListener('focusin',e=>{if(e.target.id==='qi')had=!!e.target.value});
+ document.addEventListener('input',e=>{if(e.target.id!=='qi')return;let v=!!e.target.value.trim();if(v!==had&&POP())an($('#qb'),[{transform:'scale(.8)'},{transform:'none'}],{duration:340,easing:SP});had=v})}
+/* 배너를 넘기면 그림이 한 박자 늦게 따라와요 */
+let panT=0;function pan(){let b=$('.bns');if(!b||!POP())return;let L=b.getBoundingClientRect();qa('.bn',b).forEach(n=>{let i=n.querySelector(':scope>.ico');if(!i)return;let d=Math.max(-1,Math.min(1,(n.getBoundingClientRect().left-L.left)/L.width));if(matchMedia('(min-width:960px)').matches)d=0;i.style.translate=d?`${(d*60).toFixed(1)}px 0`:'';i.style.rotate=d?`${(d*28).toFixed(1)}deg`:''})}
+document.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList.contains('bns')&&!panT)panT=requestAnimationFrame(()=>{panT=0;pan()})},{capture:true,passive:true});
+/* 옆 메뉴 : 줄이 차례로 들어와요 */
+new MutationObserver(m=>{let d=$('#layer .drawer');if(!d||!POP()||!m.some(x=>[...x.addedNodes].includes(d)))return;qa('.dr',d).forEach((e,i)=>an(e,[{transform:'translateX(30px)',opacity:0},{transform:'none',opacity:1}],{delay:80+i*22,duration:320,easing:SP}))}).observe($('#layer'),{childList:true});
+/* ===== 메뉴 순서 바꾸기 : 끌어서 옮기거나, 고른 다음 앞으로·뒤로 ===== */
+let oicon=r=>icon(SK==='mint'?r:SK==='pop'?(ICON[r]?r:R[r].i):r==='cal'?(SK==='friends'?'events':'cal'):R[r].i,SK==='pop'?40:SK==='mint'?40:32);
+A.order=e=>{let l=ord(MENU).filter(r=>SK==='mint'||SK==='pop'||!['fixed','backup','set'].includes(r));if($('.drawer'))close();
+ sheet(`<h2>메뉴 순서</h2><p class="hint">그림을 끌어서 옮기세요. 하나를 누른 다음 아래 단추로 옮겨도 돼요.</p><div class="og" role="group" aria-label="메뉴 순서">${l.map(r=>`<button class="ot" data-a="opick" data-r="${r}" aria-pressed="${!!e&&r===e.v}">${oicon(r)}${R[r].n}</button>`).join('')}</div><div class="ob"><button class="btn gray" data-a="omove" data-v="-1">앞으로</button><button class="btn gray" data-a="omove" data-v="1">뒤로</button></div><button class="btn big fill" data-a="dim">다 했어요</button><button class="more" data-a="oreset">처음 순서로 되돌리기</button>`);osync()};
+let osync=()=>{let l=qa('.ot'),i=l.findIndex(b=>b.getAttribute('aria-pressed')==='true');qa('.ob .btn').forEach(b=>{let n=i+ +b.dataset.v;b.disabled=i<0||n<0||n>=l.length})};
+let osave=()=>{let l=qa('.ot').map(b=>b.dataset.r);S.meta.order=[...l,...ord(MENU).filter(r=>!l.includes(r))];save();render()};
+/* 자리가 바뀐 그림들이 미끄러져요 */
+let oflip=(f,skip)=>{let l=qa('.ot'),a=new Map(l.map(e=>[e,[e.offsetLeft,e.offsetTop]]));f();if(FUN())l.forEach(e=>{if(e===skip)return;let [x,y]=a.get(e),dx=x-e.offsetLeft,dy=y-e.offsetTop;if(dx||dy)an(e,[{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:POP()?340:220,easing:POP()?SP:EZ})})};
+A.opick=e=>{qa('.ot').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===e.r&&b.getAttribute('aria-pressed')!=='true'));osync();sign(qa('.ot').find(b=>b.dataset.r===e.r))};
+A.omove=e=>{let b=$('.ot[aria-pressed=true]');if(!b)return;let v=+e.v,n=v<0?b.previousElementSibling:b.nextElementSibling;if(!n)return;oflip(()=>v<0?n.before(b):n.after(b));osave();osync()};
+A.oreset=()=>{oflip(()=>{let g=$('.og');MENU.forEach(r=>{let b=qa('.ot').find(b=>b.dataset.r===r);if(b)g.append(b)})});delete S.meta.order;save();render();osync()};
+{let d=null;
+ document.addEventListener('pointerdown',e=>{let b=e.target.closest('.ot');if(!b||e.button||d)return;let l=qa('.ot');d={b,id:e.pointerId,x:e.clientX,y:e.clientY,at:l.map(n=>[n.offsetLeft,n.offsetTop]),i:l.indexOf(b),n:l.indexOf(b),on:false};try{b.setPointerCapture(e.pointerId)}catch(_){}});
+ document.addEventListener('pointermove',e=>{if(!d||d.id!==e.pointerId)return;let dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.on){if(Math.hypot(dx,dy)<7)return;d.on=true;d.b.classList.add('lift')}
+  let [sx,sy]=d.at[d.i],px=sx+dx,py=sy+dy,n=d.n,best=1e9;d.at.forEach(([x,y],k)=>{let q=Math.hypot(x-px,y-py);if(q<best){best=q;n=k}});
+  if(n!==d.n){let g=d.b.parentNode;oflip(()=>{let l=[...g.children].filter(c=>c!==d.b);g.insertBefore(d.b,l[n]||null)},d.b);d.n=n}
+  let [x,y]=d.at[d.n];d.t=`translate(${px-x}px,${py-y}px) scale(1.12)`;d.b.style.transform=d.t});
+ let end=e=>{if(!d||d.id!==e.pointerId)return;let o=d;d=null;if(!o.on)return;o.b.style.transform='';o.b.classList.remove('lift');if(FUN())an(o.b,[{transform:o.t,zIndex:3},{transform:'none',zIndex:3}],{duration:POP()?380:200,easing:POP()?SP:EZ});oq=Date.now()+300;if(o.n!==o.i)osave();osync()};let oq=0;
+ document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+ document.addEventListener('click',e=>{if(Date.now()<oq&&e.target.closest('.ot')){e.preventDefault();e.stopPropagation()}},true)}
 /* 추가 단추 접기 */
 let ly=0;function onScroll(){let y=scrollY,f=$('.fab');if(!FUN()){f.classList.remove('min');return}if(Math.abs(y-ly)>6||y<20){f.classList.toggle('min',y>ly&&y>80);ly=y}}
 addEventListener('scroll',onScroll,{passive:true});
 A.fxset=e=>{S.meta.fx=e.v==='0'?0:e.v;save();let y=scrollY;render();scrollTo(0,y)};
-{let v0=V.set;V.set=()=>{let h=v0();if(SK!=='mint')return h;let i=h.indexOf('<section class="card"><h2>하단 메뉴'),c=S.meta.fx===0?'0':S.meta.fx==='calm'?'calm':'pop';return h.slice(0,i)+`<section class="card"><h2>움직임</h2><p class="hint">${still()?'기기 설정의 ‘동작 줄이기’가 켜져 있어서 지금은 쉬고 있어요.':'누르거나 바뀔 때 얼마나 움직일지 골라요.'}</p><div class="chips">${[['pop','통통하게'],['calm','차분하게'],['0','끄기']].map(([v,n])=>`<button data-a="fxset" data-v="${v}" aria-pressed="${v===c}">${n}</button>`).join('')}</div></section>`+h.slice(i)}}
+{let v0=V.set;V.set=()=>{let h=v0(),i=h.indexOf('<section class="card"><h2>메뉴 순서'),c=S.meta.fx===0?'0':S.meta.fx==='calm'?'calm':'pop';return h.slice(0,i)+`<section class="card"><h2>움직임</h2><p class="hint">${still()?'기기 설정의 ‘동작 줄이기’가 켜져 있어서 지금은 쉬고 있어요.':'누르거나 바뀔 때 얼마나 움직일지 골라요.'}</p><div class="chips">${[['pop','통통하게'],['calm','차분하게'],['0','끄기']].map(([v,n])=>`<button data-a="fxset" data-v="${v}" aria-pressed="${v===c}">${n}</button>`).join('')}</div></section>`+h.slice(i)}}
 {let s,t;try{s=localStorage.getItem('haru-skin');t=localStorage.getItem({friends:'haru-theme11',cloud:'haru-theme',mint:'haru-theme27'}[skinKey(s)]||'haru-theme17')||(s==='mint'?'mint':localStorage.getItem('haru-theme'))}catch(e){}dress(s,t)}
 history.scrollRestoration='manual';
 let tellFixed=m=>toast(`고정 지출 ${m.length}건을 가계부에 적었어요`,()=>{U.mm=now().slice(0,7);go('money')},'보러 가기');
