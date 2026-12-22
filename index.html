@@ -12,8 +12,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="font-medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png?v=24">
+<link rel="icon" href="icon-192.png?v=24">
 <style>.fab .fx{display:none}</style>
 <style data-skin="pop">
 /* v17 : 흰 바탕, 작은 고딕 글씨, 옅은 색 타일 위의 작은 그림, 회색 띠로 나눈 구역 */
@@ -1106,7 +1106,7 @@ main{padding-bottom:80px}
 </style>
 <script>
 /* 마지막에 고른 디자인으로 바로 열기 */
-try{let s=localStorage.getItem('haru-skin');if(s)document.querySelectorAll('style[data-skin]').forEach(e=>e.media=e.dataset.skin===s?'all':'not all')}catch(e){}
+try{let s=localStorage.getItem('haru-skin');/* 없어진 유리 디자인을 쓰던 기기는 작은 아이콘으로 */if(s==='glass')localStorage.setItem('haru-skin',s='pop');if(s)document.querySelectorAll('style[data-skin]').forEach(e=>e.media=e.dataset.skin===s?'all':'not all')}catch(e){}
 </script>
 </head>
 <body>
@@ -1520,7 +1520,7 @@ let PIC={
  cloud:'<rect width="120" height="84" fill="#fbfaff"/><rect width="120" height="34" fill="#d3c9fb"/><rect y="20" width="120" height="16" fill="#f5d8f0"/><path d="M84 34a16 16 0 0 1 32 0" fill="none" stroke="#ffc2d6" stroke-width="4"/><path d="M88 34a12 12 0 0 1 24 0" fill="none" stroke="#fff2b8" stroke-width="4"/><g fill="#fbfaff"><ellipse cx="14" cy="36" rx="18" ry="7"/><ellipse cx="48" cy="37" rx="20" ry="6"/><ellipse cx="84" cy="36" rx="19" ry="7"/><ellipse cx="114" cy="37" rx="14" ry="6"/></g><rect x="10" y="10" width="44" height="7" rx="3.5" fill="#6a5bc2" opacity=".75"/>'+[['#ddd5fe',10],['#ffd9e7',37],['#cff0e2',64],['#ffe4c9',91]].map(([c,x])=>`<rect x="${x}" y="47" width="19" height="19" rx="7" fill="${c}"/><rect x="${x+3}" y="70" width="13" height="4" rx="2" fill="#b9b3dc"/>`).join(''),
  friends:'<rect width="120" height="84" fill="#f4f5fe"/><path d="M0 0h120v26a10 10 0 0 1-10 10H10A10 10 0 0 1 0 26z" fill="#4b5bf0"/><rect x="10" y="10" width="40" height="7" rx="3.5" fill="#fff"/><g fill="#ffb93a"><circle cx="98" cy="22" r="12"/></g><circle cx="98" cy="22" r="9" fill="#ffe27a"/><circle cx="95" cy="21" r="1.4" fill="#43301f"/><circle cx="101" cy="21" r="1.4" fill="#43301f"/>'+[['#ffe1ea',8],['#e3e8ff',45],['#ffe6d1',82]].map(([c,x])=>`<rect x="${x}" y="42" width="30" height="36" rx="8" fill="#fff"/><rect x="${x+3}" y="45" width="24" height="20" rx="6" fill="${c}"/><circle cx="${x+15}" cy="56" r="7.500" fill="#ffb93a"/><circle cx="${x+15}" cy="56" r="5.500" fill="#ffe27a"/><rect x="${x+8}" y="69" width="14" height="4" rx="2" fill="#8d90a0"/>`).join('')
 };
-let SKN=[['pop','작은 아이콘','버전 17'],['cloud','구름','버전 15'],['friends','하루 친구들','버전 11']];
+let SKN=[['pop','작은 아이콘','버전 18'],['cloud','구름','버전 15'],['friends','하루 친구들','버전 11']];
 /* ===== 공휴일 : 연도별 월일+이름 (임시공휴일이 새로 생기면 여기에 더하면 돼요) ===== */
 let HOLS={
  2025:'0101새해 첫날,0127임시공휴일,0128설날 연휴,0129설날,0130설날 연휴,0301삼일절,0303대체공휴일,0505부처님오신날·어린이날,0506대체공휴일,0603대통령 선거,0606현충일,0815광복절,1003개천절,1005추석 연휴,1006추석,1007추석 연휴,1008대체공휴일,1009한글날,1225크리스마스',
