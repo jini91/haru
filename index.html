@@ -1281,6 +1281,26 @@ main{padding-bottom:80px}
 @media (min-width:960px){.dzs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .dz{text-align:center;font-size:var(--s14);color:var(--sub);min-width:0}.dz svg{display:block;width:100%;border-radius:16px;margin-bottom:8px;box-shadow:0 0 0 1px var(--line)}
 .dz b{display:block;font-size:15px;color:var(--ink)}.dz[aria-pressed=true] svg{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--acc)}
+/* 어느 디자인에서나 쓰는 것 : 생리 주기 달력 */
+.pcw{--pb0:var(--period-s,var(--period-bg));--po0:var(--period-o,var(--period));touch-action:pan-y}
+.qk+.pcw{margin-top:14px!important}
+.pcd,.pcg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.pcd span{text-align:center;font-size:11px;color:var(--sub);padding:4px 0 2px}.pcd span:first-child{color:var(--red)}
+.pcg button{position:relative;isolation:isolate;height:50px;padding-top:7px;display:flex;flex-direction:column;align-items:center;font-size:14px;line-height:1;color:var(--ink);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.pcg em{font-style:normal;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;letter-spacing:-.02em}
+.pcg u{text-decoration:none;font-size:10px;line-height:12px;height:12px;font-weight:700;color:var(--po0);white-space:nowrap}
+.pcg button::before{content:"";position:absolute;z-index:-1;inset:4px 0}
+.pcg .on::before{background:var(--pb0)}.pcg .on em{color:var(--po0);font-weight:700}
+.pcg .gh0::before{border:1.5px dashed var(--period);border-width:1.5px 0;opacity:.55}
+.pcg .a::before{border-top-left-radius:14px;border-bottom-left-radius:14px;left:3px}.pcg .z::before{border-top-right-radius:14px;border-bottom-right-radius:14px;right:3px}
+.pcg .gh0.a::before{border-left-width:1.5px}.pcg .gh0.z::before{border-right-width:1.5px}
+.pcg .op::before{background:linear-gradient(90deg,var(--pb0) 35%,transparent)}
+.pcg .on.a em,.pcg .on.z em{background:var(--period);color:#fff}
+.pcg .td em{box-shadow:0 0 0 1.5px var(--ink);font-weight:700}
+.pcg .fu:not(.gh0),.pcg .out{opacity:.38}
+.pcg .sel::after{content:"";position:absolute;inset:2px 1px;border-radius:14px;border:2px solid var(--period);pointer-events:none}
+.pcl{display:flex;gap:14px;font-size:12px;color:var(--sub);padding:6px 4px 0}.pcl span{display:flex;align-items:center;gap:6px}.pcl i{width:18px;height:10px;border-radius:5px;background:var(--pb0)}.pcl .g{background:none;border:1.5px dashed var(--period)}
+.pcf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-height:60px;padding:8px 4px 10px;font-size:13px;line-height:1.45}.pcf div{display:flex;gap:6px;flex:none}.pcf .btn{padding:0 11px;font-size:13px;min-height:38px}
 /* 어느 디자인에서나 쓰는 것 : 메뉴 순서 바꾸기 */
 .og{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 2px;margin:12px -6px 14px;position:relative}
 .ot{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 0 7px;border-radius:16px;font-size:12px;line-height:1.3;white-space:nowrap;color:var(--ink);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab;position:relative;min-width:0}
@@ -1380,7 +1400,7 @@ let ordG=g=>{let o=S&&S.meta.order;if(!Array.isArray(o)||!o.length)return g;let 
 let mid=()=>(Array.isArray(S.meta.tabs)?S.meta.tabs:['cal','todo','rec']).filter(r=>PINS.includes(r)).slice(0,4);
 let tabsNow=()=>['all','today',...mid()];
 let start=()=>['all','today','cal'].includes(S.meta.start)?S.meta.start:'all';
-let U={r:'all',todo:'todos',rec:'memo',ym:now().slice(0,7),mm:now().slice(0,7),hm:now().slice(0,7),wm:now().slice(0,7),jm:now().slice(0,7),job:'do',sel:now(),hide:{},f:{},pick:null,q:'',qk:'todos',qv:'',done:false};
+let U={r:'all',todo:'todos',rec:'memo',ym:now().slice(0,7),mm:now().slice(0,7),hm:now().slice(0,7),wm:now().slice(0,7),jm:now().slice(0,7),pm:now().slice(0,7),ps:'',job:'do',sel:now(),hide:{},f:{},pick:null,q:'',qk:'todos',qv:'',done:false};
 let show=k=>!(S.meta.hide&&S.meta.hide[k]);
 let cats=()=>Array.isArray(S.meta.cats)&&S.meta.cats.length?S.meta.cats:['식비','카페','생활','교통','쇼핑','구독','의료','취미','외주','월급','기타'];
 let find=(k,id)=>S[k].find(x=>x.id===id);
@@ -2082,9 +2102,23 @@ V.weights=()=>{
   h+=`<section class="card"><span style="color:var(--sub)">${md(z.date)}</span><div class="num">${+z.kg}kg</div><svg viewBox="0 0 300 110" style="display:block;width:100%;margin-top:10px" role="img" aria-label="최근 체중 ${v[0]}kg에서 ${v[v.length-1]}kg"><polyline points="${pt.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${K.line[0]}" stroke-width="${K.line[1]}" stroke-linejoin="round" stroke-linecap="round"/>${pt.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i===pt.length-1?5:2.5}" fill="${K.line[2]}"/>`).join('')}</svg><div style="display:flex;justify-content:space-between;font-size:var(--s14);color:var(--sub)"><span>${md(t0)}</span><span>${Math.min(...v)} ~ ${Math.max(...v)}kg</span></div></section>`+tool('weights',[['all','전체 기록',l.length]],l.length);
   return h+list(l.reverse().slice(0,200).map((x,i)=>{let b=l[i+1],g=b?Math.round((x.kg-b.kg)*10)/10:0;return row('weights',{id:x.id,title:+x.kg+'kg'},md(x.date),'',b?`<span style="color:var(--sub)">${g>0?'+':''}${g}</span>`:'')}).join(''));
 };
+/* ===== 생리 주기 달력 : 날짜를 한 번 누르면 시작, 한 번 더 누르면 끝 ===== */
+let dm=d=>+d.slice(5,7)+'월 '+ +d.slice(8)+'일';
+/* 끝난 날을 기다리는 기록 : 방금 달력에서 적은 것, 없으면 요즘 시작한 것 */
+let waitEnd=()=>{let x=find('periods',U.po);if(x&&!x.end)return x;let c=cycle();return c&&!c.last.end&&diff(c.last.date,now())>=0&&diff(c.last.date,now())<15?c.last:null};
+function periodCal(){
+  let [y,m]=U.pm.split('-').map(Number),f=new Date(y,m-1,1),s=plus(iso(f),-f.getDay()),n=Math.ceil((f.getDay()+new Date(y,m,0).getDate())/7)*7,to=plus(s,n-1),t=now(),
+    L=bars(s,to,1).filter(b=>b.k==='periods'),sel=U.ps&&S.periods.find(x=>x.date<=U.ps&&(x.end||x.date)>=U.ps),b='';
+  for(let i=0;i<n;i++){
+    let d=plus(s,i),e=L.find(e=>!e.g&&e.s<=d&&e.e>=d)||L.find(e=>e.g&&e.s<=d&&e.e>=d),x=e&&!e.g&&find('periods',e.id),a=e&&d===e.s,z=e&&d===e.e,open=x&&!x.end,w=e?(e.g?(a?'예상':''):a?'시작':z&&!open?'끝':''):'';
+    b+=`<button class="${e?(e.g?'gh0':'on')+(a?' a':'')+(z?open?' op':' z':''):''} ${d.slice(0,7)!==U.pm?'out':''} ${d===t?'td':''} ${d>t?'fu':''} ${sel&&d===U.ps?'sel':''}" data-a="pday" data-d="${d}" aria-label="${md(d)}${d===t?' 오늘':''}${e?e.g?' 생리 예상':' 생리'+(w?' '+w:' 중'):''}"><em>${D(d).getDate()}</em><u>${w}</u></button>`}
+  let o=waitEnd(),bt=(v,l)=>`<button class="btn" data-a="pset" data-id="${esc(sel.id)}" data-v="${v}">${l}</button>`;
+  let foot=sel?`<div class="pcf"><p><b>${dm(U.ps)}</b><br>${sel.end?`${dm(sel.date)} ~ ${sel.end.slice(0,7)===sel.date.slice(0,7)?+sel.end.slice(8)+'일':dm(sel.end)} (${diff(sel.date,sel.end)+1}일간)`:'끝난 날은 아직 안 적었어요'}</p><div>${U.ps!==sel.date?bt('date','이날 시작'):''}${U.ps!==sel.end?bt('end','이날 끝'):''}${bt('del','지우기')}</div></div>`
+    :`<div class="pcf"><p>${o?`<b>${dm(o.date)}</b>에 시작했어요.<br>끝난 날을 눌러 주세요.`:'시작한 날을 누르면 바로 적혀요.<br>그다음 끝난 날을 눌러 주세요.'}</p></div>`;
+  return `<section class="card wc pcw" id="pcal"><div class="mhead" style="margin:0 -8px 4px 0;padding:0"><h2>${y===new Date().getFullYear()?'':y+'년 '}${m}월</h2><div><button class="ib" data-a="mon" data-k="pm" data-v="-1" aria-label="이전 달">${PREV}</button><button class="btn gray" data-a="mon" data-k="pm" data-v="0">이번 달</button><button class="ib" data-a="mon" data-k="pm" data-v="1" aria-label="다음 달">${NEXT}</button></div></div><div class="pcd">${[...W].map(w=>`<span>${w}</span>`).join('')}</div><div class="pcg">${b}</div><div class="pcl"><span><i></i>기록한 날</span><span><i class="g"></i>예상한 날</span></div>${foot}</section>`}
 V.periods=()=>{
   let c=cycle(),t=now(),open=c&&!c.last.end&&diff(c.last.date,t)>=0&&diff(c.last.date,t)<15,today=S.periods.some(x=>x.date===t);
-  let h=head('periods')+`<div class="qk q2">${open?'<button class="btn fill" data-a="pend">오늘 끝났어요</button>':`<button class="btn fill" data-a="pstart" ${today?'disabled style="opacity:.4"':''}>오늘 시작했어요</button>`}<button class="btn" data-a="new" data-k="periods">날짜 골라 적기</button></div>`;if(!c)return h+none('periods');
+  let h=head('periods')+`<div class="qk q2">${open?'<button class="btn fill" data-a="pend">오늘 끝났어요</button>':`<button class="btn fill" data-a="pstart" ${today?'disabled style="opacity:.4"':''}>오늘 시작했어요</button>`}<button class="btn" data-a="new" data-k="periods">날짜 골라 적기</button></div>`;h+=periodCal();if(!c)return h;
   let n=diff(t,c.next);
   h+=`<section class="card"><span style="color:var(--sub)">다음 예상일</span><div class="num">${md(c.next)}</div><p style="color:var(--sub)">${n>0?n+'일 남았어요':n===0?'오늘이 예상일이에요':'예상일에서 '+(-n)+'일 지났어요'}</p><div class="two"><span>평균 주기<b>${c.len}일</b></span><span>평균 기간<b>${c.dur}일</b></span></div></section><p class="lead" style="font-size:var(--s14);margin-top:8px">${c.real?'최근 기록의 평균으로 계산했어요.':'기록이 한 번뿐이라 28일 주기로 계산했어요.'} 실제와 다를 수 있으니 참고용으로만 봐 주세요.</p>`+tool('periods',[['all','전체 기록',S.periods.length]],S.periods.length);
   return h+list([...S.periods].sort((a,b)=>a.date<b.date?1:-1).map(x=>row('periods',{id:x.id,title:md(x.date)+' 시작'},x.end?`${md(x.end)}까지 · ${diff(x.date,x.end)+1}일`:'종료일을 아직 안 적었어요',bar('period'))).join(''));
@@ -2494,7 +2528,7 @@ function submit(fm){
   Object.assign(x,v);if(moved)setBase(x);if(fixDay)startFix(x);if(!id){S[k].push(x);U.qv=''}if(!S.meta.first)S.meta.first=now();
   let r=page(k,x),here=id||U.r===r||(U.r==='todo'&&U.todo===r)||(U.r==='rec'&&U.rec===r)||(U.r==='cal'&&['events','jobs','todos','periods'].includes(k)&&x.date);
   if(k==='events'&&U.r==='cal'){U.sel=v.date;U.ym=v.date.slice(0,7)}
-  if(k==='money')U.mm=v.date.slice(0,7);
+  if(k==='money')U.mm=v.date.slice(0,7);if(k==='periods'){U.pm=v.date.slice(0,7);U.ps=''}
   if(k==='fixed'){let m=id?(runFixed(),['수정했어요']):newFixed(x);save();close();render();if(!id)hop();return toast(...m)}
   save();close();render();if(!id)hop();toast(id?'수정했어요':'저장했어요',here?null:()=>go(r),'보러 가기');
 }
@@ -2504,7 +2538,7 @@ function go(r,how,calm){
   if(!V[r])return;if(r===U.r&&how!=='pop'){scrollTo({top:0,behavior:'smooth'});return}
   let tab=tabsNow().includes(r),was=tabsNow().includes(U.r);SY[U.r]=scrollY;
   if(how!=='pop'){if(!tab)depth++;history[tab?'replaceState':'pushState']({r,d:depth},'')}
-  if(r==='sync')conf();U.r=r;U.q='';U.qv='';U.pick=null;if(r==='today')U.qk='todos';if(r==='cal')U.qk='events';
+  if(r==='sync')conf();if(r==='periods'){U.pm=now().slice(0,7);U.ps=''}U.r=r;U.q='';U.qv='';U.pick=null;if(r==='today')U.qk='todos';if(r==='cal')U.qk='events';
   let a=$('#app');a.classList.remove('push','pull');render();void a.offsetWidth;
   if(calm);else if(!tab&&how!=='pop')a.classList.add('push');else if(how==='pop'&&!was)a.classList.add('pull');
   setTimeout(()=>a.classList.remove('push','pull'),300);
@@ -2553,7 +2587,7 @@ let A={
   mtab:e=>{U.mt=e.v;let c=$('.ctab').scrollLeft;render();$('.ctab').scrollLeft=c},
   mmore:()=>{U.mx=!U.mx;render()},
   flt:e=>{U.f[e.k]=e.v;if(U.pick)U.pick=new Set();let c=$('.tool .chips').scrollLeft;render();$('.tool .chips').scrollLeft=c},
-  mon:e=>{U[e.k]=+e.v?shiftM(U[e.k],+e.v):now().slice(0,7);if(U.pick)U.pick=new Set();if(e.k==='ym')U.sel=U.ym===now().slice(0,7)?now():U.ym+'-01';render()},
+  mon:e=>{U[e.k]=+e.v?shiftM(U[e.k],+e.v):now().slice(0,7);if(U.pick)U.pick=new Set();if(e.k==='pm')U.ps='';if(e.k==='ym')U.sel=U.ym===now().slice(0,7)?now():U.ym+'-01';render()},
   day:e=>{U.sel=e.d;if(e.d.slice(0,7)!==U.ym)U.ym=e.d.slice(0,7);render()},
   hide:e=>{U.hide[e.k]=!U.hide[e.k];render()},
   qkind:e=>{U.qk=e.k;render();$('#qi').focus({preventScroll:true})},
@@ -2593,8 +2627,20 @@ let A={
   upd:()=>{if(dirty||U.qv.trim())return toast('적던 내용을 먼저 저장해 주세요');takeNew()},
   updx:()=>{$('#upd').hidden=true},
   lguide:()=>sheet(`<h2>${icon('links',36)}공유 버튼에 하루 연결하기</h2><p class="hint" style="margin-bottom:14px">아이폰의 단축어 앱에서 한 번만 만들어 두면, 공유 버튼에 ‘하루에 저장’이 생겨요.</p><ol class="stp"><li>아래 버튼으로 <b>단축어 앱</b>을 열어요</li><li>동작 찾기에서 <b>클립보드에 복사</b>를 골라 넣고, 복사할 내용은 <b>단축어 입력</b>으로 둬요</li><li>이어서 <b>앱 열기</b>를 넣고 <b>하루</b>를 골라요</li><li>이름을 <b>하루에 저장</b>으로 바꾸고, 세부사항에서 <b>공유 시트에서 보기</b>를 켜요</li></ol><p class="hint" style="margin:14px 0">쓸 때는 공유 → 하루에 저장을 누르고, 하루가 열리면 <b>복사한 링크 저장</b>을 누르면 돼요. 첫 화면의 고리 모양 버튼도 같은 버튼이에요.</p><a class="btn big fill" style="display:grid;place-items:center;text-decoration:none" href="shortcuts://create-shortcut">단축어 앱 열기</a><button class="btn big gray" style="margin-top:8px" data-a="close">닫기</button>`),
-  pstart:()=>{let x={id:uid(),at:Date.now(),date:now(),end:''};S.periods.push(x);if(!S.meta.first)S.meta.first=now();save();render();toast('시작일을 기록했어요',()=>{S.periods=S.periods.filter(y=>y!==x);save();render()})},
-  pend:()=>{let x=cycle().last;x.end=now();save();render();toast('종료일을 기록했어요',()=>{x.end='';save();render()})},
+  pstart:()=>{U.pm=now().slice(0,7);U.ps='';let x={id:uid(),at:Date.now(),date:now(),end:''};S.periods.push(x);if(!S.meta.first)S.meta.first=now();save();render();toast('시작일을 기록했어요',()=>{S.periods=S.periods.filter(y=>y!==x);save();render()})},
+  pend:()=>{U.pm=now().slice(0,7);U.ps='';let x=cycle().last;x.end=now();save();render();toast('종료일을 기록했어요',()=>{x.end='';save();render()})},
+  /* 생리 달력 : 누른 날에 맞춰 시작, 끝, 고치기 가운데 하나를 바로 해요 */
+  pday:e=>{
+    let d=e.d,l=[...S.periods].sort((a,b)=>a.date<b.date?-1:1),r=l.filter(x=>x.date<=d).pop(),nx=l.find(x=>x.date>d),y=scrollY,draw=()=>{render();scrollTo(0,y)};
+    if(d>now())return toast('아직 오지 않은 날이에요');
+    if(d.slice(0,7)!==U.pm)U.pm=d.slice(0,7);
+    if(r&&(d===r.date||(r.end&&d<=r.end))){U.ps=U.ps===d?'':d;return draw()}
+    U.ps='';
+    if(r&&diff(r.date,d)<(r.end?10:15))return setPeriod(r,'end',d);
+    if(nx&&diff(d,nx.date)<10)return setPeriod(nx,'date',d);
+    let x={id:uid(),at:Date.now(),date:d,end:''},po=U.po;S.periods.push(x);U.po=x.id;if(!S.meta.first)S.meta.first=now();save();draw();
+    toast(`${dm(d)}을 시작한 날로 적었어요`,()=>{S.periods=S.periods.filter(z=>z.id!==x.id);U.po=po;U.ps='';save();draw()})},
+  pset:e=>{let x=find('periods',e.id),d=U.ps;if(!x)return;U.ps='';if(e.v==='del'){let y=scrollY;trash('periods',[x.id]);scrollTo(0,y)}else setPeriod(x,e.v,d)},
   pickon:()=>{U.pick=U.pick?null:new Set();render()},
   pick:e=>{U.pick.has(e.id)?U.pick.delete(e.id):U.pick.add(e.id);let y=scrollY;render();scrollTo(0,y)},
   pickall:()=>{let a=[...document.querySelectorAll('[data-pid]')].map(w=>w.dataset.pid);if(a.every(i=>U.pick.has(i)))U.pick.clear();else a.forEach(i=>U.pick.add(i));render()},
@@ -2612,6 +2658,8 @@ let A={
   import:()=>$('#file').click(),
   restore:()=>{let old=S;S=incoming;save();wear();close();render();toast('기록을 불러왔어요',()=>{S=old;save();wear();render()})}
 };
+function setPeriod(x,k,d){let o=x[k],y=scrollY,draw=()=>{save();render();scrollTo(0,y)};x[k]=d;draw();
+  toast(`${dm(d)}을 ${k==='end'?'끝난':'시작한'} 날로 ${o?'바꿨어요':'적었어요'}`,()=>{let z=find('periods',x.id);if(z)z[k]=o;U.ps='';draw()})}
 let sweepLog=l=>l.forEach(e=>{if(e.k==='habits')delete S.log[e.x.id]});
 /* ===== 옆으로 밀기 : 왼쪽 삭제, 오른쪽 처리 ===== */
 let P=null,opened=null,quiet=0;
@@ -2712,11 +2760,11 @@ function found(t){
 document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&(e.target.id||'').startsWith('cb-')){e.preventDefault();if(e.isComposing||e.keyCode===229)return;let k=e.target.id.slice(3),q=e.target.value.trim(),l=q?opts(k).filter(o=>fits(q,o)):[];if(q&&!same(k,q)&&l.length===1)setOpt(k,l[0]);else if(q&&k==='memo')setOpt(k,q);else e.target.blur();return}
   if(e.key==='Escape'&&modal())tryClose()});
-let tx=null,ty;
-document.addEventListener('touchstart',e=>{tx=e.target.closest('#cal')?e.touches[0].clientX:null;ty=e.touches[0].clientY},{passive:true});
-document.addEventListener('touchend',e=>{if(tx===null)return;let c=e.changedTouches[0],dx=c.clientX-tx;tx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(c.clientY-ty)*1.5)A.mon({k:'ym',v:dx<0?1:-1})},{passive:true});
+let tx=null,ty,tk;
+document.addEventListener('touchstart',e=>{let c=e.target.closest('#cal,#pcal');tx=c?e.touches[0].clientX:null;tk=c&&c.id==='pcal'?'pm':'ym';ty=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{if(tx===null)return;let c=e.changedTouches[0],dx=c.clientX-tx;tx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(c.clientY-ty)*1.5)A.mon({k:tk,v:dx<0?1:-1})},{passive:true});
 let seen=now();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkNew();if(db&&S)adopt().then(c=>{if(c)redraw();plan(0)})}if(!document.hidden&&seen!==now()){let made=runFixed();if(made.length)setTimeout(()=>tellFixed(made),400);seen=now();U.sel=seen;U.ym=U.mm=U.hm=U.wm=U.jm=seen.slice(0,7);if(!modal()&&!U.qv)render()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkNew();if(db&&S)adopt().then(c=>{if(c)redraw();plan(0)})}if(!document.hidden&&seen!==now()){let made=runFixed();if(made.length)setTimeout(()=>tellFixed(made),400);seen=now();U.sel=seen;U.ym=U.mm=U.hm=U.wm=U.jm=U.pm=seen.slice(0,7);if(!modal()&&!U.qv)render()}});
 WIDE.addEventListener('change',()=>{if($('.drawer'))close();redraw()});
 /* ===== 움직임 (버전 32, 모든 디자인) =====
    기록을 다루는 코드는 그대로 두고, 화면을 그리기 전과 후의 위치를 비교해 짧게 이어 줘요.
@@ -2753,7 +2801,7 @@ let secs=()=>{let m=new Map();qa('#app .body>*').forEach(e=>{if(e.matches('.sw,.
 let rowsOf=()=>new Map(qa('#app .sw[data-id]').slice(0,80).map(e=>[e.dataset.k+'/'+e.dataset.id,e]));
 let NUMS='.num,.two b,.sum b,.cat .amt',NRE=/^([\d,]+(?:\.\d+)?)(원|kg|개|번|일|건)$/;
 /* 화면을 그린 직후의 상태. 다음에 그릴 때 '이전'이 돼요 */
-let ST={},stat=()=>({p:[SK,U.r,U.r==='todo'?U.todo:'',U.r==='rec'?U.rec:'',U.r==='jobs'?U.job:'',U.pick?1:0].join(),r:U.r,mt:U.mt,mx:!!U.mx,ym:[U.ym,U.hm,U.wm,U.jm,U.mm].join(),y:U.ym,sel:U.sel,n:LISTS.reduce((s,k)=>s+S[k].length,0)});
+let ST={},stat=()=>({p:[SK,U.r,U.r==='todo'?U.todo:'',U.r==='rec'?U.rec:'',U.r==='jobs'?U.job:'',U.pick?1:0].join(),r:U.r,mt:U.mt,mx:!!U.mx,ym:[U.ym,U.hm,U.wm,U.jm,U.mm,U.pm].join(),y:U.ym,sel:U.sel,n:LISTS.reduce((s,k)=>s+S[k].length,0)});
 let snap=()=>{let r=e=>e&&e.getBoundingClientRect(),sc=s=>{let e=$(s);return e?e.scrollLeft:0};return {...ST,qi:r($('.qin')),gl:sc('.gl'),tab:r($('.tabs [aria-current]')),ct:r($('.ctab [aria-pressed=true]')),sg:r($('.seg [aria-pressed=true]')),
   rows:new Map([...rowsOf()].map(([k,e])=>[k,{e,r:r(e)}])),secs:new Map([...secs()].map(([k,e])=>[k,r(e)])),
   sw:new Map(qa('#app [role=switch]').map(b=>[keyOf(b),b.getAttribute('aria-checked')])),nums:qa(NUMS).map(e=>e.dataset.v||e.textContent),bn:sc('.bns'),cr:sc('.crc')}};
@@ -2780,7 +2828,7 @@ function play(o){
   /* 다른 화면으로 : 내용만 살짝 떠오르며 나타나요 */
   if(o.p!==n.p){if(o.p.slice(0,-1)!==n.p.slice(0,-1))qa('#app .body>*').forEach(e=>{if(!e.matches('.mz,.sayb,.mcap,.seg')&&inView(e.getBoundingClientRect()))fade(e)});if(POP()&&o.r!==n.r)arrive(F0);return}
   if(U.r==='all'){let b=$('.bns'),c=$('.crc'),g=$('.gl');if(g)g.scrollLeft=o.gl;if(b&&o.bn){b.style.scrollSnapType='none';b.scrollLeft=o.bn;b.style.scrollSnapType=''}if(c)c.scrollLeft=o.cr;if(o.mt!==n.mt)fade($('.g5'));else if(n.mx&&!o.mx)qa('.g5 .tl').slice(10).forEach((e,i)=>POP()?an(e,[{transform:'scale(.7)',opacity:0},{transform:'none',opacity:1}],{delay:i*35,duration:320,easing:SP}):fade(e))}
-  if(o.ym!==n.ym){let cal=o.y!==n.y,d=(cal?o.y<n.y:o.ym<n.ym)?1:-1;qa(cal?'.cal .wk':'.bdg').forEach((e,i)=>an(e,[{transform:`translateX(${d*(POP()?26:16)}px)`,opacity:0},{transform:'none',opacity:1}],{duration:POP()?300:220,delay:POP()?i*26:0}))}
+  if(o.ym!==n.ym){let cal=o.y!==n.y,d=(cal?o.y<n.y:o.ym<n.ym)?1:-1;qa(cal?'.cal .wk':'.bdg,.pcg').forEach((e,i)=>an(e,[{transform:`translateX(${d*(POP()?26:16)}px)`,opacity:0},{transform:'none',opacity:1}],{duration:POP()?300:220,delay:POP()?i*26:0}))}
   /* 달력에서 고른 날이 통 튀고, 그날 기록이 따라 올라와요 */
   else if(POP()&&n.r==='cal'&&o.sel!==n.sel){let c=qa('.day').find(b=>b.dataset.d===n.sel);an(c&&(c.querySelector('i,b,span')||c),[{transform:'scale(.7)'},{transform:'scale(1.18)',offset:.5},{transform:'none'}],{duration:380,easing:'ease-out'});rowsOf().forEach((e,k)=>fade(e,12));return}
   qa('#app [role=switch]').forEach(b=>{let v=o.sw.get(keyOf(b)),i=b.querySelector('i');if(v===undefined||v===b.getAttribute('aria-checked')||!i)return;let on=v==='false';sign(b);try{i.animate([{transform:`translateX(${on?0:16}px)`},{transform:`translateX(${on?16:0}px)`}],{duration:200,easing:EZ,pseudoElement:'::after'})}catch(e){}});
@@ -2815,6 +2863,8 @@ let H=[];
  let s0=sheet;sheet=function(h){s0(h);if(!POP())return;qa('.sheet .pick .tl,.sheet .pick>button,.sheet .ot').forEach((e,i)=>an(e,[{transform:'scale(.75)',opacity:0},{transform:'none',opacity:1}],{delay:90+i*24,duration:300,easing:SP}));sign($('.sheet h2 .ico'),220)};
  /* 물 주기 : 물방울이 톡 떨어져요 */
  let w0=A.wtr;A.wtr=e=>{w0(e);if(!POP()||!wlog()[e.d])return;let b=qa('.bdg [data-a=wtr]').find(b=>b.dataset.d===e.d),v=b&&b.querySelector('svg');if(v){b.classList.remove('pop');an(v,SIG.drop[0],{duration:460,easing:'ease-in'})}else sign(qa('.swt').find(b=>b.dataset.a==='wtr'))};
+ /* 생리 달력 : 누른 날이 통 튀고, 끝난 날을 누르면 시작한 날부터 차례로 이어져요 */
+ let d0=A.pday;A.pday=e=>{let was=JSON.stringify(S.periods);d0(e);if(!FUN())return;let l=qa('.pcg button'),i=l.findIndex(b=>b.dataset.d===e.d),b=l[i];if(!b||e.d>now())return;if(POP())an(b.querySelector('em'),[{transform:'scale(.7)'},{transform:'scale(1.28)',offset:.5},{transform:'none'}],{duration:380,easing:'ease-out'});if(was===JSON.stringify(S.periods)||!b.matches('.z'))return;let a=i;while(a>0&&!l[a].matches('.a')&&l[a-1].matches('.on'))a--;for(let k=a;k<=i;k++)try{l[k].animate([{transform:'scaleX(0)',transformOrigin:'0 50%'},{transform:'none',transformOrigin:'0 50%'}],{duration:110,delay:(k-a)*45,easing:'ease-out',fill:'backwards',pseudoElement:'::before'})}catch(_){}};
  let c0=A.theme;A.theme=e=>{c0(e);if(POP())an(qa('.th').find(b=>b.dataset.v===e.v)?.querySelector('span'),[{transform:'scale(.7)'},{transform:'none'}],{duration:360,easing:SP})};
  document.addEventListener('click',e=>{let b=e.target.closest('[data-a=go]'),i=b&&b.querySelector('.ico');from=i?i.dataset.i:'';if(b&&b.dataset.r===U.r)from='';if(b&&b.closest('.tabs')&&b.dataset.r===U.r)setTimeout(()=>{if(POP())an($('.tabs [aria-current] svg:last-of-type'),SIG.todos[0],{duration:460,easing:'ease-in-out'})})},true);
  document.addEventListener('mouseover',e=>{let b=e.target.closest('.tl');if(b&&!b.contains(e.relatedTarget)&&matchMedia('(hover:hover)').matches)sign(b)})}
