@@ -1327,6 +1327,11 @@ button.jn span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:verti
 button.jn.no{color:var(--sub)}
 textarea.jn{display:block;font-size:16px!important;min-height:44px;resize:none;overflow:hidden;outline:0;box-shadow:inset 0 0 0 1.5px var(--acc);-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;touch-action:auto}
 #ask .dpd{z-index:16}#ask .dpc{z-index:17;left:0;right:0;top:0;bottom:0;margin:auto;height:fit-content;width:min(300px,calc(100vw - 48px));padding:22px 16px 16px;text-align:center}#ask b{display:block;font-size:16px;margin-bottom:18px}#ask .acts .btn{flex:1}
+/* 어느 디자인에서나 쓰는 것 : 미리 알림 */
+.bl{position:relative;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:var(--sub);flex:none;margin-right:-6px}.bl::after{content:"";position:absolute;inset:-4px}.bl.on{background:var(--main-bg);color:var(--main-ink)}.bl.on path{fill:currentColor}
+.jl{display:flex;align-items:center;min-width:0}.jl .bl{margin:0}
+.als{display:grid;gap:8px}.als button{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;border-radius:12px;background:var(--fill);font-size:15px}.als b{font-weight:700}.als span{font-size:13px;color:var(--sub)}
+.sheet .aln{font-size:13px;line-height:1.5;padding:10px 13px;border-radius:12px;background:var(--main-bg);color:var(--ink);margin-bottom:10px}
 /* 어느 디자인에서나 쓰는 것 : 외주 카드의 금액 */
 .jb button.amt{position:relative;flex:none;padding:4px 9px!important;margin:-3px 0 0;border-radius:9px;background:var(--fill);line-height:1.4}.jb button.amt::after{content:"";position:absolute;inset:-9px -10px}
 .amq{margin-top:9px}.amq input{font-size:16px!important}
@@ -2023,7 +2028,7 @@ let mhead=(ym,k)=>`<div class="mhead"><h2>${+ym.slice(0,4)===new Date().getFullY
 let tool=(r,o,n)=>`<div class="tool"><div class="chips">${o.map(([v,t,c])=>`<button data-a="flt" data-k="${r}" data-v="${v}" aria-pressed="${flt(r,o[0][0])===v}">${t}${c?' '+c:''}</button>`).join('')}</div>${n||U.pick?`<button class="txt" data-a="pickon">${U.pick?'취소':'선택'}</button>`:''}</div>`;
 let flt=(r,d)=>U.f[r]||d;
 let em=(late,t)=>`<em style="font-style:normal" class="${late?'late':''}">${t}</em>`;
-let todoRow=x=>{let late=x.date&&x.date<now()&&!x.done;return row('todos',x,mdot([x.date?em(late,when(x.date)):'',tm(x.time),x.repeat&&!x.done?REP[x.repeat]:'',esc((x.memo||'').split('\n')[0])]),check('todo',x.id,x.done,x.title),'',x.done?'done':'')};
+let todoRow=x=>{let late=x.date&&x.date<now()&&!x.done;return row('todos',x,mdot([x.date?em(late,when(x.date)):'',tm(x.time),x.repeat&&!x.done?REP[x.repeat]:'',esc((x.memo||'').split('\n')[0])]),check('todo',x.id,x.done,x.title),bell('todos',x),x.done?'done':'')};
 let habitRow=x=>{let ds='',t=now();for(let i=6;i>=0;i--){let d=plus(t,-i),on=habitDone(x,d);ds+=`<i class="${on?'':habitOn(x,d)?'':'off'}${on&&!i&&justNow===x.id+t?'pop':''}">${on?K.stamp:W[D(d).getDay()]}</i>`}let n=streak(x);return sw('habits',x.id,`<div class="row">${check('habit',x.id,habitDone(x,t),x.title,t)}<button class="tx" data-a="edit" data-k="habits" data-id="${esc(x.id)}"><b>${esc(x.title)}</b><span class="stamps" role="img" aria-label="최근 7일 중 ${[0,1,2,3,4,5,6].filter(i=>habitDone(x,plus(t,-i))).length}일 완료">${ds}</span></button>${n?`<span class="tag" style="${K.tag}">${n}일째</span>`:''}</div>`)};
 let justNow='';
 let byTodo=(a,b)=>((a.date||'9')+(a.time||'99')<(b.date||'9')+(b.time||'99')?-1:1);
@@ -2071,7 +2076,7 @@ V.today=()=>{
   if(!alone&&!AU&&/iPhone|iPad|iPod|Android/.test(navigator.userAgent))h+=`<div class="note"><b>홈 화면에 추가한 다음 기록해 주세요</b>Safari 공유 버튼 → 홈 화면에 추가. 지금 이 화면에 적은 기록은 홈 화면 앱으로 넘어가지 않아요.</div>`;
   let total=LISTS.reduce((s,k)=>s+S[k].length,0),base=S.meta.backup||S.meta.first;
   if(!AU&&total&&base&&diff(base,t)>=14)h+=`<div class="note"><b>${S.meta.backup?`백업한 지 ${diff(base,t)}일 됐어요`:'아직 백업한 적이 없어요'}</b>파일로 저장해 두면 폰을 바꿔도 그대로 옮길 수 있어요.<br><button class="btn" data-a="export">지금 백업하기</button></div>`;
-  if(ev.length)h+=card('일정','',ev.map(b=>row('events',find('events',b.id),tm(b.time)||'하루 종일',bar('event'))).join(''),'events');
+  if(ev.length)h+=card('일정','',ev.map(b=>row('events',find('events',b.id),tm(b.time)||'하루 종일',bar('event'),bell('events',find('events',b.id)))).join(''),'events');
   if(jobs.length)h+=`<h2 class="gh"><button data-a="go" data-r="jobs">외주 작업${CHEV}</button><small>일주일 이내</small></h2>`+jobs.map(jobCard).join('');
   let ow=show('jobs')?owed():[];if(ow.length)h+=list(`<button class="go" data-a="owed">${icon('money',34)}<b>입금 기다리는 외주 ${ow.length}건</b><span>${won(sumOf(ow))}</span>${CHEV}</button>`);
   if(show('todos'))h+=lateBar();
@@ -2104,7 +2109,7 @@ V.cal=()=>{
   h+=L.length?list(L.map(b=>{
     if(b.k==='todos'&&b.g)return `<div class="row">${bar('todo')}<span class="tx"><b>${esc(b.t)}</b><span class="s">반복 예정</span></span></div>`;
     if(b.k==='todos')return todoRow(find('todos',b.id)); if(b.k==='jobs')return '';
-    if(b.k==='events'){let x=find('events',b.id);return row('events',x,mdot([tm(x.time)||'하루 종일',REP[x.repeat]]),bar('event'))}
+    if(b.k==='events'){let x=find('events',b.id);return row('events',x,mdot([tm(x.time)||'하루 종일',REP[x.repeat]]),bar('event'),bell('events',x))}
     if(b.g)return `<div class="row">${bar('period')}<span class="tx"><b>생리 예상</b><span class="s">지난 기록으로 계산한 날짜예요</span></span></div>`;
     return row('periods',{id:b.id,title:'생리'},'',bar('period'));
   }).join('')):'';
@@ -2133,7 +2138,7 @@ V.events=()=>{
   let l=f==='up'?c:f==='rep'?c.filter(x=>x.x.repeat):p.map(x=>({x,d:x.date})),h=head('events')+quick('events')+tool('events',o,l.length),g='',b='';
   if(!l.length)return h+none('events',f==='up'?'':'여기에 해당하는 일정이 없어요');
   l.forEach(({x,d})=>{let ym=d.slice(0,7);if(ym!==g){if(b)h+=list(b);b='';g=ym;h+=`<h2 class="gh">${ym.slice(0,4)===now().slice(0,4)?'':ym.slice(0,4)+'년 '}${+ym.slice(5)}월</h2>`}
-    b+=row('events',x,mdot([f==='old'?'':when(d)===md(d)?'':when(d),tm(x.time)||'하루 종일',x.end&&x.end>x.date?`${diff(x.date,x.end)+1}일 동안`:'',REP[x.repeat]]),dt(d,d===now()))});
+    b+=row('events',x,mdot([f==='old'?'':when(d)===md(d)?'':when(d),tm(x.time)||'하루 종일',x.end&&x.end>x.date?`${diff(x.date,x.end)+1}일 동안`:'',REP[x.repeat]]),dt(d,d===now()),f==='old'?'':bell('events',x))});
   return h+list(b);
 };
 V.todos=()=>{
@@ -2333,7 +2338,7 @@ function jobCard(x){
   ${mm.length?`<div class="tg">${mm.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
   ${noteBox(x)}
   <div class="sts" role="group" aria-label="진행 상태">${STEP.map(v=>`<button data-a="jst" data-id="${id}" data-v="${v}" aria-pressed="${s===v}" ${s===v?`style="color:${STC[v][0]};background:${STC[v][1]}"`:''}>${v}</button>`).join('')}</div>
-  <div class="jf"><button class="jd" data-a="dp" data-jd="${id}" aria-haspopup="dialog" aria-label="작업일자 바꾸기, ${md(x.end)}">${SVG(R.cal.p,18)}${md(x.end)}</button><button class="pay" role="switch" aria-checked="${!!x.paid}" data-a="paid" data-id="${id}">입금<i></i></button></div></div>`,'box')}
+  <div class="jf"><span class="jl"><button class="jd" data-a="dp" data-jd="${id}" aria-haspopup="dialog" aria-label="작업일자 바꾸기, ${md(x.end)}">${SVG(R.cal.p,18)}${md(x.end)}</button>${bell('jobs',x)}</span><button class="pay" role="switch" aria-checked="${!!x.paid}" data-a="paid" data-id="${id}">입금<i></i></button></div></div>`,'box')}
 /* ----- 금액 : 카드의 금액을 누르면 바로 아래에서 고치고, 저장은 저절로 돼요 ----- */
 let amtBox=x=>`<div class="am amq">${[[-10000,'−1만','만원 빼기'],0,[10000,'+1만','만원 더하기'],[50000,'+5만','5만원 더하기']].map(b=>b?`<button data-a="amtd" data-id="${esc(x.id)}" data-v="${b[0]}" aria-label="${b[2]}">${b[1]}</button>`:`<input inputmode="numeric" enterkeyhint="done" data-money data-amq="${esc(x.id)}" value="${(+x.amount||0).toLocaleString('ko-KR')}" autocomplete="off" aria-label="금액">`).join('')}</div>`;
 let AT=0,amtWait=false;
@@ -2589,6 +2594,56 @@ $('#file').onchange=async e=>{
     sheet(`<h2>기록 ${LISTS.reduce((s,k)=>s+o[k].length,0)}개를 불러올까요?</h2><p style="color:var(--sub);margin-bottom:18px">지금 이 기기에 있는 기록 ${LISTS.reduce((s,k)=>s+S[k].length,0)}개는 지워지고, 백업 파일의 내용으로 바뀌어요.${AU?' 연결된 다른 기기에서도 함께 바뀌어요.':''}</p><div class="acts"><button class="btn gray" data-a="close">취소</button><button class="btn fill" data-a="restore">불러오기</button></div>`);
   }catch(_){toast('하루 앱의 백업 파일이 아니에요')}
 };
+/* ===== 미리 알림 : 종을 누르면 아이폰 단축어 '하루 알림'이 미리 알림 앱에 넣어요 =====
+   웹앱은 꺼져 있을 때 스스로 알릴 수 없어서, 첫 줄에 날짜와 시간, 둘째 줄에 제목을 적어 단축어로 넘겨요 */
+let ALN='하루 알림',BELL='<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"/>';
+let stamp=d=>iso(d)+'T'+p2(d.getHours())+':'+p2(d.getMinutes()),stampNow=()=>stamp(new Date());
+let sayS=v=>{let [d,t]=v.split('T');return when(d)+' '+tm(t)};
+let isPhone=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+/* 알릴 일의 날짜와 시간. 반복 일정은 다음 번이고, 오늘 것이 이미 지났으면 그다음 번 */
+let alNext=x=>{let d=nextOcc(x);if(x.repeat&&x.time&&d+'T'+x.time<stampNow())for(let i=0,e=plus(d,1);i<1500;i++,e=plus(e,1))if(occurs(x,e))return e;return d};
+let alAt=(k,x)=>k==='events'?[alNext(x),x.time||'']:k==='jobs'?[x.end,'']:[x.date||'',x.time||''];
+let alKey=(k,x)=>alAt(k,x).join('T');
+let alOn=(k,x)=>!!x.al&&x.alk===alKey(k,x)&&x.al>stampNow();
+function bell(k,x){
+  let [d,t]=alAt(k,x);if(k==='todos'?x.done:k==='jobs'?x.paid||x.status==='완료'||d<now():d+'T'+(t||'23:59')<stampNow())return '';
+  let on=alOn(k,x);return `<button class="bl ${on?'on':''}" data-a="al" data-k="${k}" data-id="${esc(x.id)}" aria-label="${esc(nameOf(k,x))} ${on?'알림 '+sayS(x.al):'알림 받기'}">${SVG(BELL,19)}</button>`}
+function alOpts(k,x){
+  let [d,t]=alAt(k,x),o=[],n=new Date(),ago=m=>{let v=D(d),[h,i]=t.split(':').map(Number);v.setHours(h,i-m);return stamp(v)};
+  if(d&&t)o=[['제시간에',ago(0)],['10분 전',ago(10)],['1시간 전',ago(60)],['하루 전',ago(1440)]];
+  else if(d)o=[['당일 아침',d+'T09:00'],['하루 전 아침',plus(d,-1)+'T09:00'],['하루 전 저녁',plus(d,-1)+'T18:00']];
+  o=o.filter(([,v])=>v>stampNow());
+  if(!o.length)o=[['1시간 뒤',stamp(new Date(+n+36e5))],['오늘 저녁',now()+'T18:00'],['내일 아침',plus(now(),1)+'T09:00']].filter(([,v])=>v>stampNow());
+  return o}
+function alOpen(k,id){
+  let x=find(k,id);if(!x)return;if(isPhone()&&!S.meta.alok)return alGuide(k,id);
+  let [d,t]=alAt(k,x),at=`data-k="${k}" data-id="${esc(id)}"`,on=alOn(k,x);
+  sheet(`<h2>${icon('events',36)}언제 알려줄까요?</h2><p class="hint" style="margin-bottom:12px">${esc(nameOf(k,x))}${d?' · '+when(d)+(t?' '+tm(t):''):''}${x.repeat?'<br>반복되는 일은 다음 한 번만 알려줘요.':''}</p>
+  ${on?`<p class="aln"><b>${sayS(x.al)}</b>에 알리도록 넘겨 뒀어요. 또 고르면 알림이 하나 더 생겨요. 먼저 넣은 알림은 아이폰의 미리 알림 앱에서 지워 주세요.</p>`:x.al&&x.al>stampNow()?`<p class="aln">날짜나 시간이 바뀌었어요. 다시 골라 주시고, 전에 넣은 <b>${sayS(x.al)}</b> 알림은 아이폰의 미리 알림 앱에서 지워 주세요.</p>`:''}
+  ${isPhone()?'':'<p class="aln">알림은 아이폰에서만 넣을 수 있어요. 아이폰의 하루에서 종을 눌러 주세요.</p>'}
+  <div class="als">${alOpts(k,x).map(([n,v])=>`<button data-a="alput" ${at} data-v="${v}"><b>${n}</b><span>${sayS(v)}</span></button>`).join('')}<button data-a="alown" ${at}><b>직접 고르기</b><span>날짜와 시간</span></button></div>
+  <button class="more" data-a="alguide" ${at}>단축어 만드는 방법 보기</button>`)}
+function alOwn(k,id){
+  let x=find(k,id);if(!x)return;let [d,t]=alAt(k,x);if(!d||d<now())d=now();
+  sheet(`<h2>${icon('events',36)}알림 시간 고르기</h2><p class="hint" style="margin-bottom:12px">${esc(nameOf(k,x))}</p><div id="form" class="al"><div class="half">${dateF('d','날짜',d)}${dateF('t','시간',t||'09:00',0,'time')}</div><div class="acts"><button class="btn gray" data-a="al" data-k="${k}" data-id="${esc(id)}">뒤로</button><button class="btn fill" data-a="algo" data-k="${k}" data-id="${esc(id)}">알림 넣기</button></div></div>`)}
+let alGo=u=>{location.href=u};
+let alSend=(v,title)=>{if(!isPhone()){toast('알림은 아이폰의 하루에서 넣을 수 있어요');return false}alGo('shortcuts://run-shortcut?name='+encodeURIComponent(ALN)+'&input=text&text='+encodeURIComponent(v.replace('T',' ')+':00\n'+title));return true};
+function alPut(k,id,v){
+  let x=find(k,id);if(!x)return;if(v<=stampNow())return toast('이미 지난 시간이에요. 다시 골라 주세요');
+  let [d,t]=alAt(k,x),w=d&&(d!==v.slice(0,10)||t)?(d===v.slice(0,10)?'':md(d))+(t?' '+tm(t):''):'',title=[(k==='jobs'?'외주 ':'')+nameOf(k,x),k==='jobs'&&x.org!==jobName(x)?x.org:'',w.trim()].filter(Boolean).join(' · ').replace(/\s+/g,' ');
+  if(!alSend(v,title))return;x.al=v;x.alk=alKey(k,x);save();close();let y=scrollY;render();scrollTo(0,y);toast(`${sayS(v)} 알림을 넘겼어요`)}
+/* 아이폰에서 처음 한 번 하는 준비 */
+function alGuide(k='',id=''){
+  sheet(`<h2>${icon('events',36)}알림 준비하기</h2><p class="hint" style="margin-bottom:8px">아이폰에서 처음 한 번만 하면 돼요. 동작은 아래쪽 검색칸에서 이름으로 찾아 차례로 넣어요.</p><ol class="stp">
+  <li>아래 <b>단축어 앱 열기</b>를 누르고, 위쪽 이름을 <b>${ALN}</b>으로 바꿔요. 띄어쓰기까지 똑같이 적어 주세요.</li>
+  <li><b>텍스트 분할</b>을 넣고, 나눌 텍스트로 <b>단축어 입력</b>을 골라요. 기준은 <b>줄바꿈</b> 그대로 둬요.</li>
+  <li><b>목록에서 항목 가져오기</b>를 넣어요. <b>첫 번째 항목</b> 그대로 둬요.</li>
+  <li><b>입력에서 날짜 가져오기</b>를 넣어요. 바꿀 것은 없어요.</li>
+  <li><b>목록에서 항목 가져오기</b>를 하나 더 넣어요. <b>첫 번째 항목</b>은 <b>마지막 항목</b>으로, 목록은 <b>분할된 텍스트</b>로 바꿔요.</li>
+  <li><b>새로운 미리 알림 추가</b>를 넣어요. 제목은 바로 위의 <b>목록의 항목</b>, 알림은 <b>날짜</b>로 골라요.</li>
+  <li><b>완료</b>를 누르고 하루로 돌아와 <b>시험해 보기</b>를 눌러요. 2분쯤 뒤에 알림이 오면 끝이에요.</li></ol>
+  <p class="hint" style="margin:10px 0">아이폰 버전에 따라 동작 이름이 조금 다를 수 있어요. 허용할지 물으면 허용을 눌러 주세요.</p>
+  <a class="btn big fill" style="display:grid;place-items:center;text-decoration:none" href="shortcuts://create-shortcut">단축어 앱 열기</a><button class="btn big gray" style="margin-top:8px" data-a="altest">시험해 보기</button><button class="btn big gray" style="margin-top:8px" data-a="alok" data-k="${k}" data-id="${esc(id)}">준비 끝났어요</button>`)}
 /* ===== 날짜 고르기 : 날짜를 누르면 바로 적히고 저절로 닫혀요 =====
    기기의 날짜 칸은 고른 뒤에도 떠 있고 앱에서 닫을 수 없어서, 앱의 작은 달력을 써요 */
 let DP=null;
@@ -2649,7 +2704,7 @@ let modal=()=>$('.sheet,.drawer');
 let fold=()=>{let d=$('.drawer');if(!d||still())return close();$('#layer').classList.add('out');d.style.transform='';setTimeout(()=>{if(d.isConnected)close()},200)};
 /* 처음 열었을 때와 달라진 내용이 있을 때만, 버리기 전에 한 번 물어봐요 */
 let formNow=()=>JSON.stringify([[...document.querySelectorAll('#form input,#form textarea,#form select')].map(i=>/radio|checkbox/.test(i.type)?i.checked:i.value),JF.memo]),form0='';
-let tryClose=()=>{if($('.drawer'))return fold();if(!dirty||formNow()===form0)return close();let s=$('.sheet');if(s)s.style.transform='';askOpen()};
+let tryClose=()=>{if($('.drawer'))return fold();if(!dirty||formNow()===form0||$('#form.al'))return close();let s=$('.sheet');if(s)s.style.transform='';askOpen()};
 let ASK=null;
 function askOpen(){if(ASK)return;let a=document.activeElement;if(a&&a.matches('input,textarea'))a.blur();ASK=document.createElement('div');ASK.id='ask';ASK.innerHTML='<div class="dpd" data-a="askx"></div><div class="dpc" role="alertdialog" aria-modal="true" aria-label="적던 내용을 버릴까요?"><b>적던 내용을 버릴까요?</b><div class="acts"><button class="btn gray" data-a="askok">버리기</button><button class="btn fill" data-a="askx">계속 적기</button></div></div>';document.body.append(ASK);ASK.querySelector('.fill').focus({preventScroll:true})}
 function askClose(){if(ASK){ASK.remove();ASK=null}}
@@ -2770,6 +2825,8 @@ let A={
   syncnow:()=>sync(),
   amtq:e=>{let y=scrollY;amtSave();U.am=U.am===e.id?'':e.id;render();scrollTo(0,y)},
   amtd:e=>{let x=find('jobs',e.id),y=scrollY;if(!x)return;amtWait=false;clearTimeout(AT);x.amount=String(Math.max(0,(+x.amount||0)+ +e.v));save();render();scrollTo(0,y)},
+  al:e=>alOpen(e.k,e.id),alput:e=>alPut(e.k,e.id,e.v),alown:e=>alOwn(e.k,e.id),algo:e=>{let d=$('#form [name=d]').value,t=$('#form [name=t]').value;alPut(e.k,e.id,d+'T'+t)},
+  alguide:e=>alGuide(e.k,e.id),altest:()=>alSend(stamp(new Date(Date.now()+12e4)),'하루 시험 알림'),alok:e=>{S.meta.alok=1;save();if(e.id&&find(e.k,e.id))alOpen(e.k,e.id);else close()},
   dp:dpOpen,dpx:()=>dpClose(),
   dpd:e=>{let p=DP;dpClose();p.put(e.v)},
   dph:e=>{DP.h=e.v;DP.step='m';dpDraw();dpFocus()},dps:()=>{DP.step=DP.step==='half'?'h':DP.step==='m'?'h':'half';dpDraw();dpFocus()},
