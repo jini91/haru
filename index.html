@@ -494,7 +494,7 @@ main{padding-bottom:calc(var(--bot) + 150px)}
 }
 </style>
 <style data-skin="mint" media="not all">
-/* v29 : 차분한 움직임. 누르거나 내용이 바뀔 때만 짧게 움직여요 (앱 관리 > 움직임에서 끌 수 있어요) */
+/* v30 : 누르거나 내용이 바뀔 때만 움직여요. fun 은 차분하게, pop 까지 붙으면 통통하게. (앱 관리 > 움직임에서 끌 수 있어요) */
 .ghost0{position:fixed;z-index:4;pointer-events:none;margin:0!important;overflow:hidden;background:#fff}
 .fun .push .body,.fun .push .ht,.fun .pull .body,.fun .pull .ht{animation:none}
 .fun .tl{transition:none}.fun .tl:active{transform:none}
@@ -506,7 +506,14 @@ main{padding-bottom:calc(var(--bot) + 150px)}
 .fun .fab.min{padding:0 12.5px;gap:0}.fun .fab.min .fx{max-width:0;opacity:0}
 .fun .tabs button{position:relative;isolation:isolate}.fun .tabs button[aria-current=page]{background:none}.fun .tabs button[aria-current=page]::before{content:"";position:absolute;inset:0;border-radius:25px;background:rgba(30,40,60,.08);z-index:-1}
 .ctab button[aria-pressed=true]::after,.seg button[aria-pressed=true]::after{transform-origin:0 50%}
-@media (min-width:960px){.fun .fab.min{padding:0 17px 0 13px;gap:4px}.fun .fab.min .fx{max-width:40px;opacity:1}}
+/* 통통하게 : 눌렀다 떼면 살짝 튕겨요 */
+.pop .tl i,.pop .crc i,.pop .btn,.pop .kb,.pop .qb,.pop .chips button,.pop .qt button,.pop .fq button,.pop .co button,.pop .sts button,.pop .pet,.pop .th span,.pop .tabs button svg,.pop .menu svg,.pop .back svg{transition:transform .34s cubic-bezier(.3,1.9,.5,1),background-color .18s,color .18s}
+.pop .tl:active i,.pop .crc button:active i,.pop .pet:active,.pop .th:active span{transform:scale(.88)}.pop .qb:active,.pop .menu:active svg,.pop .back:active svg,.pop .tabs button:active svg{transform:scale(.84)}
+.pop .btn:active,.pop .kb:active,.pop .chips button:active,.pop .qt button:active,.pop .fq button:active,.pop .co button:active,.pop .sts button:active{transform:scale(.94)}
+.pop .pet{overflow:hidden}
+.pop .fab svg{transition:rotate .36s cubic-bezier(.3,1.8,.5,1)}.pop .fab:active{transform:scale(.92)}.pop .fab:active svg{rotate:90deg}
+.pop .sw.hit .sa{font-size:14px;background:var(--main);color:var(--on)}.pop .sa{transition:font-size .2s cubic-bezier(.3,2,.5,1),background .15s,color .15s}
+@media (min-width:960px){.pop .tl:hover i{transform:translateY(-2px)}.fun .fab.min{padding:0 17px 0 13px;gap:4px}.fun .fab.min .fx{max-width:40px;opacity:1}}
 </style>
 <style data-skin="cloud" media="not all">
 :root{--s14:13px;--bg:#fbfaff;--card:#fff;--ink:#4a4580;--sub:#7672a0;--line:#f1eefb;--fill:#f6f3fe;--chip:#eeeafc;--dark:#5b5596;
@@ -1708,7 +1715,7 @@ let PIC={
  cloud:'<rect width="120" height="84" fill="#fbfaff"/><rect width="120" height="34" fill="#d3c9fb"/><rect y="20" width="120" height="16" fill="#f5d8f0"/><path d="M84 34a16 16 0 0 1 32 0" fill="none" stroke="#ffc2d6" stroke-width="4"/><path d="M88 34a12 12 0 0 1 24 0" fill="none" stroke="#fff2b8" stroke-width="4"/><g fill="#fbfaff"><ellipse cx="14" cy="36" rx="18" ry="7"/><ellipse cx="48" cy="37" rx="20" ry="6"/><ellipse cx="84" cy="36" rx="19" ry="7"/><ellipse cx="114" cy="37" rx="14" ry="6"/></g><rect x="10" y="10" width="44" height="7" rx="3.5" fill="#6a5bc2" opacity=".75"/>'+[['#ddd5fe',10],['#ffd9e7',37],['#cff0e2',64],['#ffe4c9',91]].map(([c,x])=>`<rect x="${x}" y="47" width="19" height="19" rx="7" fill="${c}"/><rect x="${x+3}" y="70" width="13" height="4" rx="2" fill="#b9b3dc"/>`).join(''),
  friends:'<rect width="120" height="84" fill="#f4f5fe"/><path d="M0 0h120v26a10 10 0 0 1-10 10H10A10 10 0 0 1 0 26z" fill="#4b5bf0"/><rect x="10" y="10" width="40" height="7" rx="3.5" fill="#fff"/><g fill="#ffb93a"><circle cx="98" cy="22" r="12"/></g><circle cx="98" cy="22" r="9" fill="#ffe27a"/><circle cx="95" cy="21" r="1.4" fill="#43301f"/><circle cx="101" cy="21" r="1.4" fill="#43301f"/>'+[['#ffe1ea',8],['#e3e8ff',45],['#ffe6d1',82]].map(([c,x])=>`<rect x="${x}" y="42" width="30" height="36" rx="8" fill="#fff"/><rect x="${x+3}" y="45" width="24" height="20" rx="6" fill="${c}"/><circle cx="${x+15}" cy="56" r="7.500" fill="#ffb93a"/><circle cx="${x+15}" cy="56" r="5.500" fill="#ffe27a"/><rect x="${x+8}" y="69" width="14" height="4" rx="2" fill="#8d90a0"/>`).join('')
 };
-let SKN=[['mint','민트','버전 29'],['pop','작은 아이콘','버전 18'],['cloud','구름','버전 15'],['friends','하루 친구들','버전 11']];
+let SKN=[['mint','민트','버전 30'],['pop','작은 아이콘','버전 18'],['cloud','구름','버전 15'],['friends','하루 친구들','버전 11']];
 /* ===== 공휴일 : 연도별 월일+이름 (임시공휴일이 새로 생기면 여기에 더하면 돼요) ===== */
 let HOLS={
  2025:'0101새해 첫날,0127임시공휴일,0128설날 연휴,0129설날,0130설날 연휴,0301삼일절,0303대체공휴일,0505부처님오신날·어린이날,0506대체공휴일,0603대통령 선거,0606현충일,0815광복절,1003개천절,1005추석 연휴,1006추석,1007추석 연휴,1008대체공휴일,1009한글날,1225크리스마스',
@@ -2647,15 +2654,35 @@ document.addEventListener('touchend',e=>{if(tx===null)return;let c=e.changedTouc
 let seen=now();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkNew();if(db&&S)adopt().then(c=>{if(c)redraw();plan(0)})}if(!document.hidden&&seen!==now()){let made=runFixed();if(made.length)setTimeout(()=>tellFixed(made),400);seen=now();U.sel=seen;U.ym=U.mm=U.hm=U.wm=U.jm=seen.slice(0,7);if(!modal()&&!U.qv)render()}});
 WIDE.addEventListener('change',()=>{if($('.drawer'))close();redraw()});
-/* ===== 차분한 움직임 (버전 29, 민트 디자인) =====
+/* ===== 움직임 (버전 30, 민트 디자인) =====
    기록을 다루는 코드는 그대로 두고, 화면을 그리기 전과 후의 위치를 비교해 짧게 이어 줘요.
-   저절로 움직이거나 터지는 효과는 넣지 않아요. */
+   저절로 움직이거나 터지는 효과는 넣지 않아요. 세기는 끄기 / 차분하게 / 통통하게 (S.meta.fx = 0 / 'calm' / 그 밖) */
 let FUN=()=>SK==='mint'&&S.meta.fx!==0&&!still();
+let POP=()=>FUN()&&S.meta.fx!=='calm',SP='cubic-bezier(.3,1.5,.5,1)';
 let EZ='cubic-bezier(.25,.8,.3,1)';
 let an=(el,kf,o)=>el&&el.animate(kf,{duration:240,easing:EZ,fill:'backwards',...o});
 let qa=(s,r=document)=>[...r.querySelectorAll(s)];
 let inView=r=>r.bottom>0&&r.top<innerHeight&&r.width>0;
-let act=null;
+let act=null,from='';
+/* 그림마다 다른 몸짓. 누른 그림이 다음 화면에서 한 번만 움직여요 */
+let rot=(l,o='50% 50%')=>l.map(d=>({transform:`rotate(${d}deg)`,transformOrigin:o}));
+let SIG={
+ events:[rot([0,-16,15,-14,12,-9,6,0]),620],cal:[[{transform:'perspective(160px) rotateX(0)'},{transform:'perspective(160px) rotateX(-180deg) scale(1.1)'},{transform:'perspective(160px) rotateX(-360deg)'}],720],
+ todos:[[{transform:'none'},{transform:'translateY(4px) scale(1.1,.86)'},{transform:'translateY(-9px) scale(.94,1.1) rotate(-7deg)'},{transform:'scale(1.05,.95)'},{transform:'none'}],560],
+ jobs:[rot([0,16,-13,9,-5,0],'50% 8%'),760],
+ habits:[[{transform:'none',transformOrigin:'50% 100%'},{transform:'scale(.9,1.2) skewX(7deg)',transformOrigin:'50% 100%'},{transform:'scale(1.1,.9) skewX(-7deg)',transformOrigin:'50% 100%'},{transform:'scale(.92,1.18) skewX(5deg)',transformOrigin:'50% 100%'},{transform:'none',transformOrigin:'50% 100%'}],680],
+ plants:[rot([0,-13,11,-7,4,0],'50% 100%'),900],memo:[[{transform:'none'},{transform:'translate(-3px,2px) rotate(-6deg)'},{transform:'translate(3px,-1px) rotate(5deg)'},{transform:'translate(-3px,1px) rotate(-5deg)'},{transform:'translate(2px,0) rotate(3deg)'},{transform:'none'}],520],
+ idea:[[{transform:'none',filter:'none'},{transform:'scale(1.16)',filter:'brightness(1.25) drop-shadow(0 0 9px #ffcf1a)'},{transform:'scale(1)',filter:'none'},{transform:'scale(1.13)',filter:'brightness(1.2) drop-shadow(0 0 9px #ffcf1a)'},{transform:'none',filter:'none'}],820],
+ links:[[{transform:'none'},{transform:'scale(1.2,.84) rotate(8deg)'},{transform:'scale(.88,1.12) rotate(-6deg)'},{transform:'scale(1.06,.96)'},{transform:'none'}],560],
+ money:[[{transform:'none',transformOrigin:'50% 100%'},{transform:'scale(1.14,.82)',transformOrigin:'50% 100%'},{transform:'translateY(-13px) scale(.93,1.1)',transformOrigin:'50% 100%'},{transform:'scale(1.1,.88)',transformOrigin:'50% 100%'},{transform:'translateY(-5px)',transformOrigin:'50% 100%'},{transform:'none',transformOrigin:'50% 100%'}],760],
+ fixed:[[{transform:'none'},{transform:'translateY(-7px) rotate(-5deg)'},{transform:'translateY(3px) rotate(3deg)'},{transform:'none'}],520],
+ weights:[[{transform:'none',transformOrigin:'50% 100%'},{transform:'scale(1.12,.76)',transformOrigin:'50% 100%'},{transform:'scale(.95,1.12)',transformOrigin:'50% 100%'},{transform:'scale(1.04,.95)',transformOrigin:'50% 100%'},{transform:'none',transformOrigin:'50% 100%'}],560],
+ periods:[[{transform:'none'},{transform:'scale(1.2)'},{transform:'scale(.96)'},{transform:'scale(1.16)'},{transform:'none'}],760],
+ backup:[[{transform:'none'},{transform:'translateY(-9px) scale(1.05)'},{transform:'translateY(3px)'},{transform:'none'}],820],set:[rot([0,200,180]),760],
+ drop:[[{transform:'translateY(-14px) scale(.9,1.15)'},{transform:'translateY(2px) scale(1.18,.8)'},{transform:'none'}],520],
+ haru:[[{transform:'none'},{transform:'translateY(5px) scale(1.14,.84)'},{transform:'translateY(-18px) scale(.94,1.1) rotate(10deg)'},{transform:'scale(1.1,.88)'},{transform:'none'}],620]};
+let sign=(e,delay=0)=>{let i=e&&(e.closest('.ico')||e.querySelector('.ico'));if(!i||!POP())return;let [k,d]=SIG[i.dataset.i]||SIG.haru;i.getAnimations().forEach(a=>a.cancel());i.animate(k,{duration:d,easing:'ease-in-out',delay})};
+
 let keyOf=b=>Object.entries(b.dataset).join();
 let secs=()=>{let m=new Map();qa('#app .body>*').forEach(e=>{if(e.matches('.sw,.mz,.sayb'))return;let h=e.matches('h2')?e:e.querySelector('h2'),w=e.querySelector('.sw[data-id]'),k=(h?h.firstChild.textContent:w?w.dataset.id:e.className.split(' ')[0])+e.tagName;if(!m.has(k))m.set(k,e)});return m};
 let rowsOf=()=>new Map(qa('#app .sw[data-id]').slice(0,80).map(e=>[e.dataset.k+'/'+e.dataset.id,e]));
@@ -2670,16 +2697,24 @@ let roll=(el,from,to,dec,unit)=>{let t0=performance.now(),end=el.textContent;el.
 let rollAll=old=>{let l=qa(NUMS);if(l.length===old.length)l.forEach((e,i)=>{let m=e.textContent.match(NRE),o=(old[i]||'').match(NRE);if(!m||!o||m[0]===o[0]||m[2]!==o[2])return;roll(e,+o[1].replace(/,/g,''),+m[1].replace(/,/g,''),(m[1].split('.')[1]||'').length,m[2])})};
 let fade=(e,y=6)=>an(e,[{transform:`translateY(${y}px)`,opacity:0},{transform:'none',opacity:1}],{duration:220});
 /* 고른 표시가 옆으로 미끄러져요 */
-let glide=(el,ps,o,n)=>{let dx=o.left-n.left;if(!el||Math.abs(dx)<2)return;try{el.animate([{transform:`translateX(${dx}px) scaleX(${o.width/n.width})`},{transform:'none'}],{duration:240,easing:EZ,pseudoElement:ps})}catch(e){}};
+let glide=(el,ps,o,n)=>{let dx=o.left-n.left;if(!el||Math.abs(dx)<2)return;try{el.animate(POP()?[{transform:`translateX(${dx}px) scaleX(${o.width/n.width})`},{transform:`translateX(${dx*.4}px) scaleX(${1+Math.min(.45,Math.abs(dx)/n.width*.2)})`,offset:.45},{transform:'none'}]:[{transform:`translateX(${dx}px) scaleX(${o.width/n.width})`},{transform:'none'}],{duration:POP()?320:240,easing:EZ,pseudoElement:ps})}catch(e){}};
 let shift=(e,dy,d)=>an(e,[{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:260,delay:d});
+/* 앱을 처음 열 때 한 번 : 메뉴가 차례로 나타나고 하루가 인사해요 */
+function opening(){qa('.g5 .tl').forEach((e,i)=>an(e,[{transform:'translateY(14px) scale(.8)',opacity:0},{transform:'none',opacity:1}],{delay:60+i*28,duration:360,easing:SP}));an($('.pet .ico'),[{transform:'translateY(40px)'},{transform:'none'}],{delay:260,duration:480,easing:SP})}
+/* 새 화면에 도착했을 때 : 머리의 그림이 몸짓하고 막대가 차올라요 */
+function arrive(f){
+  let i=$('.sayb .ico');if(i&&f===i.dataset.i)sign(i,140);else an(i,[{transform:'scale(.6)',opacity:0},{transform:'none',opacity:1}],{duration:340,easing:SP});
+  an($('.tabs [aria-current] svg+svg'),[{transform:'scale(.6)'},{transform:'none'}],{duration:340,easing:SP});
+  qa('.cat p i').forEach((e,k)=>an(e,[{transform:'scaleX(0)',transformOrigin:'0 50%'},{transform:'none',transformOrigin:'0 50%'}],{delay:120+k*50,duration:520}));
+  qa('.card polyline').forEach(e=>{let n=e.getTotalLength();e.animate([{strokeDasharray:n,strokeDashoffset:n},{strokeDasharray:n,strokeDashoffset:0}],{duration:620,delay:120,easing:EZ,fill:'backwards'})})}
 function play(o){
-  document.documentElement.classList.toggle('fun',FUN());if(!FUN())return;onScroll();let A0=act;act=null;if(!o)return;
+  document.documentElement.classList.toggle('fun',FUN());document.documentElement.classList.toggle('pop',POP());if(!FUN())return;onScroll();let A0=act,F0=from;act=null;from='';if(!o){if(U.r==='all'&&POP())opening();return}
   let n=snap(),tb=$('.tabs [aria-current]');
   if(tb&&o.r!==n.r&&o.tab&&n.tab&&n.tab.width&&o.tab.width)glide(tb,'::before',o.tab,n.tab);
   if(o.ct&&n.ct)glide($('.ctab [aria-pressed=true]'),'::after',o.ct,n.ct);if(o.r===n.r&&o.sg&&n.sg)glide($('.seg [aria-pressed=true]'),'::after',o.sg,n.sg);
   /* 다른 화면으로 : 내용만 살짝 떠오르며 나타나요 */
-  if(o.p!==n.p){if(o.p.slice(0,-1)!==n.p.slice(0,-1))qa('#app .body>*').forEach(e=>{if(!e.matches('.mz,.sayb,.mcap,.seg')&&inView(e.getBoundingClientRect()))fade(e)});return}
-  if(U.r==='all'){let b=$('.bns'),c=$('.crc');if(b&&o.bn){b.style.scrollSnapType='none';b.scrollLeft=o.bn;b.style.scrollSnapType=''}if(c)c.scrollLeft=o.cr;if(o.mt!==n.mt)fade($('.g5'));else if(n.mx&&!o.mx)qa('.g5 .tl').slice(10).forEach(e=>fade(e))}
+  if(o.p!==n.p){if(o.p.slice(0,-1)!==n.p.slice(0,-1))qa('#app .body>*').forEach(e=>{if(!e.matches('.mz,.sayb,.mcap,.seg')&&inView(e.getBoundingClientRect()))fade(e)});if(POP()&&o.r!==n.r)arrive(F0);return}
+  if(U.r==='all'){let b=$('.bns'),c=$('.crc');if(b&&o.bn){b.style.scrollSnapType='none';b.scrollLeft=o.bn;b.style.scrollSnapType=''}if(c)c.scrollLeft=o.cr;if(o.mt!==n.mt)fade($('.g5'));else if(n.mx&&!o.mx)qa('.g5 .tl').slice(10).forEach((e,i)=>POP()?an(e,[{transform:'scale(.7)',opacity:0},{transform:'none',opacity:1}],{delay:i*35,duration:320,easing:SP}):fade(e))}
   if(o.ym!==n.ym){let cal=o.y!==n.y,d=(cal?o.y<n.y:o.ym<n.ym)?1:-1;qa(cal?'.cal .wk':'.bdg').forEach(e=>an(e,[{transform:`translateX(${d*16}px)`,opacity:0},{transform:'none',opacity:1}],{duration:220}))}
   qa('#app [role=switch]').forEach(b=>{let v=o.sw.get(keyOf(b)),i=b.querySelector('i');if(v===undefined||v===b.getAttribute('aria-checked')||!i)return;let on=v==='false';try{i.animate([{transform:`translateX(${on?0:16}px)`},{transform:`translateX(${on?16:0}px)`}],{duration:200,easing:EZ,pseudoElement:'::after'})}catch(e){}});
   rollAll(o.nums);
@@ -2693,19 +2728,28 @@ function play(o){
   o.rows.forEach((v,k)=>{if(n.rows.has(k)||v.r.height<8||!inView(v.r))return;let mine=done&&A0.id===v.e.dataset.id;if(!mine&&(n.n>=o.n||v.e.classList.contains('moved')))return;ghost(v,mine)})}
 function ghost({e,r},done){
   e.classList.remove('drag','moved','hit','full');e.classList.add('ghost0');Object.assign(e.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});e.setAttribute('aria-hidden','true');e.inert=true;let c=e.lastElementChild;if(c)c.style.transform='';
-  if(done){let k=e.querySelector('.ck'),w=e.querySelector('.row');if(k)k.setAttribute('aria-pressed','true');if(w)w.classList.add('done')}
+  if(done){let k=e.querySelector('.ck'),w=e.querySelector('.row');if(k){k.setAttribute('aria-pressed','true');if(POP())an(k.querySelector('i'),[{transform:'scale(.6)'},{transform:'scale(1.2)',offset:.55},{transform:'none'}],{duration:220,easing:'ease-out'})}if(w)w.classList.add('done')}
   document.body.append(e);let a=e.animate(done?[{opacity:1},{opacity:1,offset:.6},{opacity:0}]:[{opacity:1},{opacity:0}],{duration:done?260:160,easing:'ease-out',fill:'forwards'});a.onfinish=a.oncancel=()=>e.remove()}
 {let r0=render,q=false,first=null;render=function(){let o=document.documentElement.classList.contains('fun')&&FUN()&&$('#app').firstChild?snap():null;r0();ST=stat();if(!q){q=true;first=o;queueMicrotask(()=>{q=false;play(first)})}};
  /* 체크한 줄은 표시가 채워진 걸 보여준 다음 옅어져요 */
  let t0=A.todo;A.todo=e=>{let x=find('todos',e.id);act={id:e.id,on:!x.done};t0(e)};
- /* 하루 : 살짝 통 하고 인사만 */
- let bob=()=>an($('#pet .ico'),[{transform:'none'},{transform:'translateY(-3px)',offset:.4},{transform:'none'}],{duration:280,easing:'ease-in-out'});
- let h0=hop;hop=function(){FUN()?bob():h0()};let p0=party;party=function(){SK==='mint'?hop():p0()}}
+ /* 하루 : 누를 때마다 다른 몸짓과 한마디 */
+ let H=[SIG.haru[0],[{transform:'none'},{transform:'scale(1.16,.84)'},{transform:'scale(.9,1.12)'},{transform:'scale(1.04,.97)'},{transform:'none'}],rot([0,-14,12,-8,5,0],'50% 90%'),rot([0,380,360]),[{transform:'none'},{transform:'translateY(46px)',offset:.35},{transform:'translateY(46px)',offset:.5},{transform:'translateY(-5px)',offset:.82},{transform:'none'}]],hi=0;
+ let bob=()=>an($('#pet .ico')||POP()&&$('.sayb .ico'),[{transform:'none'},{transform:'translateY(-4px)',offset:.4},{transform:'none'}],{duration:300,easing:'ease-in-out'});
+ let h0=hop;hop=function(){FUN()?bob():h0()};let p0=party;party=function(){SK==='mint'?hop():p0()};
+ let k0=A.poke;A.poke=e=>{k0(e);if(!POP())return;let i=$('#pet .ico');$('#pet').style.overflow='hidden';i.getAnimations().forEach(a=>a.cancel());i.animate(H[hi++%H.length],{duration:560,easing:'ease-in-out'});fade($('#say'),5)};
+ /* 창이 열릴 때 고를 그림이 차례로 */
+ let s0=sheet;sheet=function(h){s0(h);if(!POP())return;qa('.sheet .pick .tl').forEach((e,i)=>an(e,[{transform:'scale(.75)',opacity:0},{transform:'none',opacity:1}],{delay:90+i*24,duration:300,easing:SP}));sign($('.sheet h2 .ico'),220)};
+ /* 물 주기 : 물방울이 톡 떨어져요 */
+ let w0=A.wtr;A.wtr=e=>{w0(e);if(!POP()||!wlog()[e.d])return;let b=qa('.bdg [data-a=wtr]').find(b=>b.dataset.d===e.d),v=b&&b.querySelector('svg');if(v){b.classList.remove('pop');an(v,SIG.drop[0],{duration:460,easing:'ease-in'})}else sign(qa('.swt').find(b=>b.dataset.a==='wtr'))};
+ let c0=A.theme;A.theme=e=>{c0(e);if(POP())an(qa('.th').find(b=>b.dataset.v===e.v)?.querySelector('span'),[{transform:'scale(.7)'},{transform:'none'}],{duration:360,easing:SP})};
+ document.addEventListener('click',e=>{let b=e.target.closest('[data-a=go]'),i=b&&b.querySelector('.ico');from=i?i.dataset.i:'';if(b&&b.dataset.r===U.r)from=''},true);
+ document.addEventListener('mouseover',e=>{let b=e.target.closest('.tl');if(b&&!b.contains(e.relatedTarget)&&matchMedia('(hover:hover)').matches)sign(b)})}
 /* 추가 단추 접기 */
 let ly=0;function onScroll(){let y=scrollY,f=$('.fab');if(!FUN()){f.classList.remove('min');return}if(Math.abs(y-ly)>6||y<20){f.classList.toggle('min',y>ly&&y>80);ly=y}}
 addEventListener('scroll',onScroll,{passive:true});
-A.fxsw=()=>{S.meta.fx=S.meta.fx===0?1:0;save();let y=scrollY;render();scrollTo(0,y)};
-{let v0=V.set;V.set=()=>{let h=v0();if(SK!=='mint')return h;let i=h.indexOf('<section class="card"><h2>하단 메뉴');return h.slice(0,i)+`<section class="card"><h2>움직임</h2><button class="swt" role="switch" aria-checked="${S.meta.fx!==0}" data-a="fxsw"><b>부드러운 움직임<span class="s2">${still()?'기기 설정의 ‘동작 줄이기’가 켜져 있어서 지금은 쉬고 있어요':'화면과 목록이 바뀔 때 짧게 이어져요'}</span></b><i></i></button></section>`+h.slice(i)}}
+A.fxset=e=>{S.meta.fx=e.v==='0'?0:e.v;save();let y=scrollY;render();scrollTo(0,y)};
+{let v0=V.set;V.set=()=>{let h=v0();if(SK!=='mint')return h;let i=h.indexOf('<section class="card"><h2>하단 메뉴'),c=S.meta.fx===0?'0':S.meta.fx==='calm'?'calm':'pop';return h.slice(0,i)+`<section class="card"><h2>움직임</h2><p class="hint">${still()?'기기 설정의 ‘동작 줄이기’가 켜져 있어서 지금은 쉬고 있어요.':'누르거나 바뀔 때 얼마나 움직일지 골라요.'}</p><div class="chips">${[['pop','통통하게'],['calm','차분하게'],['0','끄기']].map(([v,n])=>`<button data-a="fxset" data-v="${v}" aria-pressed="${v===c}">${n}</button>`).join('')}</div></section>`+h.slice(i)}}
 {let s,t;try{s=localStorage.getItem('haru-skin');t=localStorage.getItem({friends:'haru-theme11',cloud:'haru-theme',mint:'haru-theme27'}[skinKey(s)]||'haru-theme17')||(s==='mint'?'mint':localStorage.getItem('haru-theme'))}catch(e){}dress(s,t)}
 history.scrollRestoration='manual';
 let tellFixed=m=>toast(`고정 지출 ${m.length}건을 가계부에 적었어요`,()=>{U.mm=now().slice(0,7);go('money')},'보러 가기');
