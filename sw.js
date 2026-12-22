@@ -1,6 +1,6 @@
 /* 한 번 열면 인터넷 없이도 열리게 해 주는 파일 */
-let NAME = 'haru-v11';
-let FILES = ['./', 'config.js', 'font.woff2', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+let NAME = 'haru-v15';
+let FILES = ['./', 'config.js', 'font-title.woff2', 'font-body.woff2', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
