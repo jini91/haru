@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icon-180.png?v=33">
 <link rel="icon" href="icon-192.png?v=33">
 <script>/* 고른 바탕화면 아이콘 : 추가하기를 누를 때 이 그림이 쓰여요 */
-let icNow='';function icUse(k){icNow=['room','sea','isle','mint','pop','cloud','friends'].includes(k)?k:'';try{icNow?localStorage.setItem('haru-icon',icNow):localStorage.removeItem('haru-icon')}catch(e){}
+let icNow='';function icUse(k){icNow=['room','sea','pop','cloud','friends','nap','jelly','sun','dal','byul','gureum','heart','loaf','tulip'].includes(k)?k:'';try{icNow?localStorage.setItem('haru-icon',icNow):localStorage.removeItem('haru-icon')}catch(e){}
 let s=(r,h)=>document.querySelector('link[rel="'+r+'"]').setAttribute('href',h),n=icNow?'icon-'+icNow+'-':'icon-',v=icNow?'?v=52':'?v=33';s('apple-touch-icon',n+'180.png'+v);s('icon',n+'192.png'+v);s('manifest',icNow?'manifest-'+icNow+'.webmanifest':'manifest.webmanifest')}
 {let q=new URLSearchParams(location.search).get('icon'),k='';try{k=localStorage.getItem('haru-icon')||''}catch(e){}icUse(q===null?k:q)}</script>
 <style>.fab .fx{display:none}</style>
@@ -4019,7 +4019,7 @@ A.mgundo=()=>{if(!mgOld)return;S=mgOld;mgOld=null;save();wear();close();render()
 A.mgrep=()=>sheet(`<h2>파일의 기록으로 바꿀까요?</h2><p class="mg-s">지금 이 기기에 있는 기록 ${LISTS.reduce((s,k)=>s+S[k].length,0)}개는 지워지고, 가져온 파일의 내용만 남아요.</p><div class="acts"><button class="btn gray" data-a="close">취소</button><button class="btn kill" data-a="restore">바꾸기</button></div>`);
 /* ===== 바탕화면 아이콘 고르기 (버전 52) =====
    바탕화면에 추가하는 순간의 그림이 그대로 남아요. 그래서 고른 다음 다시 추가해야 바뀌어요 */
-let ICN=[['','빼꼼 하루'],['room','고양이'],['sea','고래'],['isle','하늘 섬'],['mint','웃는 달력'],['pop','작은 그림'],['cloud','구름 하루'],['friends','파란 하루']];
+let ICN=[['','빼꼼 하루'],['room','고양이'],['sea','고래'],['pop','작은 그림'],['cloud','구름 하루'],['friends','파란 하루'],['nap','낮잠 고양이'],['loaf','식빵 고양이'],['jelly','해파리'],['tulip','튤립'],['sun','해님'],['dal','달님'],['byul','별님'],['gureum','구름님'],['heart','하트님']];
 let icSrc=k=>k?`icon-${k}-180.png?v=52`:'icon-180.png?v=33',icAlone=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 {let v0=V.set;V.set=()=>{let h=v0(),i=h.indexOf('<section class="card"><h2>컬러 테마');return h.slice(0,i)+`<section class="card"><h2>바탕화면 아이콘</h2><p class="hint">고른 다음 바탕화면에 새로 추가하면 바뀌어요.</p><div class="dzs ics">${ICN.map(([k,n])=>`<button class="dz" data-a="icset" data-v="${k}" aria-pressed="${k===icNow}"><img src="${icSrc(k)}" alt="" width="60" height="60"><b>${n}</b></button>`).join('')}</div></section>`+h.slice(i)}}
 A.icset=e=>{icUse(e.v);keepY();let ph=/iPhone|iPad|Android/.test(navigator.userAgent)||navigator.standalone!==undefined&&navigator.maxTouchPoints>1,al=icAlone();
