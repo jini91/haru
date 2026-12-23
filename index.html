@@ -2205,6 +2205,22 @@ html.btt .spsky[style*="--sa"]{background:linear-gradient(var(--bt) 52px,var(--s
 html.btt.p body::before{background:var(--bt)}
 }
 @media (min-width:600px) and (max-width:699px){html.btt.p .hero,html.btt.btt.p .t-all.hero{background-size:100% 58px,cover}}
+/* 버전 78 : 버전 2, 3, 4 를 폰에서 내릴 때 위에 막대(바탕과 제목)가 생기지 않고 동그란 단추만 떠 있어요 */
+@media (max-width:699px){
+html.btt:not(.p) .hero::before,html.btt:not(.p) .ht b{display:none!important}
+html.btt:not(.p) .hero{pointer-events:none}html.btt:not(.p) .hero button{pointer-events:auto}
+html.btt.p.p .mini{transform:none;visibility:visible;background:none;box-shadow:none;padding:0;pointer-events:none;height:0}
+html.btt.p .mini b{display:none}
+html.btt.p .mini button{position:absolute;isolation:isolate;width:44px;height:44px;margin:0;padding:0;display:grid;place-items:center;color:#8a5f4b;pointer-events:auto;top:calc(var(--top) + 12px);right:14px}
+html.btt.p .mini .back{top:calc(var(--top) + 14px);left:16px;right:auto}
+html.btt.p body:has(.t-all.hero) .mini button{top:calc(var(--top) + 10px);right:12px;width:40px;height:40px}html.btt.p body:has(.t-all.hero) .mini svg{width:20px;height:20px}
+html.btt.p .mini button::before{content:"";position:absolute;inset:-4px;border:20px solid transparent;border-image:url(p-f-cream.webp) 74 fill/20px stretch;z-index:-1;pointer-events:none;filter:drop-shadow(0 2px 3px #6b5a3a40);background:#fffff9 padding-box}
+html.btt.p .hero :is(.menu.bg,.back){visibility:hidden}
+/* 링크와 검색은 메뉴 안에 있어서 위에서는 뺐어요 */
+html.btt .hero :is([data-a=paste],[data-r=find]){display:none!important}
+/* 아래로 당기면 그림 위로 바탕이 드러나서, 맨 위에 있을 때는 그림에 가려지는 데까지 하늘색이에요. 내리면(.sc) 원래 바탕으로 */
+html.btt body:not(.sc) .spsky[style*="--sa"]{background:linear-gradient(var(--bt) 300px,var(--sa) 340px,var(--sb) 70%) var(--bt)!important}
+}
 </style>
 <style data-skin="plush" media="not all">
 /* 털 인형 (버전 56, 테마는 62). 털 방석은 그림(p-f-색.webp)을 9칸으로 나눠 가장자리에 둘러요 */
@@ -5221,11 +5237,13 @@ let BTK='cal todos idea links memo events plants money jobs habits fixed periods
 let BTP={plush:['#90d0fa','#a7dbfc'],snow:['#aad1f8','#bcdbf9'],fall:['#ffd9af','#ffe2bc'],lav:['#cbb8f5','#dac6ef'],room:['#d1d8bb','#dbe1b9']};
 let BTM=matchMedia('(max-width:699px)'),btMul=(a,b)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*parseInt(b.slice(i,i+2),16)/255).toString(16).padStart(2,'0')).join('');
 let btOn=()=>(SK==='plush'||SK==='fur')&&BTM.matches;
-/* 지금 화면의 맨 위 색. 내려서 머리줄이 하얘지면 그 색으로 */
+/* 위쪽 그림이 다 올라가서 안 보이는지. 그때부터 시간 칸은 종이 색이에요 */
+let btPast=()=>{let e=$(SK==='plush'?'.hero':'.mrp');return !!e&&scrollY>0&&e.getBoundingClientRect().bottom<=22};
+/* 지금 화면의 맨 위 색 */
 function btCol(){
-  let all=U.r==='all',sc=document.body.classList.contains('sc');
+  let all=U.r==='all',sc=btPast();
   if(U.r==='talk'){let w=$('.tkw');if(w)return SK==='plush'?'#fff6df':mix(getComputedStyle(document.documentElement).getPropertyValue('--main-bg').trim()||'#ffe4ee','#ffffff',.45)}
-  if(SK==='plush')return sc?'#fffefa':(BTP[themeKey(myTheme())]||BTP.plush)[all?0:1];
+  if(SK==='plush')return sc?getComputedStyle(document.documentElement).getPropertyValue('--bg').trim():(BTP[themeKey(myTheme())]||BTP.plush)[all?0:1];
   let n=frNight();if(all&&q4On()){let c=BTP[q4B()][0];return n?btMul(c,'#7472b6'):c}
   if(all)return n?'#2f2a60':palette(myTheme()).s[0];if(sc)return '#ffffff';
   let i=$('.mrp i'),r=U.r==='todo'?U.todo:U.r==='rec'?U.rec:U.r,k=({today:'todos',shifts:'jobs',jobset:'jobs',find:'memo'})[r]||(BTK.includes(r)?r:'cat');
@@ -5234,7 +5252,7 @@ function btGo(){
   let h=document.documentElement,on=btOn();h.classList.toggle('btt',on);if(!on||!db&&!S)return;let c=btCol();h.style.setProperty('--bt',c);if(U.r==='all'&&SK==='fur'&&q4On())h.style.setProperty('--q4t',c);
   let m=$('meta[name=theme-color]');if(m.content!==c)m.content=c}
 document.body.insertAdjacentHTML('beforeend','<i id="bts" aria-hidden="true"></i>');
-{let was=null;addEventListener('scroll',()=>{let s=document.body.classList.contains('sc');if(s!==was){was=s;if(btOn())btGo()}},{passive:true})}
+{let was=null;addEventListener('scroll',()=>{if(!btOn())return;let s=btPast();if(s!==was){was=s;btGo()}},{passive:true})}
 BTM.addEventListener('change',()=>{if(S){if(!btOn())applyTheme(myTheme());btGo()}});
 function pane(){
   if(!pcOn())return;let b=$('#app .pcb');if(!b||U.r==='all')return;let r=U.r==='todo'?U.todo:U.r==='rec'?U.rec:U.r==='memo'?U.nt:U.r,sg=b.querySelector(':scope>.seg'),mk=(c,t='div')=>{let e=document.createElement(t);e.className=c;return e};
