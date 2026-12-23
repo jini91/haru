@@ -2189,7 +2189,7 @@ body .v2c.v2c{display:flex;gap:10px;max-width:none;overflow-x:auto;overscroll-be
 .v2c .vc{flex:none;width:136px}@media (min-width:700px){.v2c .vc{flex:1 0 128px;width:auto;max-width:200px}}
 .vp .q4v{position:absolute;inset:0;display:block}.q4v img{position:absolute;height:62%;width:auto;left:21%;bottom:8%;translate:-50% 0}.q4v img:nth-child(2){left:79%}.q4v img:nth-child(3){left:50%;bottom:3%;height:74%}
 .nts.q4n{grid-template-columns:repeat(2,minmax(0,1fr))}.q4n img{width:34px;height:34px;object-fit:contain;display:block;margin:0 auto 4px}
-/* 버전 76 : 아이폰 맨 위 시간 칸과 그림을 한 색으로 이어요 (폰에서만) */
+/* 버전 77 : 아이폰 맨 위 시간 칸과 그림을 한 색으로 이어요 (폰에서만) */
 #bts{display:none}
 @media (max-width:699px){
 html.btt.btt body{background:var(--bt)}
@@ -2199,6 +2199,10 @@ html.btt.btt.p .hero{background-image:linear-gradient(var(--bt) 5px,color-mix(in
 html.btt.btt.p .t-all.hero{background-size:100% calc(var(--top) + 58px),auto 100%;background-position:0 0,50% 100%}
 html.btt #app:has(.q4r)::after,html.btt .mrp::after{content:"";position:absolute;left:0;right:0;top:0;height:58px;z-index:-1;background:linear-gradient(var(--bt) 5px,color-mix(in srgb,var(--bt) 0%,transparent));pointer-events:none}
 html.btt .mrp::after{z-index:1}
+html.btt #app:has(.q4r)::after{height:100px}
+/* 화면 전체에 붙은 바탕은 아이폰이 그 맨 위 색을 시간 칸까지 늘려 칠해요. 그래서 맨 위는 늘 --bt 예요 */
+html.btt .spsky[style*="--sa"]{background:linear-gradient(var(--bt) 52px,var(--sa) 110px,var(--sb) 70%) var(--bt)!important}
+html.btt.p body::before{background:var(--bt)}
 }
 @media (min-width:600px) and (max-width:699px){html.btt.p .hero,html.btt.btt.p .t-all.hero{background-size:100% 58px,cover}}
 </style>
@@ -3054,7 +3058,7 @@ let count=r=>{let t=now();return r==='events'?bars(t,t,1).filter(b=>b.k==='event
 let home=()=>{
   let t=now(),h=nextHol(7),nt=night()?' mrnt':'',n=leftToday(),e=coming().find(o=>o.d>t||!o.x.time||o.x.time>=new Date().toTimeString().slice(0,5)),td=show('todos')?S.todos.filter(x=>!x.done&&(!x.date||x.date<=t)).sort(byTodo):[],hb=show('habits')?S.habits.filter(x=>habitOn(x,t)&&!habitDone(x,t)):[],l=[...td.map(todoRow),...hb.map(habitRow)],[x,y,w,q]=RC,hr=new Date().getHours();
   let spot=Object.keys(LB).sort((a,b)=>ROOM.b[b][2]*ROOM.b[b][3]-ROOM.b[a][2]*ROOM.b[a][3]).map(r=>{let [a,b,c,d]=ROOM.b[r],[dx,dy,un]=LB[r],k=count(r);return `<button class="mro${un?' mrun':''}" data-a="room" data-r="${r}" style="left:${a}%;top:${b}%;width:${c}%;height:${d}%"><span style="--dx:${dx};--dy:${dy}">${R[r].n}${k?`<b>${k>99?'99+':k}</b>`:''}</span></button>`}).join('');
-  return hero(md(t))+`<div class="spsky${nt}"${FR&&q4On()?` style="background:${q4Bg()}"`:''}></div><div class="mrg"><small>${md(t).replace(/ \((.)\)/,' $1요일')}${h?` · ${h[0]?`${h[1]} ${h[0]}일 전`:h[1]}`:''}</small><h1 id="say">${hr<5||hr>=22?'오늘도 수고했어요':hr<11?'좋은 아침이에요':hr<18?'오늘은 뭐부터 할까요?':'오늘 하루 어땠어요?'}</h1><button class="mrn" data-a="go" data-r="today">${n?`오늘 <b>${n}개</b> 남았어요`:'오늘 할 일을 다 했어요'}${CHEV}</button></div>
+  return hero(md(t))+`<div class="spsky${nt}"${FR&&q4On()?` style="background:${q4Bg()};${q4Sv()}"`:''}></div><div class="mrg"><small>${md(t).replace(/ \((.)\)/,' $1요일')}${h?` · ${h[0]?`${h[1]} ${h[0]}일 전`:h[1]}`:''}</small><h1 id="say">${hr<5||hr>=22?'오늘도 수고했어요':hr<11?'좋은 아침이에요':hr<18?'오늘은 뭐부터 할까요?':'오늘 하루 어땠어요?'}</h1><button class="mrn" data-a="go" data-r="today">${n?`오늘 <b>${n}개</b> 남았어요`:'오늘 할 일을 다 했어요'}${CHEV}</button></div>
   ${FR&&q4On()?q4Room():`<div class="mroom${nt}${n?'':' mrup'}"><div class="mrm"><img src="${FR?frSrc(room3(),nt):`room${nt?'-n':''}.webp`}" width="1240" height="1200" alt="" draggable="false"><i class="mrc" style="left:${x/12.4}%;top:${y/12}%;width:${w/12.4}%;height:${q/12}%"></i>${date(ROOM.m,'1240 1200')}</div><button class="mro pet" id="pet" data-a="cat" aria-label="고양이 쓰다듬기" style="left:13%;top:39%;width:16%;height:22%"></button>${spot}${FR?frLamp():''}</div>`}
   <section class="card"><h2>모든 메뉴</h2><div class="g5">${ord(MENU).slice(0,U.mx?99:10).map(r=>B.tile(r)).join('')}</div><button class="gm ${U.mx?'x':'d'}" data-a="mmore" aria-expanded="${!!U.mx}"><span>${U.mx?'접기':'메뉴 더보기'}</span>${CHEV}</button></section>
   <button class="mrx" data-a="go" data-r="events">${B.icon('events',46)}<span><small>다음 일정</small><b>${e?esc(e.x.title):'아직 없어요'}</b>${e?`${e.d<=t?'오늘':when(e.d)} ${e.x.time?tm(e.x.time):'하루 종일'}`:'일정을 적어 보세요'}</span>${CHEV}</button>
@@ -5188,6 +5192,7 @@ let Q4C={plush:['#2f6b22','#8fcf62','#e9f6d8'],snow:['#5f7fb0','#eaf1fc','#dfe8f
 let Q4D={menu:[['cat',108,94,136],['cloud',287,94,136],['sun',195,84,164]],big:[['cat',84,40,186],['cloud',307,40,186],['sun',195,22,226]]};
 let Q4M=[['cal',42,226,50],['todos',112,246,46],['events',195,262,46],['links',278,246,42],['memo',348,226,50],['plants',34,132,48],['weights',357,132,46],['habits',56,40,54],['money',148,24,58],['jobs',242,24,56],['periods',334,40,50]];
 let q4Bg=()=>{let [,a,b]=Q4C[q4B()];return frNight()?'linear-gradient(#2a2766,#4a4390)':`linear-gradient(${a},${b} 70%)`};
+let q4Sv=()=>{let [,a,b]=Q4C[q4B()];return frNight()?'--sa:#2a2766;--sb:#4a4390':`--sa:${a};--sb:${b}`};
 let q4Room=()=>{
   let n=frNight(),b=q4B(),big=q4Big(),at=(x,y,h)=>`style="--x:${x-195};--y:${y};--h:${h}"`,t=now(),
   num=r=>r==='events'?bars(t,t,1).filter(e=>e.k==='events').length:r==='todos'?dueTodos().length:r==='jobs'?unpaid().length:0;
@@ -5208,7 +5213,7 @@ V.v4=()=>{let on=q4On(),b=on?q4B():'',nt=S.meta.nt||'';
   return hero('버전 4',on?'오늘은 어디로 놀러 갈까요?':'배경을 누르면 바뀌어요','joy','set')+`<section class="card"><h2>배경</h2><p class="hint">첫 화면에서 인형 친구들이 놀 곳이에요.</p><div class="dzs tms q4t">${Object.entries(PLT).map(([k,v])=>`<button class="dz" data-a="q4bg" data-v="${k}" aria-pressed="${k===b}"><img class="bg" src="${v.p}" alt=""><b>${v.n}</b></button>`).join('')}</div></section>
   <section class="card"><h2>첫 화면 모습</h2><p class="hint">첫 화면의 동그란 단추로도 바꿔요.</p><div class="nts q4n">${[['menu','메뉴 친구들과','눌러서 바로 가요','p-i-all.webp'],['big','인형만 크게','셋이 크게 보여요','p-face.webp']].map(([v,n,s,p])=>`<button data-a="q4m" data-v="${v}" aria-pressed="${on&&(v==='big')===q4Big()}"><img src="${p}" alt="">${n}<small>${s}</small></button>`).join('')}</div></section>
   ${ntCard(nt)}${icRow(ICP)}`};
-/* ===== 아이폰 맨 위 시간 칸 색 (버전 76) =====
+/* ===== 아이폰 맨 위 시간 칸 색 (버전 77) =====
    버전 2, 3, 4 를 폰에서 볼 때 시간과 배터리가 나오는 칸을 화면 맨 위 그림과 같은 색으로 맞춰요.
    아이폰은 버전에 따라 theme-color, 바탕색, 맨 위에 붙은 띠 가운데 하나를 보고 칠해서 셋 다 같은 색으로 둬요 (--bt).
    그림 맨 위는 같은 색에서 스르르 시작해서 경계가 안 보여요. BTR 은 방 그림을 메뉴마다 가까이 본 자리의 맨 위 색이에요 */
