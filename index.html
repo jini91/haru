@@ -21,7 +21,7 @@ let s=(r,h)=>document.querySelector('link[rel="'+r+'"]').setAttribute('href',h),
 if(/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';
 {let q=new URLSearchParams(location.search).get('icon'),k='';try{k=localStorage.getItem('haru-icon')||''}catch(e){}icUse(q===null?k:q)}</script>
 <style>.fab .fx{display:none}</style>
-<style data-skin="pop mint isle sea room">
+<style data-skin="pop mint isle sea room fur">
 /* v17 : 흰 바탕, 작은 고딕 글씨, 옅은 색 타일 위의 작은 그림, 회색 띠로 나눈 구역 */
 
 :root{--s14:12px;--bg:#fff;--ink:#22252d;--sub:#6d7280;--line:#eceef3;--fill:#f4f5f8;--band:#f5f6f8;--chip:#eef0f4;--dark:#2c3345;--off:#b7bdc9;
@@ -388,7 +388,7 @@ body .dzs{gap:14px 12px;margin-top:10px}
 body .dz{font-size:11px}body .dz svg{border-radius:10px;margin-bottom:7px;box-shadow:0 0 0 1px var(--line)}
 body .dz b{font-size:13px}body .dz[aria-pressed=true] svg{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--acc)}
 </style>
-<style data-skin="mint isle sea room" media="not all">
+<style data-skin="mint isle sea room fur" media="not all">
 /* v27 : 배달앱처럼 민트 머리 + 흰 판. 작은 아이콘(pop) 스타일 위에 덧입혀요.
    치수는 참고 화면을 아이폰 폭으로 맞춰 잰 값 : 바깥 여백 14, 검색창 44, 타일 60(모서리 19), 회색 띠 10 */
 :root{--ink:#1b1c20;--sub:#6c7078;--line:#eceef2;--fill:#f3f4f8;--band:#f3f4f8;--chip:#f3f4f8;--dark:#1b1c20;--off:#9ea3ae;--main:#30fadc;--on:#1b1c20;--pb:#1b1c20;--pt:#fff;--blue:#5a45f2;--pinkb:#ff3d9a;--p:16px}
@@ -500,7 +500,7 @@ main{padding-bottom:calc(var(--bot) + 150px)}
 #side{border-right-color:var(--line)}.body>.seg{margin-top:-14px}
 }
 </style>
-<style data-skin="mint isle sea room" media="not all">
+<style data-skin="mint isle sea room fur" media="not all">
 /* v30 : 누르거나 내용이 바뀔 때만 움직여요. fun 은 차분하게, pop 까지 붙으면 통통하게. (앱 관리 > 움직임에서 끌 수 있어요) */
 .ghost0{position:fixed;z-index:4;pointer-events:none;margin:0!important;overflow:hidden;background:#fff}
 .fun .push .body,.fun .push .ht,.fun .pull .body,.fun .pull .ht{animation:none}
@@ -524,7 +524,7 @@ main{padding-bottom:calc(var(--bot) + 150px)}
 /* 글자를 치는 동안에는 흐림 효과를 쉬게 해요 */
 .typing .tabs{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}
 </style>
-<style data-skin="mint pop cloud friends isle sea room" media="not all">
+<style data-skin="mint pop cloud friends isle sea room fur" media="not all">
 /* v32 : 모든 디자인에서 함께 쓰는 반응 */
 .pop .tl,.pop .crc button{transition:translate .36s cubic-bezier(.3,1.7,.5,1)}
 .pop .bn,.pop .gl button{transition:transform .36s cubic-bezier(.3,1.7,.5,1)}
@@ -1299,7 +1299,7 @@ main{padding-bottom:80px}
 .look .sayb{background:radial-gradient(circle at calc(100% - 42px) 34px,rgba(255,255,255,.42) 0 34px,#0000 35px),radial-gradient(circle at calc(100% - 104px) 58px,rgba(255,255,255,.3) 0 17px,#0000 18px),radial-gradient(circle at 34% 72px,rgba(255,255,255,.24) 0 30px,#0000 31px),var(--main)}
 @media (min-width:561px){.look .sky{left:auto;right:14px;width:390px;-webkit-mask:linear-gradient(90deg,#0000,#000 22%,#000 86%,#0000);mask:linear-gradient(90deg,#0000,#000 22%,#000 86%,#0000)}}
 </style>
-<style data-skin="isle sea room" media="not all">
+<style data-skin="isle sea room fur" media="not all">
 /* v41 우주, v42 하늘 섬과 디저트, v43 바닷속이 함께 써요 : 밤하늘 첫 화면, 행성이 걸린 흰 화면, 노란 둥근 단추 */
 :root{--ink:#17336b;--sub:#626a8e;--line:#e8e8f6;--fill:#f2f2fc;--band:#f2f2fc;--chip:#f2f2fc;--dark:#1d1f4d;--off:#9aa0bf;--p:22px;--red:#d5344b;--hol:#d5344b;--ye:linear-gradient(#ffcb2e,#ffae0d)}
 body::before{display:none}
@@ -1392,7 +1392,7 @@ main{overflow:clip;min-height:100dvh}
 </style>
 <style data-skin="isle" media="not all">.pl{background-image:url(isle.webp)}.u1{fill:#cfe6ff;opacity:.42}.nx::before{background:linear-gradient(#ffc23d,#ffab1a 220px)}</style>
 <style data-skin="sea" media="not all">.pl{background-image:url(sea.webp)}.u1{fill:#9fe4ee;opacity:.4}.nx::before{background:linear-gradient(#ffc23d,#ffab1a 220px)}</style>
-<style data-skin="room" media="not all">
+<style data-skin="room fur" media="not all">
 /* v44 미니 방 */
 :root{--ink:#4a3a5e;--sub:#7b6684;--line:#f3e6ec;--fill:#f4f4f6;--band:#f4f4f6;--chip:#f4f4f6;--tint:#fbf1f4;--ye:var(--dk2)}
 .spsky{background:linear-gradient(var(--r1),var(--r2) 55%,var(--r3))}.spsky.mrnt{background:linear-gradient(#2f2a60,#4a3f85 60%,#6d5296)}
@@ -1425,6 +1425,12 @@ main{overflow:clip;min-height:100dvh}
 @media (min-width:960px){.body>.sayb.mrh{margin:-52px 0 16px!important;padding:0}.mrg{margin-top:-40px}.t-cal+.body>.sayb.mrh:not(.cal):not(.chips){margin:-52px 0 14px!important}.t-cal+.body{padding-top:0!important}}
 @media (max-width:350px){.mro span{font-size:10.500px;padding:2px 6px}}
 </style>
+<style data-skin="fur" media="not all">/* 버전 3 : 털인형 미니 방. 그림 주소는 고른 방에 따라 바뀌어요 (frWear) */
+.mrc{background-image:var(--frc)}.mrp i{background-repeat:no-repeat}
+.mrp{background:var(--r1)}
+.mlamp{position:absolute;left:12px;bottom:3%;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px -2px rgba(90,40,80,.32);z-index:4;transition:scale .3s cubic-bezier(.3,1.8,.5,1)}.mlamp:active{scale:.86}.mlamp svg{width:28px;height:28px}.mrnt .mlamp{background:#4b4392}
+.tl .ico{scale:1.28}
+.tabs .big{width:35px;height:35px;object-fit:contain;margin:-2px 0 -1px;transition:scale .3s cubic-bezier(.3,1.8,.5,1)}.tabs button:active .big{scale:.86}.tabs [aria-current] .big{scale:1.1}.moa .big{display:block;width:30px;height:30px;object-fit:contain;margin:0 auto}</style>
 <style data-skin="plush" media="not all">
 /* v32 : 모든 디자인에서 함께 쓰는 반응 */
 .pop .tl,.pop .crc button{transition:translate .36s cubic-bezier(.3,1.7,.5,1)}
@@ -2037,6 +2043,10 @@ body .ics .dz{width:47px}body .ics .dz b{font-size:10px;letter-spacing:-.07em;ma
 .vp{display:block;position:relative;height:112px;overflow:hidden;background:#fff}.vp svg,.vp>img{display:block;width:100%;height:100%;object-fit:cover}.vp .dl{position:absolute;inset:auto 0 0;height:98px;object-fit:contain}
 .vc b{display:flex;align-items:center;gap:7px;padding:10px 13px 0;font-size:15px;line-height:1.4}.vc em{font:700 10.5px/1 Pretendard,sans-serif;padding:4px 7px;border-radius:8px;background:var(--dk2,var(--main));color:#fff}
 .vc small{display:block;padding:1px 13px 0;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 버전 70 : 카드 세 개 */
+body .v2c{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:640px}body .vp{height:clamp(92px,26vw,132px)}.vc em{position:absolute;left:8px;top:8px;box-shadow:0 2px 6px rgba(60,40,70,.22)}.vc b{padding:9px 11px 0}.vc small{padding:0 11px}.vp img.rm{object-fit:contain;padding:5px 3px 0}
+body .dz img.rm{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:14px;margin:0 0 7px;padding:4px}body .dz[aria-pressed=true] img.rm{box-shadow:0 0 0 2px var(--card,#fff),0 0 0 4px var(--acc,var(--main))}body .dzs.rms .dz{width:92px}body .dzs.rms .dz b{font-size:12px}.rms .th{flex:none;width:64px;padding-top:24px}
+.nts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;max-width:420px}.nts button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 4px 10px;border-radius:16px;background:var(--fill);color:var(--ink);font-size:14px;font-weight:700}.nts small{font-size:11.5px;font-weight:400;color:var(--sub);letter-spacing:-.03em}.nts svg{width:26px;height:26px}.nts button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--acc,var(--dk2,var(--main)));background:var(--card,#fff)}
 body .dz img.bg,body .dz img.dl{display:block;width:100%;aspect-ratio:120/84;object-fit:cover;border-radius:9px;margin:0 0 7px;background:var(--fill)}body .dz img.dl{object-fit:contain;padding:4px 0}
 body .dz[aria-pressed=true] img.bg,body .dz[aria-pressed=true] img.dl{box-shadow:0 0 0 2px var(--card,#fff),0 0 0 4px var(--acc,var(--main))}
 .sked .dz[aria-pressed=false]{opacity:.38}.sked .dz[aria-pressed=false] b{text-decoration:line-through}body .sked .dz[aria-pressed=true] svg{box-shadow:none}
@@ -2319,7 +2329,7 @@ let R={
  places:{n:'가고 싶은 곳',k:'places',i:'places',p:'<path d="M12 21c-5-6-7-8.500-7-11.500a7 7 0 0 1 14 0C19 12.500 17 15 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>'},
  weights:{n:'체중',k:'weights',i:'weights',p:'<rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8 11a4 4 0 0 1 8 0zM12 11l1.500-2"/>'},
  periods:{n:'생리 주기',k:'periods',i:'periods',p:'<path d="M12 20C6 16 4 13 4 9.500A4 4 0 0 1 12 8a4 4 0 0 1 8 1.500C20 13 18 16 12 20z"/>'},
- v1:{n:'버전 1'},v2:{n:'버전 2'},sync:{n:'자동 저장'},jobset:{n:'부업 설정'},fixed:{n:'고정 내역',k:'fixed',i:'money'},forms:{n:'내 폼',k:'forms',i:'shifts'},quicks:{n:'자주 쓰는 내역',k:'quicks',i:'money'},savings:{n:'모은 돈',k:'savings',i:'money'},assets:{n:'내 자산',k:'assets',i:'money'},find:{n:'찾기'},set:{n:'앱 관리',t:'설정',p:'<circle cx="12" cy="12" r="3.200"/><path d="M19.400 13.500a7.600 7.600 0 0 0 0-3l2-1.500-2-3.400-2.300 1a7.600 7.600 0 0 0-2.600-1.500L14.200 2.500h-4l-.4 2.600a7.600 7.600 0 0 0-2.500 1.500l-2.400-1-2 3.400 2 1.500a7.600 7.600 0 0 0 0 3l-2 1.500 2 3.400 2.400-1a7.600 7.600 0 0 0 2.500 1.500l.4 2.600h4l.4-2.600a7.600 7.600 0 0 0 2.500-1.500l2.400 1 2-3.400z"/>'},backup:{n:'백업'},trash:{n:'최근 삭제'}
+ v1:{n:'버전 1'},v2:{n:'버전 2'},v3:{n:'버전 3'},sync:{n:'자동 저장'},jobset:{n:'부업 설정'},fixed:{n:'고정 내역',k:'fixed',i:'money'},forms:{n:'내 폼',k:'forms',i:'shifts'},quicks:{n:'자주 쓰는 내역',k:'quicks',i:'money'},savings:{n:'모은 돈',k:'savings',i:'money'},assets:{n:'내 자산',k:'assets',i:'money'},find:{n:'찾기'},set:{n:'앱 관리',t:'설정',p:'<circle cx="12" cy="12" r="3.200"/><path d="M19.400 13.500a7.600 7.600 0 0 0 0-3l2-1.500-2-3.400-2.300 1a7.600 7.600 0 0 0-2.600-1.500L14.200 2.500h-4l-.4 2.600a7.600 7.600 0 0 0-2.500 1.500l-2.400-1-2 3.400 2 1.500a7.600 7.600 0 0 0 0 3l-2 1.500 2 3.400 2.400-1a7.600 7.600 0 0 0 2.500 1.500l.4 2.600h4l.4-2.600a7.600 7.600 0 0 0 2.500-1.500l2.400 1 2-3.400z"/>'},backup:{n:'백업'},trash:{n:'최근 삭제'}
 };
 let PINS=['cal','todo','rec','events','shifts','jobs','todos','habits','memo','links','money','works','places','weights','periods','set'];
 /* 메뉴 순서 : 내가 정한 순서(S.meta.order)대로 늘어놓아요. 정하지 않았으면 원래 순서 그대로 */
@@ -2711,7 +2721,7 @@ function applyTheme(t){
 /* 입체 그림은 pics.webp 한 장에 6칸씩 모아 두었어요 */
 let CELL=['events','cal','todos','jobs','habits','plants','memo','idea','links','money','fixed','weights','periods','backup','set','drop','haru','harus','works','places','shifts'],SAME={clock:'events',notes:'memo',today:'todos',find:'memo',trash:'set',jobset:'jobs',sync:'backup'};
 let key=k=>SAME[k]||(CELL.includes(k)?k:'set');
-let icon=(k,s=40)=>{let i=CELL.indexOf(key(k));if(i>17)return `<span class="ico" data-i="${k}" aria-hidden="true" style="width:${s}px;height:${s}px;background-image:url(pics3.webp);background-size:${s*3}px ${s}px;background-position:${-(i-18)*s}px 0"></span>`;return `<span class="ico" data-i="${key(k)}" aria-hidden="true" style="width:${s}px;height:${s}px;background-size:${s*6}px ${s*3}px;background-position:${-(i%6)*s}px ${-Math.floor(i/6)*s}px">${key(k)==='cal'?`<b style="font-size:${(s*.4).toFixed(1)}px">${new Date().getDate()}</b>`:''}</span>`};
+let icon=(k,s=40)=>{if(SK==='fur')return `<span class="ico" data-i="${k}" aria-hidden="true" style="width:${s}px;height:${s}px;background:url(${icSrcOf(PLI.includes(k)||PLS[k]?k:key(k))}) 50%/contain no-repeat"></span>`;let i=CELL.indexOf(key(k));if(i>17)return `<span class="ico" data-i="${k}" aria-hidden="true" style="width:${s}px;height:${s}px;background-image:url(pics3.webp);background-size:${s*3}px ${s}px;background-position:${-(i-18)*s}px 0"></span>`;return `<span class="ico" data-i="${key(k)}" aria-hidden="true" style="width:${s}px;height:${s}px;background-size:${s*6}px ${s*3}px;background-position:${-(i%6)*s}px ${-Math.floor(i/6)*s}px">${key(k)==='cal'?`<b style="font-size:${(s*.4).toFixed(1)}px">${new Date().getDate()}</b>`:''}</span>`};
 let ICON=Object.fromEntries([...CELL,...Object.keys(SAME)].map(k=>[k,k]));
 let small=(k,s=40)=>icon(k,s>36?34:s>28?27:24);
 let picOf=r=>key(CELL.includes(r)||SAME[r]?r:R[r].i);
@@ -2749,7 +2759,7 @@ let home=()=>{
   +`<div class="mw"><div class="ctab" role="group" aria-label="메뉴 분류">${Object.entries(GRP).filter(([k,v])=>ord(v[1]).length).map(([k,v])=>`<button data-a="mtab" data-v="${k}" aria-pressed="${k===g}">${v[0]}${k==='plan'&&n?`<u>오늘 ${n}개</u>`:''}</button>`).join('')}</div><div class="g5">${(g==='all'?ord(MENU).slice(0,U.mx?15:10):ord(ls)).map(r=>tile(r)).join('')}</div>`
   +(to?`<button class="gm" data-a="go" data-r="${to}"><span><b>${nm}</b>에서 더보기</span>${CHEV}</button>`:`<button class="gm ${U.mx?'x':'d'}" data-a="mmore" aria-expanded="${!!U.mx}"><span><b>${nm}</b>${U.mx?' 접기':'에서 더보기'}</span>${CHEV}</button>`)+'</div>'
   +circles()+banner()+`<section class="card" style="overflow:hidden"><h2>오늘 챙길 일<button class="mr" data-a="go" data-r="today">더보기${CHEV}</button></h2>${l.slice(0,5).join('')||'<p class="empty">남은 일이 없어요</p>'}</section>`};
-let fi=k=>ic(R[k].p)+B.fi(k);
+let fi=k=>SK==='fur'?`<img class="big" src="${icSrcOf(k)}" alt="" draggable="false">`:ic(R[k].p)+B.fi(k);
 let nav=()=>{let r=(k,s)=>`<button class="dr" data-a="go" data-r="${k}" ${U.r===k?'aria-current="page"':''}>${icon(picOf(k),27)}<b>${R[k].n}</b><span>${s}</span></button>`;return `<div class="dl"><button class="srch" data-a="go" data-r="find">모든 기록에서 찾기${SVG(LENS,17)}</button><div class="moa">${['all','today','cal','todo','rec'].filter(r=>!off(r)).map(k=>`<button data-a="go" data-r="${k}" ${U.r===k?'aria-current="page"':''}>${fi(k)}${R[k].n}</button>`).join('')}</div>${ord(['events','shifts','jobs','todos','habits','memo','links','works','places','money','weights','periods']).map(k=>r(k,k==='fixed'?S.fixed.length+'건':TILE[k]())).join('')}</div>`};
 let stamp=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" style="fill:var(--ok)"/><path d="M7.300 12.400l3.200 3.200 6.200-7" fill="none" style="stroke:var(--on)" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 let empty=(t,k)=>`<div class="card"><p class="empty">${k?icon(k,52):''}${t}</p></div>`;
@@ -2838,16 +2848,34 @@ let after=()=>{tint();let w=$('.spc');if(!w)return;let c=w.querySelector(`[data-
 let stamp='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" style="fill:var(--ok)"/><path d="M7.300 12.400l3.200 3.200 6.200-7" fill="none" stroke="#fff" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 return {...B,TH,themeKey,palette,applyTheme,hero,tile,home,stamp,after,nextCard,pick:r=>tile(r,`data-a="new" data-k="${R[r].k}" data-n="${r}"`),
  sw:(v,on)=>`<span style="background:linear-gradient(170deg,${v.s[0]},${v.s[2]});color:#fff">${on?SVG(TICK,22):''}</span>`,sc:110,tk:Q.tk,ls:'haru-'+Q.tk}};
+/* 털인형 미니 방 (버전 70) : 미니 방과 배치, 글씨, 색이 같고 그림과 아이콘만 달라요 */
+WORLD.fur={...WORLD.room,tk:'theme70'};
 Object.keys(WORLD).forEach(k=>SKIN[k]=spaceSkin(k));
+/* ----- 버전 3 : 털인형 미니 방 (버전 70) -----
+   미니 방과 배치, 글씨, 색이 같고 그림과 아이콘만 털이에요. 색마다 방이 하나씩 있어요.
+   fr-방-d.webp 낮, fr-방-n.webp 밤, fr-방-c.webp 일어난 고양이(낮, 밤), fr-방-s.webp 고르는 화면의 작은 그림 */
+WORLD.fur={...WORLD.room,tk:'theme70'};
+let FRM={pink:'딸기 방',sky:'구름 방',mint:'숲속 방',lav:'별빛 방',lemon:'해바라기 방'},FRZ={"cal": [225.38, 74.85, 11.29], "todos": [225.38, 102.81, 23.91], "idea": [288.49, 72.92, 31.96], "links": [313.57, 79.6, 39.93], "memo": [343.44, 82.5, 47.22], "events": [288.49, 100.25, 45.73], "plants": [171.72, 48.62, 27.23], "money": [240.41, 74.66, 78.68], "jobs": [240.41, 32.25, 75.41], "habits": [277.39, 47.3, 90.41], "fixed": [300.51, 68.13, 61.05], "periods": [277.39, 22.08, 45.72], "weights": [277.39, 46.4, 62.86], "cat": [225.38, 0.3, 54.87]};
+/* 직접 고른 색은 가장 비슷한 색의 방으로 */
+let frMood=t=>{if(FRM[t])return t;let h=c=>{let [r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255),x=Math.max(r,g,b),d=x-Math.min(r,g,b);return d<.04?-1:60*(x===r?((g-b)/d+6)%6:x===g?(b-r)/d+2:(r-g)/d+4)},v=/^#[0-9a-f]{6}$/i.test(t)?h(t):-1;return v<0?'pink':v<18||v>=310?'pink':v<72?'lemon':v<172?'mint':v<235?'sky':'lav'};
+let frSrc=(m,n)=>`fr-${m}-${n?'n':'d'}.webp`;
+/* 낮과 밤 : S.meta.nt 가 없으면 시간에 맞춰 자동, 'd' 는 늘 낮, 'n' 은 늘 밤 */
+let frAuto=()=>{let h=new Date().getHours();return h>=19||h<6},frNight=()=>{let v=S&&S.meta&&S.meta.nt;return v==='n'||v!=='d'&&frAuto()};
+let frZoom=(k,m,n)=>{let [s,x,y]=FRZ[k];return `background-image:url(${frSrc(m,n)});background-size:${s}% auto;background-position:${x}% ${y}%`};
+/* 고른 방의 낮과 밤 그림을 미리 받아 두면 인터넷 없이도 열려요 */
+let frGot='',frWear=m=>{document.documentElement.style.setProperty('--frc',`url(fr-${m}-c.webp)`);if(frGot===m)return;frGot=m;setTimeout(()=>['d','n','c'].forEach(x=>{new Image().src=`fr-${m}-${x}.webp`}),1200)};
+let FRS='<circle cx="12" cy="12" r="5" fill="#ffb52e"/><g stroke="#ffb52e" stroke-width="2.400" stroke-linecap="round"><path d="M12 2.300v1.900M12 19.800v1.900M2.300 12h1.900M19.800 12h1.900M5.100 5.100l1.400 1.400M17.500 17.500l1.400 1.400M5.100 18.900l1.400-1.400M17.500 6.500l1.400-1.400"/></g>',FRN='<path d="M20 14.600A8.600 8.600 0 0 1 9.400 4a8.600 8.600 0 1 0 10.600 10.600z" fill="#ffd45e" stroke="#ffd45e" stroke-width="1.500" stroke-linejoin="round"/>',FRA='<path d="M12 3a9 9 0 0 0 0 18z" fill="#ffb52e"/><path d="M12 3a9 9 0 0 1 0 18z" fill="#6a5fc0"/>';
+let frPic=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+let frLamp=()=>{let n=frNight();return `<button class="mlamp" data-a="lamp" aria-label="${n?'방을 낮으로 바꾸기':'방을 밤으로 바꾸기'}">${frPic(n?FRN:FRS)}</button>`};
 /* ----- 미니 방 (버전 44) : 방 안의 물건이 곧 메뉴예요. 우주와 같은 부품을 쓰고, 첫 화면과 머리만 방 그림으로 바꿔요.
    room(-n).webp 방 전체(밤), roomz(-n).webp 메뉴마다 가까이 본 그림 4x4, roomc.webp 일어난 고양이(낮, 밤). 달력의 달과 날짜는 그림이 아니라 글자로 얹어요 ----- */
 let ROOM={"cat": [164, 456, 261, 269], "m": [0.3061, 0.1563, 0, 0.3776, 692.1392, 112.2575], "zm": [0.4451, 0.2273, 0, 0.549, 255.6397, 19.2902], "b": {"cal": [55.7, 8.4, 11.7, 21.3], "todos": [71.1, 17.1, 15.4, 22.1], "idea": [62.0, 31.7, 8.2, 10.2], "links": [64.0, 35.0, 11.9, 12.0], "memo": [68.1, 45.6, 10.3, 6.1], "events": [79.2, 41.6, 8.4, 10.3], "plants": [37.9, 19.2, 23.8, 30.7], "money": [59.6, 62.4, 11.8, 16.4], "jobs": [33.2, 61.8, 12.4, 11.7], "habits": [45.0, 75.1, 7.6, 9.6], "fixed": [58.0, 55.5, 8.2, 4.0], "periods": [28.5, 39.7, 11.1, 11.3], "weights": [41.4, 56.0, 12.6, 7.4], "cat": [14.1, 48.3, 15.0, 11.4]}};
-{let base=SKIN.room;SKIN.room=()=>{
+['room','fur'].forEach(ID=>{let base=SKIN[ID],FR=ID==='fur',RC=FR?[195, 487, 149, 214]:ROOM.cat;SKIN[ID]=()=>{
 let B=base(),{TH,themeKey}=B;
-let night=()=>{let h=new Date().getHours();return h>=19||h<6};
+let night=()=>FR?frNight():(h=>h>=19||h<6)(new Date().getHours()),room3=()=>frMood(themeKey(myTheme()));
 let palette=t=>{t=themeKey(t);if(TH[t])return TH[t];let a=deep(t,'#ffffff',5);return {n:'직접 고른 색',m:a,on:'#ffffff',s:[mix(a,'#ffffff',.9),mix(a,'#ffffff',.8),mix(a,'#ffe9f4',.76),'#ffffff']}};
 function applyTheme(t){
-  B.applyTheme(t);let {m,s}=palette(t),st=document.documentElement.style;
+  B.applyTheme(t);let {m,s}=palette(t),st=document.documentElement.style;if(FR)frWear(frMood(themeKey(t)));
   let v={acc:m,'main-bg':mix(m,'#ffffff',.88),'main-ink':deep(m,mix(m,'#ffffff',.88),5),grad:`linear-gradient(90deg,${m},${mix(m,'#ffffff',.25)})`,dk2:m,pb:m,blue:m,s1:s[0],s2:m,s3:mix(m,'#3a2466',.35),s4:s[2],r1:s[0],r2:s[1],r3:s[2]};
   for(let k in v)st.setProperty('--'+k,v[k]);tint();
 }
@@ -2861,23 +2889,23 @@ let hero=(title,say,mood,prop,more)=>{
   let r=U.r==='todo'?U.todo:U.r==='rec'?U.rec:U.r,all=U.r==='all',nt=night()?' mrnt':'',k=ZK[r]||(KZ.includes(r)?r:'cat'),i=KZ.indexOf(k),
   bar=`<header class="hero t-${U.r}${nt}"><div class="hin">${tabsNow().includes(U.r)?'':`<button class="back" data-a="back" aria-label="뒤로">${BACK}</button>`}<div class="ht" aria-hidden="true"><b>${all?'오늘의 하루':title}</b></div>${all?`<button class="menu" data-a="paste" aria-label="복사한 링크 저장">${SVG(R.links.p,20)}</button>`:''}${U.r==='find'?'':`<button class="menu" data-a="go" data-r="find" aria-label="모든 기록에서 찾기">${SVG(LENS,20)}</button>`}${burger()}</div></header><div class="body">`;
   if(all)return bar;
-  return bar+`<div class="sayb mrh${nt}"><div class="mrp" aria-hidden="true"><i style="background-position:${i%4/3*100}% ${Math.floor(i/4)/3*100}%">${k==='cal'?date(ROOM.zm,'800 470'):''}</i></div><div class="mrs">${U.r==='cal'?`<small>${U.ym.slice(0,4)}년</small><div class="cth"><h1>${+U.ym.slice(5)}월</h1>${more||''}</div>`:`<h1>${title}</h1>${say?`<p>${hl(say)}</p>`:''}${more||''}`}</div></div>`};
+  return bar+`<div class="sayb mrh${nt}"><div class="mrp" aria-hidden="true"><i style="${FR?frZoom(k,room3(),nt):`background-position:${i%4/3*100}% ${Math.floor(i/4)/3*100}%`}">${k==='cal'?date(ROOM.zm,'800 470'):''}</i></div><div class="mrs">${U.r==='cal'?`<small>${U.ym.slice(0,4)}년</small><div class="cth"><h1>${+U.ym.slice(5)}월</h1>${more||''}</div>`:`<h1>${title}</h1>${say?`<p>${hl(say)}</p>`:''}${more||''}`}</div></div>`};
 let leftToday=()=>{let t=now();return S.todos.filter(x=>show('todos')&&!x.done&&(!x.date||x.date<=t)).length+S.habits.filter(x=>show('habits')&&habitOn(x,t)&&!habitDone(x,t)).length};
 /* 물건 위의 이름표 : [가로 옮김, 세로 옮김, 1이면 물건 아래에] (방 너비에 대한 %) */
 let LB={cal:[0,0],todos:[2,.5],plants:[-5,1],links:[3,2.5],memo:[-7,-1.5,1],events:[4,.5],money:[4,-1,1],jobs:[-3,.5],habits:[-1,-1,1],weights:[-1,1],periods:[2,.5]};
 let count=r=>{let t=now();return r==='events'?bars(t,t,1).filter(b=>b.k==='events').length:r==='todos'?dueTodos().length:r==='jobs'?unpaid().length:0};
 let home=()=>{
-  let t=now(),h=nextHol(7),nt=night()?' mrnt':'',n=leftToday(),e=coming().find(o=>o.d>t||!o.x.time||o.x.time>=new Date().toTimeString().slice(0,5)),td=show('todos')?S.todos.filter(x=>!x.done&&(!x.date||x.date<=t)).sort(byTodo):[],hb=show('habits')?S.habits.filter(x=>habitOn(x,t)&&!habitDone(x,t)):[],l=[...td.map(todoRow),...hb.map(habitRow)],[x,y,w,q]=ROOM.cat,hr=new Date().getHours();
+  let t=now(),h=nextHol(7),nt=night()?' mrnt':'',n=leftToday(),e=coming().find(o=>o.d>t||!o.x.time||o.x.time>=new Date().toTimeString().slice(0,5)),td=show('todos')?S.todos.filter(x=>!x.done&&(!x.date||x.date<=t)).sort(byTodo):[],hb=show('habits')?S.habits.filter(x=>habitOn(x,t)&&!habitDone(x,t)):[],l=[...td.map(todoRow),...hb.map(habitRow)],[x,y,w,q]=RC,hr=new Date().getHours();
   let spot=Object.keys(LB).sort((a,b)=>ROOM.b[b][2]*ROOM.b[b][3]-ROOM.b[a][2]*ROOM.b[a][3]).map(r=>{let [a,b,c,d]=ROOM.b[r],[dx,dy,un]=LB[r],k=count(r);return `<button class="mro${un?' mrun':''}" data-a="room" data-r="${r}" style="left:${a}%;top:${b}%;width:${c}%;height:${d}%"><span style="--dx:${dx};--dy:${dy}">${R[r].n}${k?`<b>${k>99?'99+':k}</b>`:''}</span></button>`}).join('');
   return hero(md(t))+`<div class="spsky${nt}"></div><div class="mrg"><small>${md(t).replace(/ \((.)\)/,' $1요일')}${h?` · ${h[0]?`${h[1]} ${h[0]}일 전`:h[1]}`:''}</small><h1 id="say">${hr<5||hr>=22?'오늘도 수고했어요':hr<11?'좋은 아침이에요':hr<18?'오늘은 뭐부터 할까요?':'오늘 하루 어땠어요?'}</h1><button class="mrn" data-a="go" data-r="today">${n?`오늘 <b>${n}개</b> 남았어요`:'오늘 할 일을 다 했어요'}${CHEV}</button></div>
-  <div class="mroom${nt}${n?'':' mrup'}"><div class="mrm"><img src="room${nt?'-n':''}.webp" width="1240" height="1200" alt="" draggable="false"><i class="mrc" style="left:${x/12.4}%;top:${y/12}%;width:${w/12.4}%;height:${q/12}%"></i>${date(ROOM.m,'1240 1200')}</div><button class="mro pet" id="pet" data-a="cat" aria-label="고양이 쓰다듬기" style="left:13%;top:39%;width:16%;height:22%"></button>${spot}</div>
+  <div class="mroom${nt}${n?'':' mrup'}"><div class="mrm"><img src="${FR?frSrc(room3(),nt):`room${nt?'-n':''}.webp`}" width="1240" height="1200" alt="" draggable="false"><i class="mrc" style="left:${x/12.4}%;top:${y/12}%;width:${w/12.4}%;height:${q/12}%"></i>${date(ROOM.m,'1240 1200')}</div><button class="mro pet" id="pet" data-a="cat" aria-label="고양이 쓰다듬기" style="left:13%;top:39%;width:16%;height:22%"></button>${spot}${FR?frLamp():''}</div>
   <section class="card"><h2>모든 메뉴</h2><div class="g5">${ord(MENU).slice(0,U.mx?99:10).map(r=>B.tile(r)).join('')}</div><button class="gm ${U.mx?'x':'d'}" data-a="mmore" aria-expanded="${!!U.mx}"><span>${U.mx?'접기':'메뉴 더보기'}</span>${CHEV}</button></section>
   <button class="mrx" data-a="go" data-r="events">${B.icon('events',46)}<span><small>다음 일정</small><b>${e?esc(e.x.title):'아직 없어요'}</b>${e?`${e.d<=t?'오늘':when(e.d)} ${e.x.time?tm(e.x.time):'하루 종일'}`:'일정을 적어 보세요'}</span>${CHEV}</button>
   <section class="card mrl"><h2>오늘 챙길 일<button class="mr" data-a="go" data-r="today">더보기${CHEV}</button></h2>${l.slice(0,5).join('')||'<p class="empty">남은 일이 없어요. 고양이도 일어났어요!</p>'}</section>`};
 /* 화면을 옮겼을 때만 그 자리로 한 번 다가가요 */
 let lr='',after=()=>{tint();let k=[U.r,U.todo,U.rec].join();if(k!==lr){let i=$('.mrp i');if(i&&POP())an(i,[{transform:'scale(1.14)'},{transform:'none'}],{duration:380})}lr=k};
-return {...B,TH,palette,applyTheme,hero,home,after,nextCard:null,sw:(v,on)=>`<span style="background:linear-gradient(160deg,${v.s[1]} 48%,${v.m} 50%);color:#fff">${on?SVG(TICK,22):''}</span>`}};
-}
+return {...B,TH,palette,applyTheme,hero,home,after,nextCard:null,...(FR?{fi:k=>`<img class="big" src="${icSrcOf(k)}" alt="" draggable="false">`}:{}),sw:(v,on)=>`<span style="background:linear-gradient(160deg,${v.s[1]} 48%,${v.m} 50%);color:#fff">${on?SVG(TICK,22):''}</span>`}};
+});
 let CATS=['야옹!','조금만 더 잘래요','간식 주세요','오늘도 잘하고 있어요','쓰담쓰담 좋아요'],cx=0;
 /* 없어진 디자인을 쓰던 기기는 가장 닮은 디자인으로 */
 /* 인형 친구 : 그림은 p-doll-이름.webp, 밤(22시~5시)에는 자는 그림 p-doll-이름-n.webp. 새 친구는 여기에 한 줄과 그림 두 장만 더하면 돼요 */
@@ -2923,7 +2951,7 @@ return {TH,themeKey,palette,applyTheme,DEFS,ICON,icon,haru,DROP,hero,empty,bar,S
  sw:v=>`<span style="background:${v.m}"></span>`,cust:()=>'',custn:'직접 고르기',dh:'<h2>어디로 갈까요?</h2>',get sh(){return '<span>'+haru()+'</span><b>하루</b>'},tk:'theme56'}};
 let GONE={space:'isle',sweet:'sea'};
 let skinKey=s=>SKIN[s=GONE[s]||s]?s:'pop';
-let DFT={plush:'plush',mint:'grape',isle:'day',sea:'sea',room:'pink'};
+let DFT={plush:'plush',mint:'grape',isle:'day',sea:'sea',room:'pink',fur:'pink'};
 /* 민트와 하늘 섬, 바닷속, 미니 방 디자인은 다른 디자인에서 고른 색을 물려받지 않아요 */
 let myTheme=()=>S.meta[K.tk]||(DFT[SK]||S.meta.theme);
 /* 디자인을 입혀요. 이미 같은 디자인이면 색만 맞춰요 */
@@ -2939,6 +2967,7 @@ function dress(s,theme){
   applyTheme(theme)}
 /* 고르기 카드에 보이는 작은 그림 */
 let PIC={
+ fur:'<rect width="120" height="84" fill="#ffe3e4"/><image href="froom.webp" x="18" y="1" width="84" height="82"/>',
  room:'<rect width="120" height="84" fill="#ffe3e4"/><image href="room.webp" x="18" y="1" width="84" height="82"/>',
  sea:'<defs><linearGradient id="pca" x2="0" y2="1"><stop stop-color="#0c7d92"/><stop offset="1" stop-color="#0f2f63"/></linearGradient></defs><rect width="120" height="84" fill="url(#pca)"/><rect x="46" y="6" width="28" height="4" rx="2" fill="#fff"/><path d="M-6 34h24q4 14 0 28H-6zM126 34h-24q-4 14 0 28h24z" fill="#9fe4ee" opacity=".45"/><svg x="-13" y="18" width="28" height="28" viewBox="1440 0 480 480"><image href="sea.webp" width="2400" height="1440"/></svg><svg x="105" y="18" width="28" height="28" viewBox="960 0 480 480"><image href="sea.webp" width="2400" height="1440"/></svg><path d="M42 30q18-1.500 36 0 4 18 0 36-18 1.500-36 0-4-18 0-36z" fill="#fff"/><svg x="43" y="13" width="34" height="34" viewBox="0 0 960 960"><image href="sea.webp" width="2400" height="1440"/></svg><rect x="48" y="50" width="16" height="3.500" rx="1.700" fill="#17336b"/><rect x="48" y="56" width="22" height="2.500" rx="1.200" fill="#c3c6e2"/><circle cx="60" cy="67" r="5.500" fill="#ffb81f" stroke="#fff" stroke-width="1.500"/>',
  isle:'<defs><linearGradient id="pci" x2="0" y2="1"><stop stop-color="#1a74ca"/><stop offset="1" stop-color="#5a4fae"/></linearGradient></defs><rect width="120" height="84" fill="url(#pci)"/><rect x="46" y="8" width="28" height="4" rx="2" fill="#fff"/><path d="M-6 34h24q4 14 0 28H-6zM126 34h-24q-4 14 0 28h24z" fill="#cfe6ff" opacity=".45"/><g fill="#fff" opacity=".35"><ellipse cx="20" cy="14" rx="11" ry="4"/><ellipse cx="102" cy="18" rx="12" ry="4"/></g><path d="M-3 32h20l-8 9z" fill="#6d86c6"/><path d="M2 32l6-12 7 12z" fill="#fff"/><path d="M103 32h20l-11 9z" fill="#b8683c"/><path d="M103 32l5-1h14v2z" fill="#ffc65c"/><path d="M110 21v11M107 24v3h3" stroke="#2fa866" stroke-width="2.200" fill="none" stroke-linecap="round"/><path d="M42 30q18-1.500 36 0 4 18 0 36-18 1.500-36 0-4-18 0-36z" fill="#fff"/><path d="M47 33h26L61 46z" fill="#8a5a50"/><ellipse cx="60" cy="33" rx="14" ry="4" fill="#5acb62"/><path d="M50 32l4-13 4 13z" fill="#1f9e52"/><path d="M61 25h8v7h-8z" fill="#fff3df"/><path d="M59 25l6-6 6 6z" fill="#f0533f"/><rect x="48" y="49" width="16" height="3.500" rx="1.700" fill="#17336b"/><rect x="48" y="55" width="22" height="2.500" rx="1.200" fill="#c3c6e2"/><circle cx="60" cy="67" r="5.500" fill="#ffb81f" stroke="#fff" stroke-width="1.500"/>',
@@ -3332,7 +3361,7 @@ function render(){
   let t=tabsNow(),on=U.r,nav=$('.tabs');
   nav.classList.toggle('pk',!!U.pick);side();
   nav.innerHTML=U.pick?`<div class="pbar"><button class="btn gray" data-a="pickall">전체 선택</button><button class="btn kill" data-a="pickdel" ${U.pick.size?'':'disabled'}>${U.pick.size?U.pick.size+'개 ':''}삭제</button></div>`:`<div>${t.map(k=>`<button data-a="go" data-r="${k}" ${on===k?'aria-current="page"':''}>${K.fi?K.fi(k):ic(R[k].p)}${R[k].t||R[k].n}</button>`).join('')}</div>`;
-  $('.fab').style.display=U.pick||['set','v1','v2','backup','trash','find','jobset','money','fixed','habits','weights','jobs','shifts','works','places','sync','wx'].includes(U.r)||(U.r==='todo'&&U.todo==='jobs')?'none':'';
+  $('.fab').style.display=U.pick||['set','v1','v2','v3','backup','trash','find','jobset','money','fixed','habits','weights','jobs','shifts','works','places','sync','wx'].includes(U.r)||(U.r==='todo'&&U.todo==='jobs')?'none':'';
   if(U.r==='all'||U.r==='wx'){wxDraw();wxGet()}offTidy();pane();dzFit();if(K.after)K.after();
   showSync();$('#mini').innerHTML=`<div>${t.includes(U.r)?'<i></i>':`<button class="back" data-a="back" aria-label="뒤로">${PREV}</button>`}<b>${U.r==='today'?md(now()):U.r==='cal'?+U.ym.slice(5)+'월':R[U.r].n}</b>${burger()}</div>`;
 }
@@ -3570,7 +3599,7 @@ async function signOut(wipe){
   let rest=async()=>{while(SX.busy)await new Promise(r=>setTimeout(r,60))};await rest();
   if(wipe){await sync();await rest();if(SX.st!=='ok')return toast('아직 못 올린 기록이 있어요. 인터넷을 확인해 주세요')}
   clearTimeout(SX.t);await lock(async()=>{AU=null;SX.st='';SX.at=0;await kv('auth',null);await kv('sync',null)});
-  if(wipe){let m=S.meta;S=blank();migrate(S);['theme','theme11','theme17','theme27','theme41','theme42','theme43','theme44','theme45','theme56','doll','skx','skin','g27','g35','g41','g42','g43','g44','order'].forEach(k=>{if(m[k])S.meta[k]=m[k]});MGo=null;mgBase();await kv('state',S);if(bc)bc.postMessage('s')}
+  if(wipe){let m=S.meta;S=blank();migrate(S);['theme','theme11','theme17','theme27','theme41','theme42','theme43','theme44','theme45','theme56','theme70','doll','skx','skin','g27','g35','g41','g42','g43','g44','order'].forEach(k=>{if(m[k])S.meta[k]=m[k]});MGo=null;mgBase();await kv('state',S);if(bc)bc.postMessage('s')}
   close();U.r='x';go('all');toast(wipe?'이 기기의 기록을 지우고 연결을 끊었어요':'연결을 끊었어요. 기록은 이 기기에 남아 있어요')}
 /* ----- 맞추기 ----- */
 let plan=(ms=1500)=>{if(!AU||['auth','perm','none'].includes(SX.st))return;clearTimeout(SX.t);SX.t=setTimeout(sync,ms)};
@@ -4333,7 +4362,7 @@ function stOpen(id){
   let c=w.lastElementChild,y=r.bottom+6;if(y+c.offsetHeight>innerHeight-90)y=r.top-6-c.offsetHeight;c.style.top=y+'px';c.style.left=Math.max(12,Math.min(r.left+r.width/2-c.offsetWidth/2,document.documentElement.clientWidth-12-c.offsetWidth))+'px';c.querySelector('[aria-checked=true]').focus({preventScroll:true})}
 /* ===== 습관 : 물주기, 비고, 아이콘 ===== */
 let PICN=['events','cal','todos','jobs','habits','plants','memo','idea','links','money','fixed','weights','periods','backup','set','drop','haru','harus'],HPIC=[['plants','화분'],['drop','물방울'],['habits','불꽃'],['periods','하트'],['haru','하루'],['harus','자는 하루'],['events','시계'],['todos','할 일'],['memo','메모'],['idea','전구'],['weights','체중계'],['money','저금통']],HEMO=['🧘','💊','📚','🏃','🦷','🥗','😴','🧹','🎹','🐶','✏️'];
-let hPic=(v,s)=>{if(v&&v.startsWith('e:'))return `<b class="k-emo" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.74)}px;line-height:${s}px">${esc(v.slice(2))}</b>`;if(SK==='plush'){let p=(v||'p:habits').slice(2);return `<i class="k-pic" style="width:${s}px;height:${s}px;background:url(${p==='haru'||p==='harus'?'p-face.webp':icSrcOf(p)}) 50%/contain no-repeat"></i>`}let i=Math.max(0,PICN.indexOf((v||'p:habits').slice(2)));return `<i class="k-pic" style="width:${s}px;height:${s}px;background-size:${s*6}px ${s*3}px;background-position:${-(i%6)*s}px ${-Math.floor(i/6)*s}px"></i>`};
+let hPic=(v,s)=>{if(v&&v.startsWith('e:'))return `<b class="k-emo" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.74)}px;line-height:${s}px">${esc(v.slice(2))}</b>`;if(SK==='plush'||SK==='fur'){let p=(v||'p:habits').slice(2);return `<i class="k-pic" style="width:${s}px;height:${s}px;background:url(${p==='haru'||p==='harus'?'p-face.webp':icSrcOf(p)}) 50%/contain no-repeat"></i>`}let i=Math.max(0,PICN.indexOf((v||'p:habits').slice(2)));return `<i class="k-pic" style="width:${s}px;height:${s}px;background-size:${s*6}px ${s*3}px;background-position:${-(i%6)*s}px ${-Math.floor(i/6)*s}px"></i>`};
 let hIcon=x=>x.icon||(x.id==='water'?'p:plants':'p:habits');
 let gapW=()=>{let a=wdays().filter(d=>d<=now()).slice(-11),g=a.slice(1).map((d,i)=>diff(a[i],d));return g.length?Math.max(1,Math.round(g.reduce((s,n)=>s+n,0)/g.length)):0};
 let dueW=()=>{let g=gapW(),n=lastWater();return !!g&&n>=g};
@@ -4768,17 +4797,28 @@ A.mgrep=()=>sheet(`<h2>파일의 기록으로 바꿀까요?</h2><p class="mg-s">
    바탕화면에 추가하는 순간의 그림이 그대로 남아요. 그래서 고른 다음 다시 추가해야 바뀌어요 */
 let ICN=[['','빼꼼 하루'],['room','고양이'],['sea','고래'],['pop','작은 그림'],['cloud','구름 하루'],['friends','파란 하루'],['nap','낮잠 고양이'],['loaf','식빵 고양이'],['jelly','해파리'],['tulip','튤립'],['sun','해님'],['dal','달님'],['byul','별님'],['gureum','구름님'],['heart','하트님']];
 let icSrc=k=>k?`icon-${k}-180.png?v=52`:'icon-180.png?v=33',icAlone=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-/* ===== 버전 1과 버전 2 (버전 69) =====
-   앱 관리의 큰 카드 두 개에서 들어가요. 버전 1은 처음부터 있던 디자인 일곱 개, 버전 2는 털 인형 디자인 하나에 배경 다섯 개예요.
+/* ===== 버전 1, 버전 2 (버전 69), 버전 3 (버전 70) =====
+   앱 관리의 큰 카드에서 들어가요. 버전 1은 처음부터 있던 디자인 일곱 개, 버전 2는 털 인형 디자인 하나에 배경 다섯 개, 버전 3은 털인형 미니 방 다섯 개예요.
    기록은 하나라서 어느 쪽을 골라도 똑같이 보여요. S.meta.skx 에는 숨긴 테마를 적어요 */
 let ICP=[['p-sun','해님 아이'],['p-cat','귤 고양이'],['p-cloud','구름이']];
 let skX=()=>(S.meta.skx||[]).filter(k=>k!==SK&&SKN.some(x=>x[0]===k));
 let icRow=l=>`<section class="card"><h2>바탕화면 아이콘</h2><p class="hint">고른 다음 바탕화면에 새로 추가하면 바뀌어요.</p><div class="dzs ics">${l.map(([k,n])=>`<button class="dz" data-a="icset" data-v="${k}" aria-pressed="${k===icNow}"><img src="${icSrc(k)}" alt="" width="60" height="60"><b>${n}</b></button>`).join('')}</div></section>`;
-let verCard=()=>{let p=SK==='plush',l=SKN.find(x=>x[0]===SK),c=(r,on,pv,n,s)=>`<button class="vc" data-a="go" data-r="${r}"${on?' aria-current="true"':''}><span class="vp" aria-hidden="true">${pv}</span><b>${n}${on?'<em>쓰는 중</em>':''}</b><small>${s}</small></button>`,d=DOLLS.find(x=>x[0]===doll()),h=PLT[S.meta.theme56]||PLT.plush;
-  return `<section class="card vcs"><h2>디자인</h2><p class="hint">모양만 바뀌고 기록은 그대로예요. 눌러서 골라요.</p><div class="v2c">${c('v1',!p,`<svg viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice">${PIC[p?'room':SK]}</svg>`,'버전 1',p?`테마 ${SKN.length}개, 아이콘 ${ICN.length}개`:l[1])}${c('v2',p,`<img src="${h.p}" alt=""><img class="dl" src="${dollSrc(d[0])}" alt="">`,'버전 2',p?h.n+', '+d[1]:`배경 ${Object.keys(PLT).length}개, 인형 ${DOLLS.length}개`)}</div></section>`};
+let verCard=()=>{let v=SK==='plush'?2:SK==='fur'?3:1,l=SKN.find(x=>x[0]===SK),c=(i,pv,s)=>`<button class="vc" data-a="go" data-r="v${i}"${v===i?' aria-current="true"':''}><span class="vp" aria-hidden="true">${pv}</span>${v===i?'<em>쓰는 중</em>':''}<b>버전 ${i}</b><small>${s}</small></button>`,d=DOLLS.find(x=>x[0]===doll()),h=PLT[S.meta.theme56]||PLT.plush,m=frMood(S.meta.theme70||'pink');
+  return `<section class="card vcs"><h2>디자인</h2><p class="hint">모양만 바뀌고 기록은 그대로예요. 눌러서 골라요.</p><div class="v2c">${c(1,`<svg viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice">${PIC[l?SK:'room']}</svg>`,l?l[1]:`테마 ${SKN.length}개`)}${c(2,`<img src="${h.p}" alt=""><img class="dl" src="${dollSrc(d[0])}" alt="">`,v===2?h.n:`배경 ${Object.keys(PLT).length}개`)}${c(3,`<img class="rm" src="fr-${m}-s.webp" alt="" style="background:${WORLD.fur.th[m].s[0]}">`,v===3?FRM[m]:'털인형 방 5개')}</div></section>`};
+/* 버전 3 : 방 고르기, 낮과 밤, 아이콘 */
+V.v3=()=>{let on=SK==='fur',t=S.meta.theme70||'pink',m=on?t:'',cu=on&&!FRM[t]?t:'',nt=S.meta.nt||'';
+  return hero('버전 3',on?'오늘은 어떤 방에 있을까요?':'방을 누르면 바뀌어요','joy','set')+`<section class="card"><h2>방</h2><p class="hint">색마다 벽, 이불, 소품이 달라요.</p><div class="dzs rms">${Object.entries(FRM).map(([k,n])=>`<button class="dz" data-a="frbg" data-v="${k}" aria-pressed="${k===m}"><img class="rm" src="fr-${k}-s.webp" alt="" style="background:${WORLD.fur.th[k].s[0]}"><b>${n}</b></button>`).join('')}${on?`<label class="th" aria-pressed="${!!cu}"><span style="background:${cu?palette(cu).m:'conic-gradient(#ff7a7a,#ffc53d,#6ed39a,#5cc4f2,#9b7bf5,#ff7a7a)'}">${K.cust(cu)}</span>${K.custn}<input type="color" id="tc" value="${cu||'#ffd1e3'}" aria-label="색 직접 고르기"></label>`:''}</div></section>
+  <section class="card"><h2>낮과 밤</h2><p class="hint">자동은 저녁 7시부터 아침 6시까지 밤이에요. 첫 화면의 해와 달 단추로도 바꿔요.</p><div class="nts">${[['','자동','시간에 맞춰',FRA],['d','낮','항상 환하게',FRS],['n','밤','항상 아늑하게',FRN]].map(([v,n,s,p])=>`<button data-a="frnt" data-v="${v}" aria-pressed="${nt===v}">${frPic(p)}${n}<small>${s}</small></button>`).join('')}</div></section>${icRow(ICP)}`};
+A.frbg=e=>{if(SK==='fur')return A.theme(e);S.meta.theme70=e.v;A.skin({v:'fur'})};
+let frTurn=v=>{if(v)S.meta.nt=v;else delete S.meta.nt;save();keepY();if(SK==='fur')K.after()};
+A.frnt=e=>{frTurn(e.v);if(SK!=='fur')toast('버전 3의 방을 고르면 이대로 보여요')};
+/* 지금 시간과 같아지면 다시 자동으로 돌아가요 */
+A.lamp=()=>{let n=!frNight(),a=n===frAuto();frTurn(a?'':n?'n':'d');toast(a?`${n?'밤':'낮'}이에요. 다시 시간에 맞춰 바뀌어요`:`${n?'밤':'낮'}으로 바꿨어요. 다시 누를 때까지 그대로예요`)};
+/* 켜 둔 채로 저녁이나 아침이 되면 방도 바뀌어요 */
+let frWas=null;setInterval(()=>{if(SK!=='fur'||!db||!S||document.hidden)return;let n=frNight();if(frWas!==null&&frWas!==n&&!modal()&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName)){keepY();K.after()}else if(frWas!==null&&frWas!==n)return;frWas=n},20000);
 let colorCard=()=>{let t=themeKey(myTheme()),cu=TH[t]?'':t;
   return `<section class="card"><h2>컬러 테마</h2><div class="ths">${Object.entries(TH).map(([k,v])=>`<button class="th" data-a="theme" data-v="${k}" aria-pressed="${k===t}">${K.sw(v,k===t)}${v.n}</button>`).join('')}<label class="th" aria-pressed="${!!cu}"><span style="background:${cu?palette(cu).m:'conic-gradient(#ff7a7a,#ffc53d,#6ed39a,#5cc4f2,#9b7bf5,#ff7a7a)'}">${K.cust(cu)}</span>${K.custn}<input type="color" id="tc" value="${cu||'#ffd1e3'}" aria-label="테마 색 직접 고르기"></label></div></section>`};
-V.v1=()=>{let p=SK==='plush',x=skX(),ed=U.skx,l=ed?SKN:SKN.filter(d=>!x.includes(d[0]));
+V.v1=()=>{let p=SK==='plush'||SK==='fur',x=skX(),ed=U.skx,l=ed?SKN:SKN.filter(d=>!x.includes(d[0]));
   return hero('버전 1',p?'테마를 누르면 바뀌어요':'어떤 색이 좋아요?','joy','set')+`<section class="card"><h2>테마<button class="txt" data-a="skx">${ed?'완료':x.length?`숨긴 테마 ${x.length}개`:'숨기기'}</button></h2><p class="hint">${ed?'안 쓰는 테마를 누르면 숨겨지고, 다시 누르면 나와요.':'누르면 바로 바뀌어요.'}</p><div class="dzs${ed?' sked':''}">${l.map(([k,n])=>`<button class="dz" data-a="${ed?'skhide':'skin'}" data-v="${k}" aria-pressed="${ed?!x.includes(k):k===SK}"${ed&&k===SK?' disabled':''}><svg viewBox="0 0 120 84" aria-hidden="true">${PIC[k]}</svg><b>${n}</b></button>`).join('')}</div></section>${p?'':colorCard()}${icRow(ICN)}`};
 V.v2=()=>{let p=SK==='plush',t=p?themeKey(myTheme()):'';
   return hero('버전 2',p?'누구랑 같이 있을까요?':'배경을 누르면 바뀌어요','joy','set')+`<section class="card"><h2>배경</h2><p class="hint">누르면 바로 바뀌어요.</p><div class="dzs tms">${Object.entries(PLT).map(([k,v])=>`<button class="dz" data-a="plbg" data-v="${k}" aria-pressed="${k===t}"><img class="bg" src="${v.p}" alt=""><b>${v.n}</b></button>`).join('')}</div></section><section class="card"><h2>인형 친구</h2><p class="hint">첫 화면에 함께 있을 친구예요.</p><div class="dzs dls">${DOLLS.map(([k,n])=>`<button class="dz" data-a="doll" data-v="${k}" aria-pressed="${p&&k===doll()}"><img class="dl" src="p-h-${k}.webp" alt=""><b>${n}</b></button>`).join('')}</div></section>${icRow(ICP)}`};
@@ -4793,7 +4833,7 @@ A.iccopy=async()=>{let u=location.origin+location.pathname+'?icon='+(icNow||'0')
 /* 테마와 아이콘 줄 (버전 68) : 화면 끝까지 밀리게 하고, 고른 것이 보이는 자리에서 시작해요. 밀어 둔 자리는 앱 관리에 있는 동안 기억해요 */
 let dzX={};
 function dzFit(){
-  if(U.r==='set')dzX={};if(U.r!=='v1')U.skx=0;if(U.r!=='v1'&&U.r!=='v2')return;
+  if(U.r==='set')dzX={};if(U.r!=='v1')U.skx=0;if(!['v1','v2','v3'].includes(U.r))return;
   qa('#app .dzs').forEach((e,i)=>{let c=e.closest('.card'),p=parseFloat(getComputedStyle(c).paddingLeft)||0;
     if(!p)p=Math.max(0,c.getBoundingClientRect().left);e.style.setProperty('--dzx',p+'px');
     let on=e.querySelector('[aria-pressed=true]'),n=U.r+i+(U.skx?'e':''),x=dzX[n];
@@ -5171,7 +5211,7 @@ let ly=0;function onScroll(){let y=scrollY,f=$('.fab');if(!FUN()){f.classList.re
 addEventListener('scroll',onScroll,{passive:true});
 A.fxset=e=>{S.meta.fx=e.v==='0'?0:e.v;save();let y=scrollY;render();scrollTo(0,y)};
 {let v0=V.set;V.set=()=>{let h=v0(),i=h.indexOf('<section class="card"><h2>메뉴 관리'),c=S.meta.fx===0?'0':S.meta.fx==='calm'?'calm':'pop';return h.slice(0,i)+`<section class="card"><h2>움직임</h2><p class="hint">${still()?'기기 설정의 ‘동작 줄이기’가 켜져 있어서 지금은 쉬고 있어요.':'누르거나 바뀔 때 얼마나 움직일지 골라요.'}</p><div class="chips">${[['pop','통통하게'],['calm','차분하게'],['0','끄기']].map(([v,n])=>`<button data-a="fxset" data-v="${v}" aria-pressed="${v===c}">${n}</button>`).join('')}</div></section>`+h.slice(i)}}
-{let s,t;try{s=localStorage.getItem('haru-skin');t=localStorage.getItem({friends:'haru-theme11',cloud:'haru-theme',mint:'haru-theme27',isle:'haru-theme42',sea:'haru-theme44',room:'haru-theme45',plush:'haru-theme56'}[skinKey(s)]||'haru-theme17')||(DFT[s]||localStorage.getItem('haru-theme'))}catch(e){}dress(s,t)}
+{let s,t;try{s=localStorage.getItem('haru-skin');t=localStorage.getItem({friends:'haru-theme11',cloud:'haru-theme',mint:'haru-theme27',isle:'haru-theme42',sea:'haru-theme44',room:'haru-theme45',fur:'haru-theme70',plush:'haru-theme56'}[skinKey(s)]||'haru-theme17')||(DFT[s]||localStorage.getItem('haru-theme'))}catch(e){}dress(s,t)}
 history.scrollRestoration='manual';
 let tellFixed=m=>toast(`고정 내역 ${m.length}건을 가계부에 적었어요`,()=>{U.mm=now().slice(0,7);go('quicks')},'보러 가기');
 (async()=>{
