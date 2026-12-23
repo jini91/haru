@@ -15,8 +15,10 @@
 <link rel="apple-touch-icon" href="icon-180.png?v=33">
 <link rel="icon" href="icon-192.png?v=33">
 <script>/* 고른 바탕화면 아이콘 : 추가하기를 누를 때 이 그림이 쓰여요 */
-let icNow='';function icUse(k){icNow=['room','sea','pop','cloud','friends','nap','jelly','sun','dal','byul','gureum','heart','loaf','tulip'].includes(k)?k:'';try{icNow?localStorage.setItem('haru-icon',icNow):localStorage.removeItem('haru-icon')}catch(e){}
+let icNow='';function icUse(k){icNow=['room','sea','pop','cloud','friends','nap','jelly','sun','dal','byul','gureum','heart','loaf','tulip','p-sun','p-cat','p-cloud'].includes(k)?k:'';try{icNow?localStorage.setItem('haru-icon',icNow):localStorage.removeItem('haru-icon')}catch(e){}
 let s=(r,h)=>document.querySelector('link[rel="'+r+'"]').setAttribute('href',h),n=icNow?'icon-'+icNow+'-':'icon-',v=icNow?'?v=52':'?v=33';s('apple-touch-icon',n+'180.png'+v);s('icon',n+'192.png'+v);s('manifest',icNow?'manifest-'+icNow+'.webmanifest':'manifest.webmanifest')}
+/* 적는 칸 글씨가 작아도 아이폰이 화면을 확대하지 않게 */
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';
 {let q=new URLSearchParams(location.search).get('icon'),k='';try{k=localStorage.getItem('haru-icon')||''}catch(e){}icUse(q===null?k:q)}</script>
 <style>.fab .fx{display:none}</style>
 <style data-skin="pop mint isle sea room">
@@ -1423,6 +1425,392 @@ main{overflow:clip;min-height:100dvh}
 @media (min-width:960px){.body>.sayb.mrh{margin:-52px 0 16px!important;padding:0}.mrg{margin-top:-40px}.t-cal+.body>.sayb.mrh:not(.cal):not(.chips){margin:-52px 0 14px!important}.t-cal+.body{padding-top:0!important}}
 @media (max-width:350px){.mro span{font-size:10.500px;padding:2px 6px}}
 </style>
+<style data-skin="plush" media="not all">
+/* v32 : 모든 디자인에서 함께 쓰는 반응 */
+.pop .tl,.pop .crc button{transition:translate .36s cubic-bezier(.3,1.7,.5,1)}
+.pop .bn,.pop .gl button{transition:transform .36s cubic-bezier(.3,1.7,.5,1)}
+.pop #pet{touch-action:pan-y;-webkit-touch-callout:none}
+.pop .ck i{transition:transform .3s cubic-bezier(.3,2,.5,1),background .15s,border-color .15s}.pop .ck:active i{transform:scale(.76)}
+.pop .sd svg{transition:transform .26s cubic-bezier(.3,2,.5,1)}.pop .sw.full .sd svg{transform:scale(1.3) rotate(-14deg)}
+.pop .mnav button svg{transition:transform .3s cubic-bezier(.3,2,.5,1)}.pop .mnav [data-v="1"]:active svg{transform:translateX(5px)}.pop .mnav [data-v="-1"]:active svg{transform:translateX(-5px)}
+.pop .go svg:last-child,.pop .mr svg{transition:transform .3s cubic-bezier(.3,2,.5,1)}.pop .go:active svg:last-child,.pop .mr:active svg{transform:translateX(5px)}
+.pop .dz svg{transition:transform .34s cubic-bezier(.3,1.9,.5,1)}.pop .dz:active svg{transform:scale(.94)}
+</style>
+<style data-skin="plush" media="not all">
+.ghost0{position:fixed;z-index:4;pointer-events:none;margin:0!important;overflow:hidden;background:#fff}
+.fun .push .body,.fun .push .ht,.fun .pull .body,.fun .pull .ht,.fun .push .pet,.fun .pull .pet{animation:none}
+.fun .tl:active{transform:none}
+.fun .tl i,.fun .tc,.fun .gl .ico,.fun .btn,.fun .qb,.fun .hp,.fun .chips button,.fun .qt button,.fun .fq button,.fun .co button,.fun .sts button,.fun .th span,.fun .fab{transition:transform .2s ease-out,background-color .18s,color .18s}
+.fun .tl:active i,.fun .tl:active .tc,.fun .th:active span{transform:scale(.94)}
+.fun .btn:active,.fun .qb:active,.fun .hp:active,.fun .chips button:active,.fun .qt button:active,.fun .fq button:active,.fun .co button:active,.fun .sts button:active{transform:scale(.97)}
+.pop .tl i,.pop .tc,.pop .btn,.pop .qb,.pop .hp,.pop .fab,.pop .chips button,.pop .qt button,.pop .fq button,.pop .co button,.pop .sts button,.pop .th span,.pop .tabs button svg,.pop .menu svg,.pop .back svg{transition:transform .34s cubic-bezier(.3,1.9,.5,1),background-color .18s,color .18s}
+.pop .tl:active i,.pop .tl:active .tc,.pop .th:active span{transform:scale(.88)}.pop .qb:active,.pop .hp:active,.pop .menu:active svg,.pop .back:active svg,.pop .tabs button:active svg{transform:scale(.84)}
+.pop .btn:active,.pop .chips button:active,.pop .qt button:active,.pop .fq button:active,.pop .co button:active,.pop .sts button:active{transform:scale(.94)}
+.pop .fab svg{transition:rotate .36s cubic-bezier(.3,1.8,.5,1)}.pop .fab:active{transform:scale(.92)}.pop .fab:active svg{rotate:90deg}
+.pop .sw.hit .sa{font-size:16px}.pop .sa{transition:font-size .2s cubic-bezier(.3,2,.5,1),background .15s,color .15s}
+.fun .tabs button,.fun .seg button{position:relative;isolation:isolate}
+.fun .tabs button[aria-current=page]::before,.fun .seg button[aria-pressed=true]::after{content:"";position:absolute;z-index:-1;transform-origin:0 50%}
+</style>
+<style data-skin="plush" media="not all">
+.fun .tabs button[aria-current=page]::before{left:50%;margin-left:-22px;top:5px;width:44px;height:30px;border-radius:15px;background:var(--main-bg)}
+</style>
+<style data-skin="plush" media="not all">
+.fun .seg button[aria-pressed=true]{background:none}.fun .seg button[aria-pressed=true]::after{inset:0;border-radius:22px;background:var(--main)}
+</style>
+<style data-skin="plush" media="not all">
+.fun .seg button[aria-pressed=true]::after{background:var(--mint)}
+</style>
+<style data-skin="plush" media="not all">
+:root{--s14:14px;--bg:#f2f4fb;--card:#fff;--ink:#1c1d22;--sub:#5c5e69;--line:#eceef6;--fill:#f1f3fa;--mint:#c4f1ef;--mint-ink:#0b5f64;--sun:#ffb93a;--main:#4b5bf0;--main-bg:#e9ebfe;
+--event:#4b5bf0;--event-bg:#e4e7fe;--job:#b45a06;--job-bg:#ffe9d1;--todo:#0d7a57;--todo-bg:#d9f3e8;--period:#c42f60;--period-bg:#fde0e9;--red:#d63a3a;--hol:#d63a3a;--hol-bg:transparent;
+--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
+@font-face{font-family:Pretendard;src:url(font-medium.woff2) format('woff2');font-weight:100 599;font-display:swap}
+@font-face{font-family:Pretendard;src:url(font-bold.woff2) format('woff2');font-weight:600 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;min-height:100dvh}
+body.lock{overflow:hidden}
+button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none;border-radius:0}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{overflow-x:clip;padding-bottom:calc(var(--bot) + 150px)}
+.body{max-width:560px;margin:-28px auto 0;padding:0 16px;position:relative}
+.body>:first-child{margin-top:0}
+h1,h2,.num,.btn,.seg button,.fab,.say,.chips button,.pick button,.note b,.tag,.opts span,.empty,.qb,.qt button,.qp button{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;font-weight:800!important;letter-spacing:-.03em}
+h1{font-size:30px;line-height:1.24}
+
+/* 파란 머리말 : 하루는 항상 아래 카드 위에 서 있음 */
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:var(--top);background:var(--strip);z-index:6}
+.hero{background:var(--strip);color:var(--on);padding:calc(var(--top) + 18px) 0 28px;border-radius:0 0 32px 32px}
+.hin{max-width:560px;margin:auto;padding:0 16px 0 20px;display:grid;grid-template-columns:minmax(0,1fr) 132px;column-gap:6px;align-items:end}
+.ht{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:0 0 22px}
+.say{display:inline-block;position:relative;background:#fff;color:var(--deep);font-size:15px;line-height:1.4;padding:10px 14px;border-radius:16px;margin-top:12px;max-width:100%}
+.say::after{content:"";position:absolute;right:-7px;top:50%;width:16px;height:16px;margin-top:-8px;background:#fff;border-radius:3px;transform:rotate(45deg);z-index:0}
+.pet{width:132px;height:132px;display:block;margin-bottom:-13px;position:relative;z-index:1;border-radius:40px}
+.pet svg{width:100%;height:100%;display:block;overflow:visible}
+.t-today .hin{grid-template-columns:minmax(0,1fr) 164px}.t-today .pet{width:164px;height:164px;margin-bottom:-17px}.t-today h1{font-size:34px}
+.hex{grid-column:1/-1}
+.bod{transform-origin:100px 178px;animation:breathe 3.6s ease-in-out infinite}
+.eye{transform-origin:100px 98px;animation:blink 4.8s infinite}
+.wave{transform-origin:160px 84px;animation:wave .5s ease-in-out 4 alternate}
+.hop svg{animation:hop .62s cubic-bezier(.3,.7,.3,1)}
+@keyframes breathe{50%{transform:scale(1.012,.982)}}
+@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
+@keyframes wave{to{transform:rotate(16deg)}}
+@keyframes hop{0%{transform:scale(1.08,.9)}35%{transform:translateY(-26px) scale(.96,1.05)}70%{transform:translateY(0) scale(1.06,.93)}100%{transform:none}}
+.ico{display:block;flex:none;overflow:visible}
+.empty .ico{margin:0 auto 12px}
+.stamps{display:flex;gap:3px;margin-top:6px}
+.stamps i{width:24px;height:24px;border-radius:50%;background:var(--fill);font:600 11px/24px -apple-system,sans-serif;text-align:center;color:var(--sub);flex:none}
+.stamps i svg{width:28px;height:28px;margin:-2px;display:block}
+.stamps i.off{background:none}
+.stamps i.pop svg{animation:stamp .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes stamp{from{transform:scale(2);opacity:0}}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.conf i{position:absolute;width:10px;height:10px;border-radius:3px;animation:conf 1.1s cubic-bezier(.15,.7,.4,1) forwards}
+@keyframes conf{to{transform:translate(var(--x),var(--y)) rotate(320deg);opacity:0}}
+.sheet h2{display:flex;align-items:center;gap:10px}
+.lead{color:var(--sub);padding:4px 4px 0}
+.card{background:var(--card);border-radius:24px;padding:18px;margin-top:12px}
+.card>h2{font-size:17px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}
+.card>h2 small{font-size:14px;font-weight:500;color:var(--sub)}
+.row{display:flex;align-items:center;gap:12px;min-height:54px;width:100%}
+.row+.row{border-top:1px solid var(--line)}
+.row .tx{flex:1;min-width:0;text-align:left;padding:9px 0;display:block}
+.row b{display:block;font-weight:600;line-height:1.35}
+.row span.s{display:block;font-size:14px;color:var(--sub);margin-top:1px}
+.row .late{color:var(--red)}
+.row.done b{color:var(--sub);text-decoration:line-through;font-weight:500}
+.ck{width:44px;height:44px;margin:0 -8px 0 -9px;display:grid;place-items:center;flex:none}
+.ck i{width:26px;height:26px;border-radius:50%;border:2px solid #c9cad3;display:grid;place-items:center;transition:background .15s,border-color .15s}
+.ck i svg{width:14px;height:14px;opacity:0;transform:scale(.4);transition:.18s}
+.ck[aria-pressed=true] i{background:var(--ok);border-color:var(--ok)}
+.ck[aria-pressed=true] i svg{opacity:1;transform:none}
+.bar{width:4px;height:32px;border-radius:2px;flex:none}
+.tag{font-size:13px;font-weight:600;padding:4px 9px;border-radius:8px;flex:none;white-space:nowrap}
+.btn{min-height:44px;padding:0 16px;border-radius:22px;font-weight:600;font-size:15px;background:var(--main-bg);color:var(--main-ink);flex:none}
+.btn.big{width:100%;min-height:54px;border-radius:27px;font-size:17px}
+.btn.fill{background:var(--main);color:var(--on)}
+.btn.gray{background:var(--fill);color:var(--ink)}
+.btn.red{background:none;color:var(--red)}
+.btn:active,.fab:active{transform:scale(.97)}
+.empty{color:var(--sub);padding:28px 8px;text-align:center}
+.note{background:var(--mint);border-radius:24px;padding:16px 18px;margin-top:12px;font-size:15px;color:var(--mint-ink)}
+.note b{display:block;margin-bottom:2px}
+.note .btn{background:#fff;margin-top:10px}
+.seg{display:flex;background:#fff;border-radius:26px;padding:5px;box-shadow:0 4px 16px rgba(var(--sh),.1)}
+.seg button{flex:1;min-height:44px;border-radius:22px;font-size:15px;color:var(--sub)}
+.seg button[aria-pressed=true]{background:var(--mint);color:var(--mint-ink)}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-left:4px}
+.mhead div{display:flex}.mhead h2{font-size:22px}
+.mnav{display:flex;align-items:center;margin:10px 0 0 -12px}.mnav .btn{background:var(--glass);color:var(--on)}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
+.ib svg{width:22px;height:22px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button{min-height:40px;padding:0 12px;border-radius:18px;font-size:14px;font-weight:600;background:var(--chip);color:var(--sub)}
+.cal{background:#fff;border-radius:24px;padding:8px 6px;touch-action:pan-y}
+.dow,.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dow span{text-align:center;font-size:13px;color:var(--sub);padding:6px 0}
+.dow span:first-child,.day.sun{color:var(--red)}
+.wk{position:relative;border-top:1px solid var(--line)}
+.day{height:86px;padding-top:4px;font-size:14px;font-weight:600;display:flex;justify-content:center;align-items:flex-start;border-radius:10px;position:relative}
+.day em{font-style:normal;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%}
+.day.out em{opacity:.35}
+.day:has(u){justify-content:flex-start;padding-left:4px}
+.day.today em{background:var(--main);color:var(--on)}
+.day.sel{background:var(--mint)}
+.day u{position:absolute;top:8px;right:2px;font-size:11px;text-decoration:none;color:var(--sub);font-weight:600}
+.ev{position:absolute;height:16px;line-height:16px;font-size:11px;font-weight:600;border-radius:4px;padding:0 4px;overflow:hidden;white-space:nowrap;pointer-events:none;letter-spacing:-.04em}
+.ev.ghost{background:#fff!important;box-shadow:inset 0 0 0 1px currentColor}
+.num{font-size:30px;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.two{display:flex;gap:24px;margin-top:8px}
+.two span{color:var(--sub);font-size:14px}.two b{display:block;color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums}
+.amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cat{margin-top:12px;font-size:15px}
+.cat div{display:flex;justify-content:space-between}
+.cat p{height:8px;border-radius:4px;background:var(--fill);margin-top:5px;overflow:hidden}.cat p i{display:block;height:100%;background:var(--ok);border-radius:4px}
+.memo{white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.srch{width:100%;height:48px;border-radius:24px;background:var(--chip);padding:0 16px;margin-top:12px;-webkit-appearance:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -4px 20px rgba(var(--sh),.09);padding-bottom:var(--bot);z-index:5}
+.tabs div{max-width:560px;margin:auto;display:flex}
+.tabs button{flex:1;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;color:#7c7e89}
+.tabs button[aria-current=page]{color:var(--main-ink)}
+.tabs svg{width:24px;height:24px}
+.fab{position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(var(--bot) + 74px);width:58px;height:58px;border-radius:50%;background:var(--main);color:var(--on);display:grid;place-items:center;z-index:5;box-shadow:0 6px 18px rgba(var(--sh),.32)}
+.fab svg{width:26px;height:26px}
+.dim{position:fixed;inset:0;background:rgba(20,21,30,.42);z-index:10;animation:fade .2s}
+.sheet{position:fixed;left:0;right:0;bottom:0;margin:auto;max-width:560px;max-height:calc(100dvh - var(--top) - 24px);overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:26px 26px 0 0;padding:22px 20px calc(var(--bot) + 20px);z-index:11;animation:up .28s cubic-bezier(.2,.8,.2,1)}
+.sheet h2{font-size:21px;font-weight:700;margin-bottom:14px}
+@keyframes up{from{transform:translateY(100%)}}@keyframes fade{from{opacity:0}}
+.f{display:block;margin-bottom:14px}
+.f>span{display:block;font-size:14px;font-weight:600;color:var(--sub);margin-bottom:6px}
+.f input,.f select,.f textarea{display:block;width:100%;min-width:0;min-height:50px;border-radius:14px;background:var(--fill);padding:12px 14px;-webkit-appearance:none;appearance:none;text-align:left}
+.f input::-webkit-date-and-time-value{text-align:left}
+.f textarea{min-height:110px;resize:none}
+.f :is(input,select,textarea):focus,.srch:focus{outline:2px solid var(--acc)}
+.half{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opts label{flex:1;min-width:40px}
+.opts input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+.opts span{display:grid;place-items:center;min-height:44px;padding:0 8px;border-radius:12px;background:var(--fill);font-weight:600;font-size:15px;white-space:nowrap}
+.opts input:checked+span{background:var(--mint);color:var(--mint-ink)}
+.opts input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.err{color:var(--red);font-size:14px;margin:-6px 0 12px}
+.acts{display:flex;gap:8px;margin-top:6px}.acts .btn{flex:1;min-height:54px;border-radius:27px;font-size:17px}.acts .fill{flex:2}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pick button{min-height:104px;border-radius:22px;background:var(--fill);font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
+.pick button:active{background:var(--mint)}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(var(--bot) + 74px);max-width:528px;margin:auto;background:var(--deep);color:#fff;border-radius:28px;padding:6px 8px 6px 18px;min-height:56px;display:flex;align-items:center;justify-content:space-between;z-index:20;animation:up .25s}
+.toast button{min-height:44px;padding:0 12px;font-weight:700;color:#ffd874}
+/* ===== 상단 빠른 추가 ===== */
+.qk{background:#fff;border-radius:28px;padding:7px;box-shadow:0 4px 16px rgba(var(--sh),.1);margin-top:12px}
+.qin{display:flex;align-items:center;gap:6px}
+.qin input{flex:1;min-width:0;height:46px;padding:0 6px 0 14px;-webkit-appearance:none;outline:0}
+.qin input::placeholder,.srch::placeholder{color:#7d808c;opacity:1}
+.qk:focus-within{box-shadow:0 0 0 2px var(--acc),0 4px 16px rgba(var(--sh),.1)}
+.qb{height:46px;min-width:46px;padding:0 16px;border-radius:23px;background:var(--main);color:var(--on);font-size:15px;flex:none;display:grid;place-items:center}
+.qb svg{width:22px;height:22px;margin:0 -4px}
+.qp{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 2px 14px;font-size:14px;color:var(--main-ink)}
+.qp.bad{color:var(--red)}
+.qp button{min-height:40px;padding:0 10px;font-size:14px;color:var(--sub);flex:none}
+.qt{display:flex;gap:4px;padding:2px 2px 8px;overflow-x:auto;scrollbar-width:none}
+.qt button{min-height:38px;padding:0 13px;border-radius:19px;font-size:14px;color:var(--sub);flex:none}
+.qt button[aria-pressed=true]{background:var(--mint);color:var(--mint-ink)}
+.q2{display:flex;gap:6px}.q2 .btn{flex:1;min-height:48px;border-radius:24px}
+/* ===== 옆으로 밀기 ===== */
+.sw{position:relative;overflow:hidden;margin:0 -18px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.sw>.row,.sw>div>.row{padding:0 18px;background:#fff}
+.sw>:last-child{position:relative;transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.sw.drag>:last-child{transition:none}
+.sw+.sw::before,.row+.sw::before,.sw+.row::before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:var(--line);z-index:1}
+.sw+.row{position:relative}.sw+.row::before{left:0;right:0}
+.sd,.sa{position:absolute;top:0;bottom:0;display:flex;align-items:center;color:#fff;font:800 15px Pretendard,sans-serif;white-space:nowrap;overflow:hidden}
+.sd{right:0;width:88px;justify-content:center;background:#ffd6da;color:#b9253a;transition:background .15s,color .15s}
+.sa{left:0;width:0;padding-left:20px;background:var(--fill);color:var(--sub);transition:background .15s,color .15s}
+.sw.hit .sa{background:var(--mint);color:var(--mint-ink)}
+.sw.full .sd{background:#e5485a;color:#fff;justify-content:flex-start;padding-left:24px}
+.sw a,.sw img{-webkit-user-drag:none}
+.sw.box{margin:12px 0 0;border-radius:24px}
+.sw.box>.card,.sw.box>div>.card{margin:0;border-radius:24px}
+.sw.box::before{display:none!important}
+.sw:not(.moved) .sd,.sw:not(.moved) .sa{visibility:hidden}
+.sw.nudge>:last-child{animation:nudge 1.1s .5s ease-in-out}
+@keyframes nudge{30%,55%{transform:translateX(-64px)}}
+.pkb{position:absolute!important;inset:0;z-index:2;display:flex;align-items:center;padding-left:14px}
+.pkb i{width:26px;height:26px;border-radius:50%;border:2px solid #c0c3d0;background:#fff;display:grid;place-items:center}
+.pkb svg{width:14px;height:14px;opacity:0}
+.pkb[aria-pressed=true]{background:rgba(var(--sh),.07)}
+.pkb[aria-pressed=true] i{background:var(--acc);border-color:var(--acc)}.pkb[aria-pressed=true] svg{opacity:1}
+.sw.pk>div>.row,.sw.pk>div>.card{padding-left:54px}
+.pbar{display:flex;gap:8px;padding:9px 16px;max-width:560px;margin:auto}.pbar .btn{flex:1;height:50px;font-size:16px;color:var(--ink)}.pbar .kill{flex:2;background:var(--red);color:#fff}.pbar .kill:disabled{opacity:.4}
+/* ===== 개별 페이지 ===== */
+.hbar{display:flex;align-items:center}
+.back{width:44px;height:44px;margin:-2px 0 -2px -14px;display:grid;place-items:center;flex:none}.back svg{width:26px;height:26px}
+.tool{display:flex;align-items:center;gap:4px;margin-top:14px}
+.tool .chips{margin:0 0 0 -16px;padding:2px 8px 2px 16px;flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.tool .chips button{flex:none;min-height:40px;border-radius:20px;padding:0 14px}
+.chips button[aria-pressed=true]{background:var(--mint);color:var(--mint-ink)}
+.txt{min-height:44px;padding:0 8px;font:800 15px Pretendard,sans-serif;color:var(--main-ink);flex:none}
+.gh{font-size:16px;margin:20px 4px 8px;display:flex;justify-content:space-between;align-items:baseline}
+.gh small{font-size:14px;color:var(--sub)}
+.gh+.card,.gh+.sw.box{margin-top:0}
+.card.li{padding-top:4px;padding-bottom:4px;overflow:hidden}
+.card>h2 button{display:flex;align-items:center;gap:2px;min-height:34px;margin:-6px 0}.card>h2 button svg{width:16px;height:16px;color:var(--sub)}
+.more{display:flex;align-items:center;justify-content:center;gap:2px;width:100%;min-height:48px;margin-top:8px;font:800 15px Pretendard,sans-serif;color:var(--main-ink)}.more svg{width:16px;height:16px}
+.dt{width:44px;height:48px;border-radius:14px;background:var(--main-bg);color:var(--main-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1.2;flex:none}
+.dt b{font:800 18px/1.1 Pretendard,sans-serif}
+.dt.on{background:var(--main);color:var(--on)}
+.sum{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px}
+.sum span{font-size:14px;color:var(--sub)}.sum b{display:block;font:800 18px/1.4 Pretendard,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.jc{display:block;width:100%;text-align:left}
+.jc .t{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.jc .t>button:first-child{text-align:left;flex:1;min-width:0;min-height:44px}
+.jc b{display:block;font-weight:600;font-size:17px;line-height:1.35}.jc .s{font-size:14px;color:var(--sub)}
+.gauge{display:block;height:8px;border-radius:4px;background:var(--fill);overflow:hidden;margin-top:10px}.gauge i{display:block;height:100%;border-radius:4px;background:var(--ok)}
+.row .gauge{height:6px;margin-top:6px;max-width:150px}
+.stb{min-height:44px;padding:0 0 0 8px;margin:-8px 0;display:flex;align-items:center;flex:none}
+.stb .tag{display:flex;align-items:center;gap:3px;padding:6px 10px;border-radius:14px}.stb svg{width:12px;height:12px}
+.bdg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:10px}
+.bdg span{text-align:center;font-size:12px;color:var(--sub);padding-bottom:2px}
+.bdg button{height:44px;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--sub);border-radius:14px}
+.bdg button svg{width:36px;height:36px}
+.bdg button.pop svg{animation:stamp .4s cubic-bezier(.3,1.6,.5,1)}
+.bdg button.td{box-shadow:inset 0 0 0 2px var(--acc);color:var(--main-ink)}.bdg button.of,.bdg button:disabled{opacity:.38;cursor:default}
+.pin{display:inline-block;width:15px;height:15px;color:var(--acc);vertical-align:-2px;margin-right:3px}
+/* ===== 앱 관리 ===== */
+.go{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;text-align:left}.go+.go{border-top:1px solid var(--line)}
+.go b{flex:1;font-weight:600}.go span{color:var(--sub);font-size:14px}.go>svg:last-child{width:18px;height:18px;color:#a5a8b5;flex:none}
+.ths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 4px;margin-top:10px}
+.th{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;position:relative;cursor:pointer}
+.th span{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 3px #fff,0 0 0 5px transparent;transition:box-shadow .2s}
+.th span svg{width:42px;height:42px}
+.th[aria-pressed=true] span{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--acc)}.th[aria-pressed=true]{font-weight:700}
+.th input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.hint{color:var(--sub);font-size:14px;margin-bottom:4px}
+.swt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;text-align:left}.swt+.swt{border-top:1px solid var(--line)}
+.swt b{flex:1;font-weight:600}
+.swt i{width:50px;height:30px;border-radius:15px;background:#cfd2de;position:relative;transition:background .2s;flex:none}
+.swt i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.swt[aria-checked=true] i{background:var(--ok)}.swt[aria-checked=true] i::after{transform:translateX(20px)}
+.cts .chips button{min-height:44px;border-radius:22px;padding:0 10px 0 14px;display:flex;align-items:center;gap:5px;color:var(--ink);background:var(--fill)}.cts .chips svg{width:14px;height:14px;color:var(--sub)}
+.cts .qin{margin-top:12px;background:var(--fill);border-radius:26px;padding:4px}
+.grab{height:22px;margin:-14px 0 2px;display:grid;place-items:center;touch-action:none;cursor:grab}.grab::after{content:"";width:40px;height:5px;border-radius:3px;background:#d5d8e3}
+.sheet h2{touch-action:none}
+.push .body,.push .ht{animation:push .26s cubic-bezier(.2,.8,.2,1)}.pull .body,.pull .ht{animation:pull .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes push{from{transform:translateX(36px);opacity:0}}@keyframes pull{from{transform:translateX(-36px);opacity:0}}
+@media (max-width:350px){.t-today h1{font-size:28px}.th span{width:52px;height:52px}}
+/* ===== 햄버거 메뉴 ===== */
+.hin{position:relative}
+.menu{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;color:inherit;flex:none}
+.hero .menu{position:absolute;top:-6px;right:10px;z-index:2}
+.pet{margin-top:32px}.t-today .hin{grid-template-columns:minmax(0,1fr) 154px}.t-today .pet{width:154px;height:154px;margin:28px 0 -16px}
+.mini{position:fixed;left:0;right:0;top:0;z-index:6;background:var(--strip);color:var(--on);padding-top:var(--top);transform:translateY(-110%);visibility:hidden;transition:transform .22s cubic-bezier(.2,.8,.2,1),visibility .22s;box-shadow:0 4px 16px rgba(var(--sh),.14)}
+.mini>div{max-width:560px;margin:auto;height:50px;padding:0 10px 0 20px;display:flex;align-items:center}.mini b{flex:1;font:800 18px Pretendard,sans-serif}.mini>div>i{display:none}
+.sc .mini{transform:none;visibility:visible}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(330px,86vw);background:#fff;z-index:11;border-radius:28px 0 0 28px;display:flex;flex-direction:column;overflow:hidden;touch-action:pan-y;animation:side .3s cubic-bezier(.2,.85,.2,1);transition:transform .2s ease-out}
+@keyframes side{from{transform:translateX(100%)}}
+#layer.out .drawer{animation:sideout .2s ease-in forwards}#layer.out .dim{opacity:0;transition:opacity .2s}
+@keyframes sideout{to{transform:translateX(100%)}}
+.dh{background:var(--strip);color:var(--on);display:flex;align-items:flex-end;gap:10px;padding:calc(var(--top) + 14px) 10px 0 16px;position:relative;flex:none}
+.dh h2{flex:1;font-size:19px;padding-bottom:17px}.dh .ib{margin-bottom:8px}.dp{width:78px;height:78px;margin-bottom:-7px;flex:none}.dp svg{width:100%;height:100%;display:block;overflow:visible}
+.dl{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 12px 16px;scrollbar-width:none}
+.dl h3{font:800 14px Pretendard,sans-serif;color:var(--sub);padding:16px 10px 6px}
+.dr{display:flex;align-items:center;gap:13px;width:100%;min-height:52px;padding:0 12px 0 10px;border-radius:18px;text-align:left;animation:drop .34s calc(var(--i)*24ms + 60ms) cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes drop{from{transform:translateX(34px);opacity:0}}
+.dr b{flex:1;font:800 16px/1.3 Pretendard,sans-serif}.dr>span{font-size:14px;color:var(--sub);white-space:nowrap}
+.dr[aria-current]{background:var(--mint);color:var(--mint-ink)}.dr[aria-current]>span{color:inherit}.dr:active{background:var(--fill)}
+.cir{width:34px;height:34px;border-radius:50%;background:var(--main-bg);color:var(--main-ink);display:grid;place-items:center;flex:none}
+.dm{position:relative;box-shadow:0 -10px 14px 6px #fff;flex:none;display:flex;align-items:center;gap:13px;text-align:left;margin:0 12px calc(var(--bot) + 12px);padding:12px 14px 12px 12px;border-radius:24px;background:var(--main-bg);color:var(--main-ink)}
+.dm .cir{width:44px;height:44px;background:var(--main);color:var(--on)}.dm b{flex:1;font:800 17px/1.3 Pretendard,sans-serif}.dm b span{display:block;font:400 14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif}.dm>svg{width:18px;height:18px}
+.dm:active{background:var(--chip)}
+.lead1{background:#fff!important;box-shadow:0 4px 16px rgba(var(--sh),.1);height:56px!important;border-radius:28px!important}
+/* ===== 전체 메뉴 3단 ===== */
+button.srch{display:flex;align-items:center;gap:10px;text-align:left;color:var(--sub)}
+.g3{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 4px}
+.tl{display:flex;flex-direction:column;align-items:center;min-width:0;padding:2px 0;transition:transform .18s}
+.tl:active{transform:scale(.95)}
+.tc{display:grid;place-items:center;width:58px;height:58px;border-radius:20px;margin-bottom:6px}
+.tc svg{width:46px;height:46px;overflow:visible}
+.t-weights+.body>.k-hd:first-child,.t-works+.body>.k-two:first-child,.t-places+.body>.k-two:first-child,.t-shifts+.body>.k-two:first-child{margin-top:34px}
+@media (min-width:1200px){.body.wsb:has(>.wsp:first-child){padding-top:44px}}
+.tl b{font:800 14px/1.3 Pretendard,sans-serif;white-space:nowrap}.ts{font-size:11.5px;line-height:1.35;color:var(--sub);max-width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.03em}
+/* ===== 자주 적는 것 · 지난 할 일 · 꾹 누르기 ===== */
+.fq{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px 4px 5px 10px}
+.fq>svg{width:24px;height:24px;flex:none}.fq button{flex:none;min-height:38px;padding:0 13px;border-radius:19px;background:var(--fill);font:800 14px Pretendard,sans-serif;color:var(--main-ink);white-space:nowrap}.fq button:active{background:var(--mint)}
+.lt{display:flex;align-items:center;gap:6px;background:#fff;border-radius:26px;padding:7px 8px 7px 18px;margin-top:12px}.lt b{flex:1;font:800 15px Pretendard,sans-serif;color:var(--red)}.lt .btn{padding:0 15px}
+.day{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:background .15s}
+.day.hold{background:var(--mint);animation:press .48s ease-in forwards}@keyframes press{to{transform:scale(.88)}}
+.ev.hol{padding:0 1px;font-size:10px;letter-spacing:-.08em;text-align:center}
+.tabs button{min-width:0;padding:0 1px;white-space:nowrap}
+/* ===== 외주 ===== */
+.gh button:first-child:not(.txt){display:flex;align-items:center;gap:2px;font:inherit;min-height:34px;margin:-6px 0}.gh button svg{width:16px;height:16px;color:var(--sub)}
+.g2{align-items:center;gap:8px}.g2 small{flex:1}.g2 .txt{margin:-8px 0}
+.jnew{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 0 0 16px;font:800 17px Pretendard,sans-serif;color:var(--ink);text-align:left}.jnew .qb{font-style:normal}
+.jb .t{align-items:flex-start}.jb .t .amt{font-size:17px;padding-top:1px}
+.dd{display:inline-block;font:800 13px/1 Pretendard,sans-serif;padding:5px 8px;border-radius:9px;background:var(--main-bg);color:var(--main-ink);margin-right:7px;vertical-align:1px}.dd.hot{background:#ffdbe0;color:#b3213a}
+.tg{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.tg span{font-size:13px;padding:3px 9px;border-radius:9px;background:var(--mint);color:var(--mint-ink)}
+.sts{display:flex;background:var(--fill);border-radius:16px;padding:3px;margin-top:12px}.sts button{flex:1;min-height:42px;border-radius:13px;font:800 15px Pretendard,sans-serif;color:var(--sub);transition:background .15s}
+.jf{display:flex;align-items:center;justify-content:space-between;margin:8px 0 -6px}
+.jd{position:relative;display:flex;align-items:center;gap:6px;min-height:44px;padding-right:10px;font-size:15px;color:var(--sub)}.jd input,.dl2 input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.jd input::-webkit-calendar-picker-indicator,.dl2 input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%}
+.pay{display:flex;align-items:center;gap:9px;min-height:44px;font:800 15px Pretendard,sans-serif}.pay i{width:50px;height:30px;border-radius:15px;background:#cfd2de;position:relative;transition:background .2s}.pay i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.pay[aria-checked=true] i{background:var(--ok)}.pay[aria-checked=true] i::after{transform:translateX(20px)}
+.cb{margin-bottom:15px}.cb>label,.lb{display:block;font-size:14px;font-weight:600;color:var(--sub);margin-bottom:6px}
+.ci{display:flex;background:var(--fill);border-radius:14px}.ci input{flex:1;min-width:0;height:48px;padding:0 14px;-webkit-appearance:none;outline:0;font-weight:600}.ci:focus-within{outline:2px solid var(--acc)}.ci button{width:44px;display:grid;place-items:center;color:var(--sub)}.ci button[hidden]{display:none}.ci svg{width:15px;height:15px}
+.co{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px -20px 0;padding:0 20px}.co.wr{margin-top:0}
+.co button,.dl2{flex:none;min-height:42px;padding:0 15px;border-radius:21px;background:var(--fill);font:800 15px Pretendard,sans-serif;white-space:nowrap;position:relative;display:inline-flex;align-items:center}
+.co button[aria-pressed=true],.dl2[data-on=true]{background:var(--mint);color:var(--mint-ink)}.co .nw{background:var(--main);color:var(--on)}.co .hint{padding:9px 0}
+.am{display:flex;gap:6px}.am input{flex:1;min-width:0;height:48px;border-radius:14px;background:var(--fill);text-align:center;font:800 18px Pretendard,sans-serif;-webkit-appearance:none}.am input:focus{outline:2px solid var(--acc)}.am button{min-height:48px;padding:0 11px;border-radius:14px;background:var(--main-bg);color:var(--main-ink);font:800 14px Pretendard,sans-serif;flex:none}
+.stick{position:sticky;bottom:calc(-20px - var(--bot));background:#fff;margin:0 -20px;padding:10px 20px calc(var(--bot) + 14px);z-index:2;box-shadow:0 -8px 14px #fff}
+.yb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1px;margin:16px -8px 0}.yb button{font-size:13px;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:5px;padding:4px 0;border-radius:12px;font-variant-numeric:tabular-nums}.yb span{height:88px;width:15px;display:flex;align-items:flex-end;border-radius:7px;background:var(--fill);overflow:hidden}.yb i{display:block;width:100%;background:var(--main);border-radius:7px}
+.yb button[aria-pressed=true]{color:var(--mint-ink);background:var(--mint);font-weight:700}.yb button[aria-pressed=true] i{background:var(--ok)}.yb button[aria-pressed=true] span{background:#fff}
+/* ===== 물 주기 스티커 ===== */
+.bdg.big button{height:52px;font-size:15px}.bdg.big button span{padding:0;display:block;width:48px;height:48px;margin:0 -4px}.bdg.big button svg{width:48px;height:48px;display:block;filter:drop-shadow(0 2px 3px rgba(40,90,150,.25))}
+.bdg.big button.td.on{box-shadow:none}
+.day s{position:absolute;left:0;top:7px;width:17px;height:17px;text-decoration:none}.day s svg{width:17px;height:17px;display:block}.day:has(u):has(s){justify-content:center;padding-left:0}
+.s2{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+/* ===== 링크 ===== */
+.pb{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin-bottom:4px}
+.hs{display:flex;gap:8px}.hs .srch{flex:1;margin:0}.hp{width:56px;height:56px;border-radius:28px;background:#fff;color:var(--main-ink);display:grid;place-items:center;box-shadow:0 4px 16px rgba(var(--sh),.1);flex:none}
+.stp{padding-left:0;list-style:none;counter-reset:s}.stp li{counter-increment:s;position:relative;padding:9px 0 9px 40px}.stp li::before{content:counter(s);position:absolute;left:0;top:7px;width:28px;height:28px;border-radius:50%;background:var(--mint);color:var(--mint-ink);font:800 15px/28px Pretendard,sans-serif;text-align:center}
+.dl2{gap:6px}
+/* 요청자는 몇 명 안 되니 옆으로 밀지 않고 한눈에 */
+#co-client{flex-wrap:wrap;overflow:visible}
+/* ===== 새 버전 알림 ===== */
+.upd{position:fixed;left:12px;right:12px;top:calc(var(--top) + 8px);max-width:536px;margin:auto;z-index:8;background:#fff;color:var(--ink);border-radius:28px;padding:7px 6px 7px 20px;display:flex;align-items:center;gap:4px;box-shadow:0 8px 30px rgba(var(--sh),.32);font:800 16px Pretendard,sans-serif;animation:dropin .35s cubic-bezier(.2,.8,.2,1)}
+.upd[hidden]{display:none}.upd span{flex:1}@keyframes dropin{from{transform:translateY(-130%)}}
+/* ===== 기기 연결 ===== */
+.go span span,.dm span span{font:inherit}
+/* ===== PC 화면 ===== */
+#side{display:none}.hx{display:none}
+@media (min-width:960px){
+body{padding-left:268px}
+#side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:268px;background:#fff;z-index:4;box-shadow:4px 0 24px rgba(var(--sh),.08)}
+.sh{display:flex;align-items:center;gap:8px;padding:14px 20px 0;font:800 24px Pretendard,sans-serif}.sh span{width:58px;height:58px}.sh svg{width:100%;height:100%;display:block;overflow:visible}
+#side .dr{animation:none;min-height:38px;cursor:pointer;border-radius:14px}#side .dl{padding:4px 12px 12px;scrollbar-width:thin}#side .dl h3{padding:10px 10px 4px}#side .cir{width:30px;height:30px}
+.tabs{display:none}.tabs.pk{display:block;left:268px}.menu{display:none!important}
+.mini{left:268px}.mini>div{max-width:1080px;padding:0 32px}
+.hin,.body{max-width:1080px;padding-left:32px;padding-right:32px}
+.hin{grid-template-columns:minmax(0,1fr) 150px}.pet,.t-today .pet{width:150px;height:150px;margin-top:0;margin-bottom:-15px}.t-today .hin{grid-template-columns:minmax(0,1fr) 150px}.t-today h1 br{display:none}
+main{padding-bottom:80px}
+.fab{right:18px;bottom:28px}.toast{left:300px;right:32px;bottom:32px}.upd{left:280px}
+.dr:hover,.go:hover,.swt:hover b,.more:hover{color:var(--main-ink)}.dr:hover{background:var(--fill)}.dr[aria-current]:hover{background:var(--mint)}
+.body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-items:start}
+.body{row-gap:12px}:not(.t-cal)+.body>.card,:not(.t-cal)+.body>.sw.box,:not(.t-cal)+.body>.note{margin-top:0}:not(.t-cal)+.body>.gh{margin:10px 4px -4px}
+.body>*{grid-column:1/-1;min-width:0}.body>.sw.box,.body>.hf,.t-today+.body>.card,.t-todo+.body>.card,.t-set+.body>.card:not(.li),.t-jobset+.body>.card,.t-backup+.body>.card{grid-column:auto}
+.t-today+.body>:not(.card)+.card:not(:has(+.card)),.t-today+.body>.card:first-child:not(:has(+.card)){grid-column:1/-1}
+.t-money+.body,.t-weights+.body,.t-periods+.body,.t-plants+.body,.t-events+.body,.t-todos+.body,.t-links+.body,.t-works+.body,.t-places+.body,.t-find+.body,.t-trash+.body,.t-fixed+.body,.t-sync+.body{max-width:824px}
+.t-money .hin,.t-weights .hin,.t-periods .hin,.t-plants .hin,.t-events .hin,.t-todos .hin,.t-links .hin,.t-works .hin,.t-places .hin,.t-find .hin,.t-trash .hin,.t-fixed .hin,.t-sync .hin{max-width:824px}
+.g3{grid-template-columns:repeat(auto-fill,96px)}.tl:hover{transform:translateY(-3px)}
+.t-cal+.body{display:flow-root}.t-cal+.body>.cal,.t-cal+.body>.chips{float:left;clear:left;width:62%}.t-cal+.body>:not(.cal):not(.chips){margin-left:calc(62% + 16px);width:auto}.t-cal+.body>.sw.box{width:auto}.t-cal+.body>.chips+.gh{margin-top:46px}
+.day{height:112px}.day:hover{background:var(--fill)}.day.sel:hover{background:var(--mint)}.ev{height:18px;line-height:18px;font-size:12px}.ev.hol{font-size:12px;letter-spacing:-.04em}
+.sheet{left:268px;top:0;bottom:0;margin:auto;height:fit-content;max-height:calc(100dvh - 48px);border-radius:28px;max-width:540px;padding:26px 28px;animation:pop .2s ease-out}.grab{display:none}@keyframes pop{from{transform:scale(.96);opacity:0}}
+.stick{bottom:-26px;margin:0 -28px;padding:10px 28px 22px}
+.hx{display:grid;place-items:center;position:absolute;right:12px;top:50%;margin-top:-18px;width:36px;height:36px;border-radius:50%;z-index:3;background:#ffe3e6;color:#b9253a;opacity:0;pointer-events:none;transition:opacity .12s}
+.sw.box .hx{top:14px;margin:0}
+}
+@media (min-width:960px) and (hover:hover){.sw:hover .hx,.hx:focus-visible{opacity:1;pointer-events:auto}.sw:hover>.row{padding-right:60px}.sw.box:hover .t:first-child{padding-right:40px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 <style>
 .jd input,.dl2 input{font-size:16px}
 /* 어느 디자인에서나 쓰는 것 : 가계부, 부업, 습관 (버전 45) */
@@ -1631,10 +2019,224 @@ body .cts .chips{gap:8px}body .cts .chips .ctc{display:inline-flex;align-items:c
 .row.k-dr2{gap:10px;width:100%;min-height:38px;padding-top:4px;padding-bottom:4px;text-align:left;border:0}.row.k-dr2.k-df{padding-top:9px;min-height:43px}.sw+.sw .k-df{box-shadow:inset 0 1px 0 rgba(90,70,110,.11)}.k-dr2 time{flex:none;width:46px;font-size:13px;color:var(--sub);white-space:nowrap}.k-dr2>span:not(.amt){flex:1;min-width:0;display:flex;align-items:baseline;gap:6px;overflow:hidden}.k-dr2 b{font-size:15px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.k-dr2 small{font-size:12.5px;color:var(--sub);flex:none;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.k-dr2 .amt{flex:none;font-size:15px}
 .k-rc{margin-top:16px;border-top:1px dashed rgba(90,70,110,.28);padding-top:10px}.k-rc p{display:flex;justify-content:space-between;margin:0;padding:4px 0;font-size:14px;color:var(--sub)}.k-rc b{color:var(--ink);font-weight:500}.k-rc p:last-child,.k-rc p:last-child b{color:var(--ink);font-weight:700}
 .k-wks{margin-top:4px}.k-wk{display:flex;align-items:center;gap:8px;width:100%;margin:12px 0 2px;padding:0 12px;height:40px;min-height:0;border-radius:12px;background:var(--chip,#e6e9f6);color:var(--ink);font-size:14px;text-align:left}.k-wk small{font-size:12.5px;color:var(--sub)}.k-wk span{margin-left:auto;font-weight:700;white-space:nowrap}.k-wk svg{color:var(--sub);flex:none}.k-wk[aria-expanded=true] svg{transform:rotate(180deg)}.k-wks>.card.li{margin-top:0;margin-bottom:0}
+@media (max-width:699px){body .dzs{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}body .dz svg{border-radius:9px;margin-bottom:7px}body .dz b{font-size:12px;letter-spacing:-.04em;white-space:nowrap}body .dz span{font-size:10.5px}
+body .dzs.ics{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 4px}body .ics .dz img{width:46px;height:46px;border-radius:11px;margin-bottom:7px}body .ics .dz b{font-size:11.5px;letter-spacing:-.05em}}
+@media (min-width:700px){body .dzs{grid-template-columns:repeat(4,minmax(0,1fr))}body .dzs.ics{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 8px}body .ics .dz img{width:50px;height:50px;border-radius:12px;margin-bottom:6px}}
+@media (max-width:374px){body .ics .dz b{font-size:11px;letter-spacing:-.07em}}
+.sy-a{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:12px}
+.sy-q{width:min(100%,280px);margin:14px auto;background:#fff;border-radius:16px;padding:6px}.sy-q svg{display:block;width:100%;height:auto}
+.sy-v{display:block;width:100%;max-height:46vh;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#222;margin-top:10px}.sy-v[hidden]{display:none}
+body .dzs,body .dzs.ics{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;margin:6px calc(var(--dzx,0px)*-1) 0;padding:5px var(--dzx,0px) 4px;scroll-padding:0 var(--dzx,0px);scrollbar-width:none}body .dzs::-webkit-scrollbar{display:none}body .dzs.ics{gap:3px}
+body .dz{flex:none;width:68px}body .dz svg{border-radius:9px;margin-bottom:7px}body .dz b,body .ics .dz b{font-size:10.5px;line-height:1.35;font-weight:400;color:var(--sub);letter-spacing:-.05em;white-space:nowrap}body .dz[aria-pressed=true] b{color:var(--ink);font-weight:700}
+body .ics .dz{width:47px}body .ics .dz b{font-size:10px;letter-spacing:-.07em;margin:0 -1.5px}body .ics .dz img{width:38px;height:38px;border-radius:10px;margin-bottom:6px}
+@media (min-width:700px){body .dzs,body .dzs.ics{flex-wrap:wrap;overflow:visible}body .dzs{gap:8px 6px}body .dz{width:60px}body .dzs.ics{gap:8px 6px}body .ics .dz{width:54px}body .ics .dz img{width:42px;height:42px}}
+/* 버전 69 : 앱 관리의 버전 1, 버전 2 카드 */
+.v2c{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;max-width:560px}
+.vc{position:relative;display:block;width:100%;padding:0 0 12px;border-radius:18px;background:var(--fill);color:var(--ink);text-align:left;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(60,50,90,.07)}
+.vc[aria-current]{box-shadow:0 0 0 2.5px var(--dk2,var(--main))}
+.vp{display:block;position:relative;height:112px;overflow:hidden;background:#fff}.vp svg,.vp>img{display:block;width:100%;height:100%;object-fit:cover}.vp .dl{position:absolute;inset:auto 0 0;height:98px;object-fit:contain}
+.vc b{display:flex;align-items:center;gap:7px;padding:10px 13px 0;font-size:15px;line-height:1.4}.vc em{font:700 10.5px/1 Pretendard,sans-serif;padding:4px 7px;border-radius:8px;background:var(--dk2,var(--main));color:#fff}
+.vc small{display:block;padding:1px 13px 0;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body .dz img.bg,body .dz img.dl{display:block;width:100%;aspect-ratio:120/84;object-fit:cover;border-radius:9px;margin:0 0 7px;background:var(--fill)}body .dz img.dl{object-fit:contain;padding:4px 0}
+body .dz[aria-pressed=true] img.bg,body .dz[aria-pressed=true] img.dl{box-shadow:0 0 0 2px var(--card,#fff),0 0 0 4px var(--acc,var(--main))}
+.sked .dz[aria-pressed=false]{opacity:.38}.sked .dz[aria-pressed=false] b{text-decoration:line-through}body .sked .dz[aria-pressed=true] svg{box-shadow:none}
+body .dzs.pks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px;margin:0;padding:4px 2px 10px;overflow:visible}body .pks .dz{width:auto}body .pks .dz b{font-size:13px;letter-spacing:-.03em}body .pks .dz img.bg,body .pks .dz img.dl{border-radius:16px}
+</style>
+<style data-skin="plush" media="not all">
+/* 털 인형 (버전 56, 테마는 62). 털 방석은 그림(p-f-색.webp)을 9칸으로 나눠 가장자리에 둘러요 */
+@font-face{font-family:GJ;src:url(font-title.woff2);unicode-range:U+0-2B,U+2D-FFFF}
+html.p{--bg:#eaf5d6!important;--card:#fffefa!important;--ink:#5a4034!important;--sub:#806a5b!important;--line:#f0e4d2!important;--fill:#fbf1e2!important;--chip:#fffefa!important;--main:#ff9f8d!important;--on:#5a2a20!important;--main-bg:#ffe9b8!important;--main-ink:#7a4a12!important;--acc:#ef8a72!important;--ok:#6fbf8e!important;--mint:#ffe08a!important;--mint-ink:#6b4300!important;--strip:#8fd0fb!important;--deep:#5a4034!important;--glass:#fffefa!important;--k1:#b5654c;--g1:#cfeafd;--g2:#a5d6fb;--g3:#7cb8ea;--sh:107,143,74}
+/* 테마 : 배경과 털 방석 그림, 색만 바꿔요. 새 테마는 아래에 한 줄, plush.js 의 TH 에 한 줄, 그림 여섯 장(p-bg-이름, p-f-이름-bg/a/b/c/f) */
+html.p{--bgi:url(p-meadow.webp);--f-bg:url(p-f-mint.webp);--f-a:url(p-f-yel.webp);--f-b:url(p-f-sky.webp);--f-c:url(p-f-pink.webp);--f-f:url(p-f-coral.webp);--st:#4d8fc4;--gh:#4d6b34;--sg:#3f6480;--pick:#ffd97a;--pet:#2f6b2f8c;--ds:#6b8f4a38;--tg:#cdeed8;--tgi:#3f6b4e}
+html.p[data-th=snow]{--bg:#e4eefa!important;--strip:#a9d0f7!important;--bgi:url(p-bg-snow.webp);--f-bg:url(p-f-snow-bg.webp);--f-a:url(p-f-snow-a.webp);--f-b:url(p-f-snow-b.webp);--f-c:url(p-f-snow-c.webp);--f-f:url(p-f-snow-f.webp);--st:#5d8dc4;--gh:#44648c;--sg:#44648c;--pick:#ffd97a;--pet:#4a6fa07a;--ds:#5a7ea838;--tg:#c6def8;--tgi:#44648c;--sh:90,126,168}
+html.p[data-th=fall]{--bg:#fbedcd!important;--strip:#ffd9b0!important;--bgi:url(p-bg-fall.webp);--f-bg:url(p-f-fall-bg.webp);--f-a:url(p-f-fall-a.webp);--f-b:url(p-f-fall-b.webp);--f-c:url(p-f-fall-c.webp);--f-f:url(p-f-fall-f.webp);--st:#c9743f;--gh:#8a5a2c;--sg:#8a5a2c;--pick:#ffcf73;--pet:#8a5a2c80;--ds:#a8784a38;--tg:#f8cda6;--tgi:#8a5a2c;--sh:168,120,74}
+html.p[data-th=lav]{--bg:#eee6fb!important;--strip:#cbb8f5!important;--bgi:url(p-bg-lav.webp);--f-bg:url(p-f-lav-bg.webp);--f-a:url(p-f-lav-a.webp);--f-b:url(p-f-lav-b.webp);--f-c:url(p-f-lav-c.webp);--f-f:url(p-f-lav-f.webp);--st:#8568c4;--gh:#63509a;--sg:#63509a;--pick:#d9c6fb;--pet:#3f6b3f80;--ds:#7a64a838;--tg:#d8c8f8;--tgi:#63509a;--sh:122,100,168}
+html.p[data-th=room]{--bg:#fbeedd!important;--strip:#d5e8d3!important;--bgi:url(p-bg-room.webp);--f-bg:url(p-f-room-bg.webp);--f-a:url(p-f-room-a.webp);--f-b:url(p-f-room-b.webp);--f-c:url(p-f-room-c.webp);--f-f:url(p-f-room-f.webp);--st:#6f9e78;--gh:#7a5a40;--sg:#7a5a40;--pick:#ffd97a;--pet:#80583080;--ds:#a0805a38;--tg:#cfe6d0;--tgi:#7a5a40;--sh:160,128,90}
+.p body{font-family:Pretendard,sans-serif;background:var(--bg);letter-spacing:-.01em;color:var(--ink)}
+/* 개성 있는 글씨(GJ)는 제목과 단추에만. 나머지는 하루1과 같은 Pretendard */
+.p :is(h1,h2,.gh,.btn,.qb,.seg button,.dls b,.tms b){font-family:GJ,Pretendard,sans-serif!important;font-weight:400!important;letter-spacing:0}.p h2 :is(small,.mr),.p .gh small{font-family:Pretendard,sans-serif}
+/* 머리 : 펠트 풀밭 */
+.p .hero{position:relative;height:calc(var(--top) + 176px);padding:calc(var(--top) + 14px) 0 0;border-radius:0;background:var(--bgi) 50% 74%/auto 330px;color:var(--ink)}
+.p .hin,.p .t-today .hin{display:block;height:100%;padding:0 16px;position:static}
+.p .ht{padding:0 120px 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.p h1,.p .t-today h1{font-size:27px;line-height:1.2;color:#fff;-webkit-text-stroke:6px var(--st);paint-order:stroke fill;padding:2px 3px}.p h1 br{display:none}
+.p .hbar{display:flex;align-items:center;gap:8px}
+.p .say{position:static;margin:0;background:#fffefa;color:var(--ink);border-radius:20px;padding:7px 15px;font-size:15.5px;line-height:1.3;max-width:230px}.p .say::after{display:none}
+.p .hero :is(.menu,.back){background:#fffefa;color:#8a5f4b;border-radius:50%;width:44px;height:44px;box-shadow:none}.p .hero .menu{position:absolute;top:calc(var(--top) + 12px);right:14px;z-index:2}.p .back{margin:0}
+.p .hero .pet{display:block;position:absolute;right:50px;bottom:24px;width:104px;height:130px;margin:0;z-index:1;padding:0;background:none;overflow:visible!important}
+.p .pet img{-webkit-user-drag:none;display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 96%;position:relative}
+.p .pet::before{content:"";position:absolute;left:12%;right:8%;bottom:-1%;height:11%;border-radius:50%;background:radial-gradient(closest-side,var(--pet),#0000)}
+.p.pop .pet img{animation:br 3.6s ease-in-out infinite}
+@keyframes br{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg) scaleY(1.012)}}
+.p .t-all.hero{height:calc(var(--top) + 476px);background:var(--bgi) 50% 100%/auto 100%}
+.p .t-all .ht{padding-right:60px}
+.p .t-all.hero .pet{left:50%;right:auto;margin-left:-136px;width:272px;height:345px;bottom:40px}
+/* 이불처럼 덮이는 털 가장자리 */
+.p .body{position:relative;margin-top:-20px;padding-top:14px;background:var(--bg);z-index:2}
+.p .body::before{content:"";position:absolute;left:calc(50% - 50vw - 40px);right:calc(50% - 50vw - 40px);top:-16px;height:44px;border:solid transparent;border-width:40px 40px 0;border-image:var(--f-bg) 74 74 0/40px 40px 0 round;background:linear-gradient(var(--bg),var(--bg)) 0 100%/100% 6px no-repeat border-box;z-index:-1}
+.p main{padding-bottom:170px}.p main,.p body{overflow-x:clip}
+/* 털 방석 틀 */
+.p :is(.card,.qk,.srch.lead1,.cal,.lt,.hp,.btn,.qb,.fab,.say,.g3,.hero .menu,.hero .back,.seg,.tabs [aria-current=page]){position:relative;isolation:isolate}
+.p .hero .menu{position:absolute}.p.p.p .fab{position:fixed}
+.p :is(.card,.qk,.srch.lead1,.cal,.lt,.g3,.plx){background:#fffefa!important;border:0!important;box-shadow:none!important;border-radius:26px!important}
+.p :is(.card,.qk,.srch.lead1,.cal,.lt,.g3,.plx)::before{content:"";position:absolute;inset:-7px;border:24px solid transparent;border-image:url(p-f-cream.webp) 74 fill/24px round;z-index:-1;pointer-events:none;filter:drop-shadow(0 3px 3px var(--ds))}
+.p :is(.btn,.qb,.say,.hero .menu,.hero .back,.pln,.hp,.fab,.seg,.tabs [aria-current=page])::before{content:"";position:absolute;inset:-4px;border:20px solid transparent;border-image:url(p-f-cream.webp) 74 fill/20px stretch;z-index:-1;pointer-events:none;filter:drop-shadow(0 2px 2px #6b5a3a30)}
+.p :is(.btn,.qb,.say,.hero .menu,.hero .back,.pln,.hp,.fab,.seg){background:none!important;border:0!important;box-shadow:none!important;overflow:visible}
+.p .btn{color:#5a4034;font-size:17px;min-height:46px}.p.p.p.p .btn::before{border-image-source:var(--f-b)}
+.p.p.p.p :is(.btn.fill,.qb)::before{border-image-source:var(--f-a)}.p :is(.btn.fill,.qb){color:#5f3d05}
+.p.p.p.p .btn.gray::before{border-image-source:var(--f-c)}
+.p .hp{color:#5a4034!important}.p.p.p.p .hp::before{border-image-source:var(--f-c)}
+.p .fab{color:#6b2d1e;bottom:calc(var(--bot) + 92px)}.p.p.p.p .fab::before{border-width:28px;border-image-width:28px;border-image-source:var(--f-f)}
+.p.p.p.p .seg::before{border-image-source:var(--f-b)}.p .seg button{white-space:nowrap}.p .seg button{color:var(--sg);font-size:16px}.p .seg button[aria-pressed=true]{color:#6b4300}.p.fun .seg button[aria-pressed=true]::after{background:#fffefa;border-radius:15px;box-shadow:none}
+/* 메뉴 */
+.p .gh{font-size:20px;color:var(--gh);padding:0 4px}.p .gh small,.p .gh button{color:var(--gh)}
+.p .g3{padding:12px 4px;margin:0 3px 22px}
+.p .tc{background:none!important;width:62px;height:62px;border-radius:0;box-shadow:none}.p .tc img{width:66px;height:66px;margin:-2px;display:block;max-width:none}
+.p .tl b{font-size:15px;color:#5a4034}.p .ts{font-size:12px;color:#806a5b}
+.p img.ico{object-fit:contain;flex:none}
+.p .card>h2{font-size:19px;color:#8a5340}
+.p .sw>.row,.p .sw>div>.row{background:#fffefa}.p .sw.box{border-radius:26px;padding-bottom:6px;overflow:visible}.p .sw.box .sd,.p .sw.box .sa{display:none}.p .sw.nudge>:last-child{animation:none}
+.p :is(.chips button,.qt button,.opts span,.fq button,.sts button){border:0;border-radius:18px;font-size:15.5px}
+.p :is(.chips button[aria-pressed=true]:not([style]),.qt button[aria-pressed=true],.opts input:checked+span){background:var(--pick);color:#6b4300}
+.p .ck i{border:3px solid #f2cfae;border-radius:50%;background:#fff}
+.p .card.li{overflow:visible!important}.p .card.li .sw{overflow:hidden;border-radius:20px}
+.p .sheet::before{content:"";display:none}
+.p .txt{color:#a0523a}
+/* 아래 메뉴 */
+.p .tabs{background:none;box-shadow:none;border-radius:0;z-index:6;isolation:isolate}
+.p .tabs::before{content:"";position:absolute;left:-34px;right:-34px;top:-6px;bottom:-40px;border:40px solid transparent;border-image:url(p-f-cream.webp) 74 fill/40px round;z-index:-1;filter:drop-shadow(0 -3px 4px var(--ds))}
+.p .tabs>div{padding:4px 6px 0}
+.p .tabs button{height:72px;font-size:14px;justify-content:flex-end;padding-bottom:8px;color:#806a5b}.p .tabs .big{width:42px;height:42px;object-fit:contain}
+.p.fun .tabs button[aria-current=page]::before{display:block;left:2px;right:2px;top:-3px;bottom:2px;inset:-3px 2px 2px;width:auto;height:auto;margin:0;background:none;border-radius:0;border-image-source:var(--f-a)}
+.p .tabs button[aria-current=page]{color:#6b4300;background:none}
+/* 입력 판 */
+.p .sheet{background:#fffefa;padding-top:0;border-radius:34px 34px 0 0}.p .grab{height:34px;margin:0;place-items:start center;padding-top:10px}
+.p :is(.f input,.f textarea,.dbt){background:#fff;border:0;box-shadow:inset 0 0 0 2px #f3dfc6;border-radius:18px}
+.p .k-tg{background:var(--tg)}.p .k-tg button{color:var(--tgi)}.p .k-tg button[aria-pressed=true]{background:#fffefa;color:#6b4300}
+.p .toast{bottom:calc(var(--bot) + 92px);font-family:Pretendard}.p .body>.card.k-s3{background:#fffefa!important}
+/* 인형 고르기 */
+.p .mini{background:#fffefa;color:var(--ink);box-shadow:0 2px 8px var(--ds)}
+.p :is(.chips button:not([style]):not([aria-pressed=true]),.qt button:not([aria-pressed=true])){background:#fffefa}
+.p :is(.sheet,.card) :is(.chips button:not([style]):not([aria-pressed=true]),.opts span,.qt button:not([aria-pressed=true])){background:#fbf1e2}
+.p .sheet .opts input:checked+span{background:var(--pick)}
+.p :is(.card,.qk,.srch.lead1,.cal,.lt,.g3,.say,.hero .menu,.hero .back,.tabs)::before{background:#fffff9 padding-box}
+.p .stamps i img,.p .bdg img{width:100%;height:100%;object-fit:contain;display:block}
+.p .k-w7 .on:not(.wt) i{background:#ffd968;color:#7a4a12}
+.p .body>.k-two:first-child{margin-top:8px}.p .qk .btn.big{margin-bottom:10px}
+.p #side .sh span{width:46px;height:46px;overflow:hidden}.p #side .sh img{width:46px;height:46px;object-fit:contain}
+@media(max-height:700px){.p .t-all.hero{height:calc(var(--top) + 372px)}.p .t-all.hero .pet{width:204px;height:258px;margin-left:-102px;bottom:34px}}
+@media(min-width:600px){.p .hero{background-size:cover;background-position:50% 50%}.p .t-all.hero{background-size:cover;background-position:50% 62%}}
+@media(min-width:960px){.p .t-all.hero{height:430px;background-position:50% 46%}.p .hero .pet{right:40px}.p .t-all.hero .pet{bottom:34px;width:264px;height:336px;margin-left:-132px}
+.p #side{background:#fffefa}.p .body{padding-top:20px}}
+@media(prefers-reduced-motion:reduce){.p *{animation:none!important;transition:none!important}}
+/* 첫 화면 묶음 : 개수에 맞춰 한 줄에 놓는 수가 달라져요 */
+@media(max-width:599px){.p .t-all+.body .g3{grid-template-columns:repeat(var(--n,5),minmax(0,1fr))}}
+/* 메뉴와 카테고리 숨기기, 풀필먼트 입금, 메모에서 찾기 */
+.p .ofb img{width:46px;height:46px}
+.p .qlens{background:#fbf1e2;color:#8a5f4b}.p .qlens[aria-pressed=true]{background:var(--pick);color:#6b4300;box-shadow:none}
+.p.p.p.p .shw .btn::before{border-image-source:var(--f-a)}
+.p .toast button{flex:none;white-space:nowrap}
+.p .k-cs :is(input:checked+span,button[aria-pressed=true]){background:var(--pick)!important;color:#6b4300!important}
+/* ===== 글씨 크기 (버전 63) : 하루1의 '미니 방'과 같은 크기 ===== */
+.p .hero h1,.p .t-today h1{font-size:24px;-webkit-text-stroke-width:5px;letter-spacing:.03em}.p .hero .say{font:600 13px/1.4 Pretendard,sans-serif;padding:6px 13px}
+.p.p .gh{font-size:17px}.p.p .gh :is(small){font-size:12px;font-weight:500}.p.p .gh button{font-size:inherit}.p.p .gh .txt{font:700 13px Pretendard,sans-serif}
+.p.p .card h2,.p.p .mhead h2,.p.p .dh h2{font-size:16.5px}.p.p .card h2 button{font-size:inherit}.p.p .card h2 small{font-size:12px;font-weight:500}.p.p .sheet h2{font-size:18px}
+.p.p :is(.row,.t) b{font-size:14.5px;font-weight:600}.p.p .t b{font-weight:700}.p.p :is(.row,.t,.swt,.dm) :is(.s,.s2){font-size:12px;font-weight:500}.p.p .s em{font-size:inherit}
+.p.p .amt{font-size:14px;font-weight:700}.p.p .dd{font-size:10.5px;font-weight:700}.p.p .tag{font-size:11px;font-weight:700}.p.p .jn2 span,.p.p .jn span{font-size:13px}
+.p.p :is(.dt){font-size:10px}.p.p .dt b{font-size:14px;font-weight:700}.p.p .k-ht b{font-size:15.5px;font-weight:700}
+.p.p .btn{font-size:15px}.p.p :is(.row,.shw,.q2,.o3,.stp,.mhead) .btn{font-size:13.5px}.p.p .qb{font-size:14px}.p.p .seg button{font-size:15px}
+.p.p :is(.chips button,.ctc button){font-size:12.5px;font-weight:700}.p.p .qt button{font-size:12px;font-weight:700}.p.p .opts span{font-size:13px;font-weight:700}.p.p .sts button,.p.p .fq button{font-size:12.5px}
+.p.p :is(.txt,.more,.odr){font-size:13px;font-weight:500}.p.p :is(.hint,.lead){font-size:12px}.p.p .empty{font-size:13px;font-weight:500}.p.p .sheet>.hint{font-size:13px}
+.p.p :is(.f>span,.f>span label,.cb>label,.lb){font-size:12px;font-weight:700}.p.p :is(.co button,.dl2){font-size:13px;font-weight:500}.p.p .am button{font-size:12px;font-weight:500}.p.p .am input{font-size:16px;font-weight:700}
+.p.p :is(.go,.swt,.dr) b{font-size:14px;font-weight:500}.p.p .k-sw b,.p.p .dm b{font-size:14px;font-weight:700}.p.p :is(.go span,.dr>span,.dm b span){font-size:12px;font-weight:500}.p.p .dl h3{font-size:12px;font-weight:700}
+.p.p .dow span{font-size:11px}.p.p .day em{font-size:12px;font-weight:500}.p.p .day u{font-size:10px;font-weight:500}.p.p .ev{font-size:10px;font-weight:500}.p.p .ev.hol{font-size:9.5px}.p.p :is(.sd,.sa){font-size:13px;font-weight:700}.p.p .stamps i{font-size:10px;font-weight:500}
+.p.p .card>span{font-size:14px;font-weight:500}.p.p .card>.num{font-size:26px;font-weight:700}.p.p .card>div>span{font-size:12px}.p.p .two b{font-size:14px;font-weight:700}.p.p .card>p:not(.hint):not(.empty),.p.p .stp li{font-size:13px}.p.p .stp b{font-size:13px}
+.p.p .box .card b{font-size:14px;font-weight:700}.p.p .shw b{font-size:14px;font-weight:700}.p.p .shw{font-size:13px}.p.p .jnew{font-size:14px;font-weight:500}.p.p .row>span:not([class]){font-size:14px;font-weight:500}.p.p .toast{font-size:13px;font-weight:500}
+.p.p .ofb b{font-size:11.5px;font-weight:600}.p.p .dls b,.p.p .tms b,.p.p .ics b{font-size:14px}.p.p .pick button{font-size:12.5px;font-weight:600}.p.p .ot{font-size:12px;font-weight:600}.p.p .lt b{font-size:14px;font-weight:700}.p.p .mini b{font-size:15px;font-weight:700}.p.p .wxt b{font-size:15px;font-weight:700}
+.p.p .tabs button{font:600 11px Pretendard,sans-serif;height:66px;padding-bottom:9px}
+/* ----- 남은 몇 곳 ----- */
+.p.p .k-s3>span{font-size:12.5px!important}.p.p .box .card span{font-size:12px}.p.p .pcd span{font-size:11px}.p.p .body>.lead{font-size:12px}.p.p.p .mhead .btn{font-size:12.5px}.p.p .ics b{font-size:12.5px}.p.p.p .k-hh .k-ht b{font-size:15.5px}.p.p.p .k-hh .tag{font-size:11px}.p.p.p :is(.sa,.sd){font-size:13px}.p.p .w-ph .btn,.p.p .w-q .qb{font-size:13.5px}
+/* ===== 첫 화면 : 하루1 '미니 방'과 같은 순서 (버전 63) ===== */
+.p .hero.t-all .hin{padding-top:0}.p .plh{position:relative;z-index:2}.p .plh small{display:block;color:var(--st);font:700 12px/1.4 Pretendard,sans-serif;letter-spacing:-.03em;background:#fffefac7;border-radius:12px;padding:4px 9px;width:max-content;max-width:calc(100% - 128px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p .plh h1{margin:7px 0 0}.p .pln{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:3px;min-height:36px;margin-top:9px;padding:0 9px 0 15px;font:600 13.5px Pretendard,sans-serif;color:var(--ink)}.p .pln b{color:var(--acc);font-weight:700}.p .pln svg{width:15px;height:15px;opacity:.6}
+.p .pln::after{content:"";position:absolute;inset:-6px 0}
+.p .plt{position:absolute;right:12px;top:calc(var(--top) + 10px);display:flex;gap:4px;z-index:3}.p.p .hero .plt .menu{position:relative;top:auto;right:auto;width:40px;height:40px}.p .hero .plt .menu::after{content:"";position:absolute;inset:-4px -2px}.p .plt .menu svg{width:20px;height:20px}
+.p .t-all.hero .pet{width:252px;height:320px;margin-left:-126px}.p .t-all .ht{padding-right:0;display:block}
+.p .t-all+.body>.card{margin-top:0}.p .g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 0;margin:4px -8px 0}
+.p .g5 .tl{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;font:500 11px/1.3 Pretendard,sans-serif;color:var(--ink);letter-spacing:-.03em;white-space:nowrap}.p .g5 .tc{position:relative;width:56px;height:54px}.p .g5 .tc img{width:56px;height:56px;margin:-1px 0}
+.p .g5 .tc u{position:absolute;top:-4px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#ef6f5e;color:#fff;font:700 11px/19px Pretendard,sans-serif;text-align:center;text-decoration:none}
+.p .gm{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:44px;margin:6px 0 -10px;font:500 13px Pretendard,sans-serif;color:var(--sub)}.p .gm svg{width:12px;height:12px;transform:rotate(90deg)}.p .gm.x svg{transform:rotate(-90deg)}
+.p .plx{position:relative;display:flex;align-items:center;gap:13px;width:100%;margin-top:18px;padding:14px 16px;text-align:left;color:var(--ink)}.p .plx>span{flex:1;min-width:0;font-size:12.5px;color:var(--sub)}.p .plx small{display:block;font-size:12px}.p.p .plx b{display:block;font-size:16px;font-weight:700;line-height:1.45;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.p .plx>svg{width:18px;height:18px;opacity:.5}
+.p .t-all+.body>.pll{margin-top:18px}.p .pll h2{display:flex;align-items:center;justify-content:space-between}.p.p.p .card.pll .mr{display:flex;align-items:center;gap:2px;min-height:44px;margin:-12px 0;color:var(--sub);font-size:12px;font-weight:500}.p .pll .mr svg{width:13px;height:13px}.p .t-all+.body>.wx{margin-top:18px!important}.p.p .opts input:checked+span{background:var(--pick)!important;color:#6b4300}
+@media(max-height:700px){.p .t-all.hero .pet{width:178px;height:226px;margin-left:-89px}}
+@media(min-width:960px){.p .sheet{padding-top:26px;border-radius:28px}.p .grab{display:none}.p .t-all.hero .pet{width:252px;height:320px;margin-left:-126px}}
+
+/* ===== 아래쪽 탭 : 선택 배경 안쪽 여백 (버전 64) ===== */
+.p.p .tabs button{font-weight:500;font-size:10.5px;color:#8a7667;height:66px;justify-content:center;gap:4px;padding:0}
+.p .tabs .big{width:30px;height:30px;margin:0}
+.p.p .tabs button[aria-current=page]{color:#6b4300}
+.p.fun .tabs button[aria-current=page]::before{inset:0 3px}
+
+/* ===== 인형 양옆의 털 버튼 (버전 65) ===== */
+.p .gbs{position:absolute;top:calc(var(--top) + 192px);z-index:3;display:flex;flex-direction:column;gap:16px}.p .gbs.l{left:max(12px,calc(50% - 226px))}.p .gbs.r{right:max(12px,calc(50% - 226px))}
+.p .gb{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;width:66px;height:74px;padding:0;color:#6b4a3a}
+.p .gb::before{content:"";position:absolute;inset:-4px;border:22px solid transparent;border-image:url(p-f-sky.webp) 74 fill/22px stretch;z-index:-1;filter:drop-shadow(0 3px 3px #4b3f2a38)}
+.p .gb-hab::before{border-image-source:url(p-f-yel.webp)}.p .gb-doll::before{border-image-source:url(p-f-pink.webp)}.p .gb-th::before{border-image-source:url(p-f-mint.webp)}
+.p .gb img{width:44px;height:44px;object-fit:contain}.p .gb span{font:400 14px/1.2 GJ,Pretendard,sans-serif;margin-top:3px}
+.p .gb u{position:absolute;top:-7px;right:-7px;min-width:19px;padding:0 6px;border-radius:10px;background:#ef6f5e;color:#fff;font:700 11px/19px Pretendard,sans-serif;text-decoration:none}.p .gb u.ok{background:#2f8f6b}
+.p .plh small{max-width:calc(100% - 84px)}.p .g5 .tl{color:#8f7b6d}
+@media(max-height:700px){.p .gbs{top:calc(var(--top) + 158px)}}
+/* ===== 버전 66 ===== */
+/* 글 쓰는 칸 : 적는 만큼 늘어나다가 화면 높이의 44%에서 멈추고, 그다음은 칸 안에서 움직여요 (taFit) */
+.p .sheet .f textarea{min-height:150px;max-height:44vh;max-height:44svh;overflow-y:auto;line-height:1.6;overscroll-behavior:contain}.p .sheet .f textarea[name=memo].nt{min-height:32vh}.p textarea.jn{max-height:44vh;overflow-y:auto}
+@media(max-width:959px){.p.p.p :is(input:not([type=radio]):not([type=checkbox]),textarea,select,.dbt){font-size:14px!important}}
+/* 적는 창 단추 한 줄 : 삭제, 취소, 저장 */
+.p .acts [data-a=del]{flex:.8;color:var(--red)}.p .acts:has([data-a=del]) .btn{padding:0 6px}
+/* 메모 읽는 창 */
+.p .nv h2{margin-bottom:2px;overflow-wrap:anywhere}.p .nv-b{margin:14px 0 10px;font-size:15px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);-webkit-user-select:text;user-select:text}
+/* 제목 옆 동그란 단추 */
+.p .hbs{display:flex;gap:6px;margin-left:2px}.p .hero .hbs .back{width:38px;height:38px;color:#8a5f4b;display:grid;place-items:center}.p .hbs .back::after{content:"";position:absolute;inset:-4px -3px}.p .hbs svg{width:19px;height:19px}.p .hbs .star svg{fill:#ffc845;stroke:#e59a1c}
+/* 작품 순서 */
+.p .w-so{position:relative;flex:none;display:flex;align-items:center;color:var(--sub)}.p.p.p .w-so select{-webkit-appearance:none;appearance:none;height:40px;padding:0 24px 0 8px;font-size:12.5px!important;font-weight:600;color:var(--sub)}.p .w-so svg{position:absolute;right:6px;pointer-events:none}.p .w-i .w-d{display:block;font-size:11px}
+.p .lkr{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:54px;color:inherit;text-decoration:none}.p .qk .qrow .srch{flex:1;min-width:0;margin:0;height:46px}
+.p .t-links+.body .qrow{gap:6px}
+.p.p.p.p .acts [data-a=del]::before{border-image-source:url(p-f-cream.webp)}
+.p .hbar h1{white-space:nowrap}.p .hbs{flex:none}
+/* ===== 버전 67 : 가계부 탭 다섯 개, 분석 ===== */
+.p .t-money+.body .seg button{flex:1 1 auto;padding:0 3px;font-size:14px;letter-spacing:-.02em}
+/* 큰 금액 카드(고정 지출, 모은 돈, 순자산) : 갈색 판 대신 다른 카드와 같은 털 카드 */
+.p .k-pn{position:relative;isolation:isolate;background:#fffefa;color:var(--ink);border-radius:26px;padding:16px 18px;margin-top:18px}.p .k-pn::before{content:"";position:absolute;inset:-7px;border:24px solid transparent;border-image:url(p-f-cream.webp) 74 fill/24px round;background:#fffff9 padding-box;z-index:-1;pointer-events:none;filter:drop-shadow(0 3px 3px var(--ds))}
+.p .k-pn>div>span,.p .k-pn p{color:var(--sub)}.p .k-br{background:var(--fill)}.p .k-br i{background:#ffc845}.p .k-pn .k-gl{background:var(--pick);color:#6b4300}
+.p .k-pn svg polyline{stroke:#f0a63a}.p .k-pn svg circle{fill:#f0a63a}.p .k-pn svg text{fill:var(--sub)}
+/* ===== 버전 68 : 작은 리스트·달력 단추, 문장으로 고르는 분석 ===== */
+.p .k-tg.k-ic{padding:2px;border-radius:11px}.p .k-ic button{width:32px;height:27px;padding:0;justify-content:center;border-radius:9px}.p .k-ic button::after{content:"";position:absolute;inset:-9px -2px}.p .k-ic svg{width:15px;height:15px}
+.p .body>.card.k-tp{margin-top:18px;padding:18px 18px 16px;border-radius:26px}.p .k-tp .sn{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:16px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.p .k-tp .sn button{position:relative;display:inline-flex;align-items:center;gap:3px;height:32px;padding:0 7px 0 11px;border-radius:11px;background:var(--pick);color:#6b4300;font-size:15px;font-weight:700;white-space:nowrap}.p .k-tp .sn button::after{content:"";position:absolute;inset:-6px -3px}
+.p .k-tp.k-tp .sn,.p .k-tp.k-tp .bg{font-size:16px}.p .k-tp .sn span,.p .k-tp .bg span{font-size:16px}.p .k-ct.k-ct i u{background:#ffc845}
+.p .k-tp .bg{margin-top:9px;font-size:16px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}.p .k-tp .bg strong{font-size:24px;font-weight:700;letter-spacing:-.035em;margin-right:1px}.p .k-tp .cf{margin-top:2px;font-size:12.5px;color:var(--sub)}
+.p .k-tp .io{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1.5px solid var(--line);font-size:12px;color:var(--sub)}.p .k-tp .io b{display:block;margin-top:1px;font-size:14px;font-weight:700;letter-spacing:-.04em;white-space:nowrap;color:var(--ink)}.p .k-tp .io .k-in{color:var(--k-in,#1b7f5c)}.p .k-tp .io .k-out{color:var(--red)}
+/* 기간과 종류 고르는 창 */
+.p .k-qp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.p .k-mg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.p .k-qp button,.p .k-mg button{height:42px;border-radius:13px;background:var(--fill);font-size:13px;letter-spacing:-.03em;color:var(--sub);white-space:nowrap}.p .k-mg .has{color:var(--ink);font-weight:600}.p .k-mg button:disabled{opacity:.4}
+.p .k-qp button[aria-pressed=true],.p .k-mg button[aria-pressed=true]{background:var(--pick);color:#6b4300;font-weight:700}
+.p #kpd h3{display:flex;align-items:center;justify-content:space-between;min-height:40px;margin:12px 2px 2px;font-size:13.5px;font-weight:600;color:var(--sub)}.p #kpd h3 span{display:flex;align-items:center}.p #kpd h3 b{font-size:14px;color:var(--ink)}.p #kpd h3 .ib{width:40px;height:40px;display:grid;place-items:center;background:none;margin:0}.p #kpd h3 .ib::before{display:none}.p #kpd h3 .ib svg{width:16px;height:16px}.p #kpd h3 .ib:disabled{opacity:.25}.p #kpd .btn{margin-top:14px}
+.p .k-kn{display:grid;gap:7px}.p .k-kn button{display:flex;justify-content:space-between;align-items:center;min-height:50px;padding:0 16px;border-radius:15px;background:var(--fill);font-size:15px;color:var(--ink)}.p .k-kn button[aria-pressed=true]{background:var(--pick);color:#6b4300;font-weight:700}.p .k-kn b{font-size:14px;font-weight:700}
+.p .nov .k-ct{grid-template-columns:minmax(0,1fr)}.p .nov .k-ct em{display:none}
+.p #kpd .dbt{padding:8px 6px;text-align:center;letter-spacing:-.04em}.p #kpd .k-own{gap:5px;font-size:12.5px;margin-top:0}
+/* ===== 버전 69 : 내역을 한 장에 촘촘히 ===== */
+.p .body>.card.k-one1{padding:6px 14px 6px 16px;margin-top:14px}
+.p .k-dg{display:grid;grid-template-columns:46px minmax(0,1fr);padding:5px 0}.p .k-dg+.k-dg{border-top:1.5px solid var(--line)}
+.p .k-dg h3{padding-top:7px;font:500 11.5px/22px Pretendard,sans-serif;color:var(--sub);white-space:nowrap}.p .k-dg h3 b{display:inline-block;min-width:22px;margin-right:3px;font-size:16px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}.p .k-dg h3.td b{min-width:26px;height:24px;margin-left:-4px;line-height:24px;text-align:center;border-radius:9px;background:var(--pick);color:#6b4300}.p .k-dg h3 small{display:block;font-size:11px;line-height:16px;letter-spacing:-.03em}
+.p .k-dg .sw{margin:0;border-radius:12px}.p .k-dg .sw>.row,.p .k-dg .sw>div>.row{min-height:36px;padding:0 2px 0 4px;gap:9px;border:0}.p .k-dg .sw::before,.p .k-dg .sw::after{display:none}
+.p .k-dg .row .tx{padding:7px 0}.p .k-dg .row .tx b{font-size:14px;font-weight:500;line-height:22px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.p .k-dg .amt{font-size:13.5px;font-weight:600}.p .k-dot{width:8px;height:8px;border-radius:50%;flex:none}.p .k-fx{font-size:11px;color:var(--sub);flex:none}
+.p .k-dg .sw.pk>div>.row{padding-left:50px}
+/* 버전 69 : 하루 1에서 온 화면을 털 인형 모양에 맞춰요 */
+.p .k-wk{background:none;padding:0 6px;height:34px;margin:14px 0 6px;font-weight:700;color:var(--gh)}.p .k-wk small{color:var(--gh);opacity:.8}.p .k-wk svg{color:var(--gh)}
+.p.p .dzs b{font:500 11px/1.35 Pretendard,sans-serif!important;letter-spacing:-.05em}.p.p .dzs.pks b{font-size:13px!important}.p.p .ics b{font-size:10px!important}.p.p .card>h2 .txt{font:500 12.5px Pretendard,sans-serif!important;color:var(--sub);padding:0 4px}
+.p .vc[aria-current]{box-shadow:0 0 0 3px #ffcf57}.p .vc em{background:var(--pick);color:#6b4300}
 </style>
 <script>
 /* 마지막에 고른 디자인으로 바로 열기 */
-try{/* 이 버전을 처음 열 때 한 번만 민트로 시작 */if(!localStorage.getItem('haru-g27')){localStorage.setItem('haru-g27','1');localStorage.setItem('haru-skin','mint')}/* 하늘 섬, 바닷속, 미니 방을 넣은 버전을 처음 열 때 한 번만 그 디자인으로 */if(!localStorage.getItem('haru-g42')){localStorage.setItem('haru-g42','1');localStorage.setItem('haru-skin','isle')}if(!localStorage.getItem('haru-g43')){localStorage.setItem('haru-g43','1');localStorage.setItem('haru-skin','sea')}if(!localStorage.getItem('haru-g44')){localStorage.setItem('haru-g44','1');localStorage.setItem('haru-skin','room')}let s=localStorage.getItem('haru-skin');/* 없어진 유리 디자인을 쓰던 기기는 작은 아이콘으로 */if(s==='glass')localStorage.setItem('haru-skin',s='pop');/* 뺀 디자인은 닮은 디자인으로 */if(s==='space')localStorage.setItem('haru-skin',s='isle');if(s==='sweet')localStorage.setItem('haru-skin',s='sea');if(s)document.querySelectorAll('style[data-skin]').forEach(e=>e.media=e.dataset.skin.split(' ').includes(s)?'all':'not all')}catch(e){}
+try{/* 이 버전을 처음 열 때 한 번만 민트로 시작 */if(!localStorage.getItem('haru-g27')){localStorage.setItem('haru-g27','1');localStorage.setItem('haru-skin','mint')}/* 하늘 섬, 바닷속, 미니 방을 넣은 버전을 처음 열 때 한 번만 그 디자인으로 */if(!localStorage.getItem('haru-g42')){localStorage.setItem('haru-g42','1');localStorage.setItem('haru-skin','isle')}if(!localStorage.getItem('haru-g43')){localStorage.setItem('haru-g43','1');localStorage.setItem('haru-skin','sea')}if(!localStorage.getItem('haru-g44')){localStorage.setItem('haru-g44','1');localStorage.setItem('haru-skin','room')}let s=localStorage.getItem('haru-skin');/* 없어진 유리 디자인을 쓰던 기기는 작은 아이콘으로 */if(s==='glass')localStorage.setItem('haru-skin',s='pop');/* 뺀 디자인은 닮은 디자인으로 */if(s==='space')localStorage.setItem('haru-skin',s='isle');if(s==='sweet')localStorage.setItem('haru-skin',s='sea');document.documentElement.classList.toggle('p',s==='plush');if(s==='plush')document.documentElement.dataset.th=localStorage.getItem('haru-theme56')||'plush';if(s)document.querySelectorAll('style[data-skin]').forEach(e=>e.media=e.dataset.skin.split(' ').includes(s)?'all':'not all')}catch(e){}
 </script>
 </head>
 <body>
@@ -1647,7 +2249,6 @@ try{/* 이 버전을 처음 열 때 한 번만 민트로 시작 */if(!localStora
 <div id="layer"></div>
 <div id="toast" role="status"></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
-<script src="config.js"></script>
 <script>
 /* ===== 데이터 ===== */
 let LISTS=['events','jobs','todos','habits','notes','links','money','weights','periods','fixed','quicks','shifts','forms','savings','assets','works','places'];
@@ -1718,7 +2319,7 @@ let R={
  places:{n:'가고 싶은 곳',k:'places',i:'places',p:'<path d="M12 21c-5-6-7-8.500-7-11.500a7 7 0 0 1 14 0C19 12.500 17 15 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>'},
  weights:{n:'체중',k:'weights',i:'weights',p:'<rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8 11a4 4 0 0 1 8 0zM12 11l1.500-2"/>'},
  periods:{n:'생리 주기',k:'periods',i:'periods',p:'<path d="M12 20C6 16 4 13 4 9.500A4 4 0 0 1 12 8a4 4 0 0 1 8 1.500C20 13 18 16 12 20z"/>'},
- sync:{n:'기기 연결'},jobset:{n:'부업 설정'},fixed:{n:'고정 내역',k:'fixed',i:'money'},forms:{n:'내 폼',k:'forms',i:'shifts'},quicks:{n:'자주 쓰는 내역',k:'quicks',i:'money'},savings:{n:'모은 돈',k:'savings',i:'money'},assets:{n:'내 자산',k:'assets',i:'money'},find:{n:'찾기'},set:{n:'앱 관리',t:'설정',p:'<circle cx="12" cy="12" r="3.200"/><path d="M19.400 13.500a7.600 7.600 0 0 0 0-3l2-1.500-2-3.400-2.300 1a7.600 7.600 0 0 0-2.600-1.500L14.200 2.500h-4l-.4 2.600a7.600 7.600 0 0 0-2.500 1.500l-2.400-1-2 3.400 2 1.500a7.600 7.600 0 0 0 0 3l-2 1.500 2 3.400 2.400-1a7.600 7.600 0 0 0 2.500 1.500l.4 2.600h4l.4-2.600a7.600 7.600 0 0 0 2.500-1.500l2.400 1 2-3.400z"/>'},backup:{n:'백업'},trash:{n:'최근 삭제'}
+ v1:{n:'버전 1'},v2:{n:'버전 2'},sync:{n:'자동 저장'},jobset:{n:'부업 설정'},fixed:{n:'고정 내역',k:'fixed',i:'money'},forms:{n:'내 폼',k:'forms',i:'shifts'},quicks:{n:'자주 쓰는 내역',k:'quicks',i:'money'},savings:{n:'모은 돈',k:'savings',i:'money'},assets:{n:'내 자산',k:'assets',i:'money'},find:{n:'찾기'},set:{n:'앱 관리',t:'설정',p:'<circle cx="12" cy="12" r="3.200"/><path d="M19.400 13.500a7.600 7.600 0 0 0 0-3l2-1.500-2-3.400-2.300 1a7.600 7.600 0 0 0-2.600-1.500L14.200 2.500h-4l-.4 2.600a7.600 7.600 0 0 0-2.500 1.500l-2.400-1-2 3.400 2 1.500a7.600 7.600 0 0 0 0 3l-2 1.500 2 3.400 2.400-1a7.600 7.600 0 0 0 2.500 1.500l.4 2.600h4l.4-2.600a7.600 7.600 0 0 0 2.500-1.500l2.400 1 2-3.400z"/>'},backup:{n:'백업'},trash:{n:'최근 삭제'}
 };
 let PINS=['cal','todo','rec','events','shifts','jobs','todos','habits','memo','links','money','works','places','weights','periods','set'];
 /* 메뉴 순서 : 내가 정한 순서(S.meta.order)대로 늘어놓아요. 정하지 않았으면 원래 순서 그대로 */
@@ -2279,9 +2880,50 @@ return {...B,TH,palette,applyTheme,hero,home,after,nextCard:null,sw:(v,on)=>`<sp
 }
 let CATS=['야옹!','조금만 더 잘래요','간식 주세요','오늘도 잘하고 있어요','쓰담쓰담 좋아요'],cx=0;
 /* 없어진 디자인을 쓰던 기기는 가장 닮은 디자인으로 */
+/* 인형 친구 : 그림은 p-doll-이름.webp, 밤(22시~5시)에는 자는 그림 p-doll-이름-n.webp. 새 친구는 여기에 한 줄과 그림 두 장만 더하면 돼요 */
+let DOLLS=[['sun','해님 아이'],['cat','귤 고양이'],['cloud','구름이']];
+let doll=()=>DOLLS.some(d=>d[0]===S.meta.doll)?S.meta.doll:'sun',dollSrc=(k,z)=>`p-doll-${k}${z?'-n':''}.webp`;
+/* 털 아이콘 : p-i-이름.webp. 그림이 따로 없는 이름은 가까운 그림을 써요 */
+let PLI=['all','today','events','cal','todos','shifts','jobs','habits','memo','idea','links','works','places','money','weights','periods','backup','set','drop','plants','flower'],PLS={clock:'events',notes:'memo',rec:'memo',todo:'todos',can:'drop',fixed:'money',haru:'flower'};
+let icSrcOf=k=>`p-i-${PLI.includes(k=PLS[k]||k)?k:'set'}.webp`;
+/* ----- 털 인형 (버전 56) ----- */
+let PLT={plush:{n:'풀밭',m:'#93d1fb',p:'p-meadow.webp'},snow:{n:'겨울 눈밭',m:'#a9d0f7',p:'p-bg-snow.webp'},fall:{n:'가을 숲',m:'#ffd9b0',p:'p-bg-fall.webp'},lav:{n:'라벤더 언덕',m:'#cbb8f5',p:'p-bg-lav.webp'},room:{n:'포근한 방',m:'#d5e8d3',p:'p-bg-room.webp'}};
+SKIN.plush=()=>{
+/* 테마 : n 이름, m 화면 맨 위 색, p 배경 그림. 색은 <style data-skin="plush"> 의 [data-th=이름] 에 있어요 */
+let TH=PLT;
+let themeKey=t=>TH[t]?t:'plush',palette=t=>TH[themeKey(t)];
+let applyTheme=t=>{t=themeKey(t);$('meta[name=theme-color]').content=TH[t].m;document.documentElement.dataset.th=t;try{localStorage.setItem('haru-theme56',t)}catch(e){}};
+let DEFS='<svg width="0" height="0" style="position:absolute" aria-hidden="true"></svg>',ICON=Object.fromEntries([...PLI,...Object.keys(PLS)].map(k=>[k,k]));
+let icon=(k,s=40)=>`<img class="ico" data-i="${PLS[k]||k}" src="${icSrcOf(k)}" width="${s}" height="${s}" alt="" draggable="false">`;
+let haru=mood=>`<img src="${dollSrc(doll(),mood==='sleep')}" alt="" draggable="false">`;
+let FLOW='<img src="p-i-flower.webp" alt="">',DROP='<img src="p-i-drop.webp" alt="">';
+let hero=(title,say,mood,prop,more)=>`<header class="hero t-${U.r}"><div class="hin"><div class="ht"><div class="hbar">${tabsNow().includes(U.r)?'':`<button class="back" data-a="back" aria-label="뒤로">${PREV}</button>`}<h1>${title}</h1></div>${more||''}${say?`<p class="say" id="say">${say}</p>`:''}</div>${burger()}<button class="pet" id="pet" data-a="poke" aria-label="인형 콕 누르기">${haru(mood)}</button></div></header><div class="body">`;
+let empty=(t,k)=>`<div class="card"><p class="empty">${k?icon(k,64):''}${t}</p></div>`;
+let bar=c=>`<i class="bar" style="background:var(--${c})"></i>`;
+let STC={'대기':['#4c4e59','#e6e8ef'],'진행':['#99490a','#ffdcb8'],'수정':['#3443c9','#dde2ff'],'완료':['#0a6a4a','#c5f0df']};
+let flag=r=>{let t=now(),n=r==='events'?bars(t,t,1).filter(b=>b.k==='events').length:r==='todos'?dueTodos().length:r==='jobs'?unpaid().length:0;return n?`<u>${n>99?'99+':n}</u>`:''};
+let tile=r=>`<button class="tl" data-a="go" data-r="${r}"><span class="tc"><img src="${icSrcOf(r)}" data-i="${r}" alt="" draggable="false">${flag(r)}</span>${R[r].n}</button>`;
+let night=()=>{let h=new Date().getHours();return h>=22||h<5};
+/* 인형 양옆의 털 버튼 : 왼쪽 설정과 습관, 오른쪽 인형과 테마 */
+let gb=(c,a,src,n,u)=>`<button class="gb gb-${c}" ${a}><img src="${src}" alt="" draggable="false"><span>${n}</span>${u||''}</button>`;
+let sideBtns=t=>{let h=show('habits')?S.habits.filter(x=>habitOn(x,t)):[],d=h.filter(x=>habitDone(x,t)).length,i=DOLLS.findIndex(x=>x[0]===doll()),nx=DOLLS[(i+1)%DOLLS.length][0];
+  return `<div class="gbs l">${gb('set','data-a="go" data-r="set"',icSrcOf('set'),'설정')}${off('habits')?'':gb('hab','data-a="go" data-r="habits"',icSrcOf('habits'),'습관',h.length?`<u${d===h.length?' class="ok"':''}>${d}/${h.length}</u>`:'')}</div><div class="gbs r">${gb('doll','data-a="pickd" aria-haspopup="dialog"',`p-h-${nx}.webp`,'인형')}${gb('th','data-a="pickt" aria-haspopup="dialog"','p-i-palette.webp','테마')}</div>`};
+/* 첫 화면 : 모든 메뉴(한 줄에 다섯), 다음 일정, 오늘 챙길 일, 날씨(wxDraw 가 맨 아래에 붙여요) */
+let home=()=>{
+  let t=now(),h=nextHol(7),hr=new Date().getHours(),e=coming().find(o=>o.d>t||!o.x.time||o.x.time>=new Date().toTimeString().slice(0,5)),
+  td=show('todos')?S.todos.filter(x=>!x.done&&(!x.date||x.date<=t)).sort(byTodo):[],hb=show('habits')?S.habits.filter(x=>habitOn(x,t)&&!habitDone(x,t)):[],l=[...td.map(todoRow),...hb.map(habitRow)],n=l.length,m=ord(MENU);
+  return `<header class="hero t-all"><div class="hin"><div class="plh"><small>${md(t).replace(/ \((.)\)/,' $1요일')}${h?` · ${h[0]?`${h[1]} ${h[0]}일 전`:h[1]}`:''}</small><h1 id="say">${hr<5||hr>=22?'오늘도 수고했어요':hr<11?'좋은 아침이에요':hr<18?'오늘은 뭐부터 할까요?':'오늘 하루 어땠어요?'}</h1><button class="pln" data-a="go" data-r="today">${n?`오늘 <b>${n}개</b> 남았어요`:'오늘 할 일을 다 했어요'}${CHEV}</button></div><div class="plt"><button class="menu" data-a="go" data-r="find" aria-label="모든 기록에서 찾기">${SVG(LENS,20)}</button>${burger()}</div><button class="pet" id="pet" data-a="poke" aria-label="인형 콕 누르기">${haru(night()?'sleep':'hi')}</button>${sideBtns(t)}</div></header><div class="body">
+  <section class="card"><h2>모든 메뉴</h2><div class="g5">${m.slice(0,U.mx?99:10).map(tile).join('')}</div>${m.length>10?`<button class="gm ${U.mx?'x':'d'}" data-a="mmore" aria-expanded="${!!U.mx}"><span>${U.mx?'접기':'메뉴 더보기'}</span>${CHEV}</button>`:''}</section>
+  <button class="plx" data-a="go" data-r="events">${icon('events',46)}<span><small>다음 일정</small><b>${e?esc(e.x.title):'아직 없어요'}</b>${e?`${e.d<=t?'오늘':when(e.d)} ${e.x.time?tm(e.x.time):'하루 종일'}`:'일정을 적어 보세요'}</span>${CHEV}</button>
+  <section class="card pll"><h2>오늘 챙길 일<button class="mr" data-a="go" data-r="today">더보기${CHEV}</button></h2>${l.slice(0,5).join('')||'<p class="empty">남은 일이 없어요</p>'}</section>`};
+let legend=()=>`</div><div class="chips">${[['event','일정'],['job','공고문'],['ship','풀필먼트'],['todo','할 일'],['period','생리 주기'],['hol','공휴일'],['water','물 주기']].map(([k,n])=>`<button data-a="hide" data-k="${k}" aria-pressed="${!U.hide[k]}" style="${U.hide[k]?'background:var(--chip);color:var(--sub)':`background:${k==='hol'?'#ffe3e3':k==='water'?'#dcf1ff':`var(--${k}-bg)`};color:${k==='water'?'#17609c':`var(--${k})`}`}">${n}</button>`).join('')}</div>`;
+let evs=e=>`background:var(--${e.c}-bg);color:var(--${e.c})`;
+return {TH,themeKey,palette,applyTheme,DEFS,ICON,icon,haru,DROP,hero,empty,bar,STC,tile,home,legend,evs,
+ fi:k=>`<img class="big" src="${icSrcOf(k)}" alt="" draggable="false">`,stamp:FLOW,fqi:'',title:' <br>$1요일',tilt:()=>'',tag:'background:#fff0cc;color:#8a5200',line:['#ffb27c',4,'#ef8a72'],conf:['#ffb93a','#7ee0db','#ff86a9','#fff','#8fa0ff'],
+ sw:v=>`<span style="background:${v.m}"></span>`,cust:()=>'',custn:'직접 고르기',dh:'<h2>어디로 갈까요?</h2>',get sh(){return '<span>'+haru()+'</span><b>하루</b>'},tk:'theme56'}};
 let GONE={space:'isle',sweet:'sea'};
 let skinKey=s=>SKIN[s=GONE[s]||s]?s:'pop';
-let DFT={mint:'grape',isle:'day',sea:'sea',room:'pink'};
+let DFT={plush:'plush',mint:'grape',isle:'day',sea:'sea',room:'pink'};
 /* 민트와 하늘 섬, 바닷속, 미니 방 디자인은 다른 디자인에서 고른 색을 물려받지 않아요 */
 let myTheme=()=>S.meta[K.tk]||(DFT[SK]||S.meta.theme);
 /* 디자인을 입혀요. 이미 같은 디자인이면 색만 맞춰요 */
@@ -2290,7 +2932,7 @@ function dress(s,theme){
   if(s!==SK){
     SK=s;K=SKIN[s]();({TH,themeKey,palette,applyTheme,DEFS,ICON,icon,haru,DROP,hero,empty,bar,STC,tile,home,legend,evs}=K);
     document.querySelectorAll('style[data-skin]').forEach(e=>e.media=e.dataset.skin.split(' ').includes(s)?'all':'not all');
-    document.documentElement.style.cssText='';let d=$('#defs');if(d)d.remove();
+    document.documentElement.style.cssText='';document.documentElement.classList.toggle('p',s==='plush');if(s!=='plush')delete document.documentElement.dataset.th;let d=$('#defs');if(d)d.remove();
     document.body.insertAdjacentHTML('afterbegin',DEFS.replace('<svg ','<svg id="defs" '));
     try{localStorage.setItem('haru-skin',s)}catch(e){}
   }
@@ -2658,7 +3300,7 @@ V.find=()=>{
 function navList(){
   let n=0,cir=p=>`<i class="cir">${SVG(p,21)}</i>`,r=(k,ic,nm,s)=>`<button class="dr" style="--i:${n++}" data-a="go" data-r="${k}" ${U.r===k?'aria-current="page"':''}>${ic}<b>${nm}</b>${s?`<span>${s}</span>`:''}</button>`;
   return (K.nav?K.nav():`<div class="dl">${r('find',cir(LENS),'모든 기록에서 찾기')}<h3>모아보기</h3>${['all','today','cal','todo','rec'].filter(r=>!off(r)).map(k=>r(k,cir(R[k].p),R[k].l||R[k].n)).join('')}<h3>하나씩 보기</h3>${ord(['events','shifts','jobs','todos','habits','memo','links','works','places','money','weights','periods']).map(k=>r(k,icon(R[k].i,34),R[k].n,TILE[k]())).join('')}</div>`)+`
-  <button class="dm" data-a="go" data-r="set" ${U.r==='set'?'aria-current="page"':''}>${K.gear||`<i class="cir">${SVG(GEAR,24)}</i>`}<b>앱 관리<span>${CL&&AU?'기기 연결 <span data-sw></span>':'디자인, 컬러, 백업'}</span></b>${CHEV}</button>`}
+  <button class="dm" data-a="go" data-r="set" ${U.r==='set'?'aria-current="page"':''}>${K.gear||`<i class="cir">${SVG(GEAR,24)}</i>`}<b>앱 관리<span>${AU?'자동 저장 <span data-sw></span>':'디자인, 아이콘, 백업'}</span></b>${CHEV}</button>`}
 function drawer(){
   return `<div class="dim" data-a="dim"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="메뉴"><div class="dh">${K.dh}<button class="ib" data-a="dim" aria-label="메뉴 닫기">${SVG('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>${navList()}</aside>`}
 /* PC처럼 넓은 화면에서는 메뉴가 왼쪽에 늘 펼쳐져 있어요 */
@@ -2666,22 +3308,20 @@ let WIDE=matchMedia('(min-width:960px)');
 {let n0=navList;navList=()=>{let h=n0(),i=h.lastIndexOf('</div>');return h.slice(0,i)+'<button class="txt odr" data-a="order">메뉴 순서·숨기기</button>'+h.slice(i)}}
 let side=()=>{let e=$('#side'),l=e.querySelector('.dl'),y=l?l.scrollTop:0;e.innerHTML=WIDE.matches?`<div class="sh">${K.sh}</div>${navList()}<p class="kbh"><span><kbd>N</kbd>새로 적기</span><span><kbd>/</kbd>찾기</span><span><kbd>Esc</kbd>닫기</span></p>`:'';let n=e.querySelector('.dl');if(n)n.scrollTop=y};
 V.set=()=>{
-  let t=themeKey(myTheme()),cu=TH[t]?'':t,m=mid(),dn=S.todos.filter(x=>x.done).length;
-  let h=hero('앱 관리','어떤 색이 좋아요?','joy');
-  h+=`<section class="card"><h2>디자인</h2><p class="hint">모양만 바뀌고 기록은 그대로예요.</p><div class="dzs">${SKN.map(([k,n,v])=>`<button class="dz" data-a="skin" data-v="${k}" aria-pressed="${k===SK}"><svg viewBox="0 0 120 84" aria-hidden="true">${PIC[k]}</svg><b>${n}</b><span>${v}</span></button>`).join('')}</div></section>`;
-  h+=`<section class="card"><h2>컬러 테마</h2><div class="ths">${Object.entries(TH).map(([k,v])=>`<button class="th" data-a="theme" data-v="${k}" aria-pressed="${k===t}">${K.sw(v,k===t)}${v.n}</button>`).join('')}<label class="th" aria-pressed="${!!cu}"><span style="background:${cu?palette(cu).m:'conic-gradient(#ff7a7a,#ffc53d,#6ed39a,#5cc4f2,#9b7bf5,#ff7a7a)'}">${K.cust(cu)}</span>${K.custn}<input type="color" id="tc" value="${cu||'#ffd1e3'}" aria-label="테마 색 직접 고르기"></label></div></section>`;
+  let m=mid(),dn=S.todos.filter(x=>x.done).length;
+  let h=hero('앱 관리',SK==='plush'?'누구랑 같이 있을까요?':'어떤 색이 좋아요?','joy')+verCard();
   h+=offCard();
   h+=`<section class="card"><h2>하단 메뉴<small>${m.length} / 4</small></h2><p class="hint">전체와 오늘 옆에 둘 메뉴를 4개까지 고르세요.</p><div class="chips">${PINS.filter(r=>!off(r)).map(r=>`<button data-a="tabset" data-r="${r}" aria-pressed="${m.includes(r)}">${R[r].t||R[r].l||R[r].n}</button>`).join('')}</div></section>`;
   h+=`<section class="card"><h2>처음 열 화면</h2><p class="hint">앱을 켜면 바로 보이는 화면이에요.</p><div class="chips">${['all','today','cal'].filter(r=>!off(r)).map(r=>`<button data-a="start" data-r="${r}" aria-pressed="${start()===r}">${R[r].l||R[r].n}</button>`).join('')}</div></section>`;
   h+=`<section class="card"><h2>오늘 화면에 보일 내용</h2>${[['events','일정'],['shifts','풀필먼트'],['jobs','공고문'],['todos','할 일'],['habits','습관']].filter(x=>!off(x[0])).map(([k,n])=>`<button class="swt" role="switch" aria-checked="${show(k)}" data-a="show" data-k="${k}">${icon(R[k].i,30)}<b>${n}</b><i></i></button>`).join('')}</section>`;
   h+=`<section class="card cts"><h2>가계부 카테고리</h2><p class="hint">이름을 누르면 숨겨지고, 다시 누르면 나와요. ×를 누르면 지워져요. 이미 적은 기록은 그대로 남아요.</p><div class="chips">${catsA().map((c,i)=>`<span class="ctc${catX().includes(c)?' x':''}"><button data-a="cathide" data-v="${esc(c)}" aria-pressed="${!catX().includes(c)}">${esc(c)}</button><button data-a="catdel" data-i="${i}" aria-label="${esc(c)} 분류 지우기">${X}</button></span>`).join('')}</div><form class="qin" id="cf"><input id="ci" maxlength="12" autocomplete="off" placeholder="새 카테고리 이름" aria-label="새 카테고리 이름"><button class="qb">추가</button></form></section>`;
   let g=(r,n,p,s)=>`<button class="go" data-a="go" data-r="${r}">${p}<b>${n}</b><span>${s}</span>${CHEV}</button>`;
-  return h+'<h2 class="gh">기록 관리</h2>'+list(g('sync','기기 연결',`<i class="cir">${SVG('<rect x="3" y="5" width="13" height="10" rx="2"/><path d="M7 19h5M9.500 15v4"/><rect x="15" y="9" width="6" height="11" rx="1.500" fill="var(--main-bg)"/>',21)}</i>`,'<span data-sw></span>')+g('jobset','부업 설정',icon('jobs',34),'금액, 목록')+g('backup','백업',icon(K.bk||'set',34),S.meta.backup?when(S.meta.backup):'아직 안 함')+g('trash','최근 삭제',`<i class="cir">${SVG(BIN,21)}</i>`,S.trash.length+'개')+`<button class="go" data-a="sweep" ${dn?'':'disabled style="opacity:.45"'}>${icon('todos',34)}<b>완료한 할 일 모두 지우기</b><span>${dn}개</span></button>`);
+  return h+'<h2 class="gh">기록 관리</h2>'+list(g('sync','자동 저장',`<i class="cir">${SVG('<rect x="3" y="5" width="13" height="10" rx="2"/><path d="M7 19h5M9.500 15v4"/><rect x="15" y="9" width="6" height="11" rx="1.500" fill="var(--main-bg)"/>',21)}</i>`,'<span data-sw></span>')+g('jobset','부업 설정',icon('jobs',34),'금액, 목록')+g('backup','백업',icon(K.bk||'set',34),S.meta.backup?when(S.meta.backup):'아직 안 함')+g('trash','최근 삭제',`<i class="cir">${SVG(BIN,21)}</i>`,S.trash.length+'개')+`<button class="go" data-a="sweep" ${dn?'':'disabled style="opacity:.45"'}>${icon('todos',34)}<b>완료한 할 일 모두 지우기</b><span>${dn}개</span></button>`);
 };
 V.backup=()=>{
   let kb=new Blob([JSON.stringify(S)]).size/1024,n=LISTS.reduce((s,k)=>s+S[k].length,0);
-  return hero('백업','폰을 바꿔도 같이 가요','hold','set')+card('휴대폰과 PC 합치기','',`<p style="color:var(--sub);margin-bottom:14px">${S.meta.backup?'마지막으로 내보낸 날 '+md(S.meta.backup):'아직 내보낸 적이 없어요'}<br>기록 ${n}개 · ${kb<1024?Math.ceil(kb)+'KB':(kb/1024).toFixed(1)+'MB'}</p><button class="btn big fill" data-a="export">내보내기</button><button class="btn big gray" style="margin-top:8px" data-a="import">불러와서 합치기</button>`)
-  +card('이렇게 해요','',`<p style="color:var(--sub)">1. 휴대폰에서 내보내기를 눌러 구글 드라이브나 iCloud Drive에 저장해요.<br>2. PC에서 불러와서 합치기를 누르고 그 파일을 골라요.<br>3. PC에서 다시 내보내고 휴대폰에서 불러오면 두 기기가 똑같아져요.</p><p style="color:var(--sub);margin-top:10px">따로 적어 둔 기록은 양쪽 다 남아요. 같은 기록을 양쪽에서 고쳤을 때만 나중에 고친 것이 남아요. 디자인과 색은 기기마다 그대로예요.</p>`)+`<p class="lead" style="font-size:var(--s14);margin-top:10px">새 폰으로 바꿀 때도 똑같이 하면 돼요. 홈 화면에서 앱을 삭제하면 기록도 함께 지워지니, 그 전에 꼭 내보내 주세요. 내보낸 파일은 잠겨 있지 않으니 나만 보는 곳에 두세요.</p>`;
+  return hero('백업','폰을 바꿔도 같이 가요','hold','set')+card('백업 파일','',`${AU?'<p style="margin-bottom:10px">자동 저장이 켜져 있어요. 파일로도 따로 남겨 두고 싶을 때 내보내세요.</p>':''}<p style="color:var(--sub);margin-bottom:14px">${S.meta.backup?'마지막으로 내보낸 날 '+md(S.meta.backup):'아직 내보낸 적이 없어요'}<br>기록 ${n}개 · ${kb<1024?Math.ceil(kb)+'KB':(kb/1024).toFixed(1)+'MB'}</p><button class="btn big fill" data-a="export">내보내기</button><button class="btn big gray" style="margin-top:8px" data-a="import">불러와서 합치기</button>`)
+  +(AU?'':list('<button class="go" data-a="go" data-r="sync"><b>자동 저장 켜기</b></button>'))+card(AU?'자동 저장 없이 옮길 때':'이렇게 해요','',`<p style="color:var(--sub)">1. 휴대폰에서 내보내기를 눌러 구글 드라이브나 iCloud Drive에 저장해요.<br>2. PC에서 불러와서 합치기를 누르고 그 파일을 골라요.<br>3. PC에서 다시 내보내고 휴대폰에서 불러오면 두 기기가 똑같아져요.</p><p style="color:var(--sub);margin-top:10px">따로 적어 둔 기록은 양쪽 다 남아요. 같은 기록을 양쪽에서 고쳤을 때만 나중에 고친 것이 남아요. 디자인과 색은 기기마다 그대로예요.</p>`)+`<p class="lead" style="font-size:var(--s14);margin-top:10px">새 폰으로 바꿀 때도 똑같이 하면 돼요. 홈 화면에서 앱을 삭제하면 기록도 함께 지워지니, 그 전에 꼭 내보내 주세요. 내보낸 파일은 잠겨 있지 않으니 나만 보는 곳에 두세요.</p>`;
 };
 V.trash=()=>hero('최근 삭제',S.trash.length?'되살릴 수 있어요':'버린 게 없어요','hold','set')+(S.trash.length?list(S.trash.map((e,i)=>`<div class="row">${icon(R[page(e.k,e.x)].i,32)}<span class="tx"><b>${esc(nameOf(e.k,e.x))}</b><span class="s">${R[page(e.k,e.x)].n} · ${30-diff(e.at,now())}일 뒤 완전히 지워져요</span></span><button class="btn" data-a="revive" data-i="${i}">되살리기</button></div>`).join(''))+'<button class="more" style="color:var(--red)" data-a="purge">지금 모두 비우기</button>':empty('지운 기록은 30일 동안 여기에 보관돼요','set'));
 /* ===== 그리기 ===== */
@@ -2692,8 +3332,8 @@ function render(){
   let t=tabsNow(),on=U.r,nav=$('.tabs');
   nav.classList.toggle('pk',!!U.pick);side();
   nav.innerHTML=U.pick?`<div class="pbar"><button class="btn gray" data-a="pickall">전체 선택</button><button class="btn kill" data-a="pickdel" ${U.pick.size?'':'disabled'}>${U.pick.size?U.pick.size+'개 ':''}삭제</button></div>`:`<div>${t.map(k=>`<button data-a="go" data-r="${k}" ${on===k?'aria-current="page"':''}>${K.fi?K.fi(k):ic(R[k].p)}${R[k].t||R[k].n}</button>`).join('')}</div>`;
-  $('.fab').style.display=U.pick||['set','backup','trash','find','jobset','money','fixed','habits','weights','jobs','shifts','works','places','sync','wx'].includes(U.r)||(U.r==='todo'&&U.todo==='jobs')?'none':'';
-  if(U.r==='all'||U.r==='wx'){wxDraw();wxGet()}offTidy();pane();if(K.after)K.after();
+  $('.fab').style.display=U.pick||['set','v1','v2','backup','trash','find','jobset','money','fixed','habits','weights','jobs','shifts','works','places','sync','wx'].includes(U.r)||(U.r==='todo'&&U.todo==='jobs')?'none':'';
+  if(U.r==='all'||U.r==='wx'){wxDraw();wxGet()}offTidy();pane();dzFit();if(K.after)K.after();
   showSync();$('#mini').innerHTML=`<div>${t.includes(U.r)?'<i></i>':`<button class="back" data-a="back" aria-label="뒤로">${PREV}</button>`}<b>${U.r==='today'?md(now()):U.r==='cal'?+U.ym.slice(5)+'월':R[U.r].n}</b>${burger()}</div>`;
 }
 /* ===== 외주 : 고르고 누르기만 하는 관리 ===== */
@@ -2866,27 +3506,12 @@ function migrate(o){
   o.trash=(o.trash||[]).filter(e=>e.k!=='plants');return o}
 /* ===== 기기 연결 : PC와 폰에서 같은 기록 =====
    기록은 늘 이 기기에 먼저 저장하고, 바뀐 것만 골라 서버와 맞춰요. 인터넷이 없어도 그대로 쓸 수 있어요. */
-let BAD=false;
-let mkCL=(u,k)=>{u=String(u||'').trim();k=String(k||'').trim();BAD=/^sb_secret_/.test(k);return !BAD&&k&&/^https?:\/\/\S+$/.test(u)?{url:u.replace(/\/+$/,'').replace(/\/rest\/v1$/,''),key:k}:null};
-let CL=typeof CLOUD==='object'&&CLOUD?mkCL(CLOUD.url,CLOUD.key):null;
-/* config.js를 고치면 앱을 다시 깔지 않아도 바로 알아채게 */
-async function conf(){
-  if(!location.protocol.startsWith('http'))return;
-  try{let r=await fetch('config.js?check',{cache:'no-store'});if(!r.ok)return;let raw=await r.text(),t=raw.replace(/\/\*[\s\S]*?\*\//g,''),g=n=>(t.match(new RegExp('\\b'+n+'\\s*:\\s*[\'"`‘’“”]([^\'"`‘’“”]*)'))||[])[1],old=js([CL,BAD]);if(g('url')===undefined||g('key')===undefined)return;
-    let n=mkCL(g('url'),g('key'));if(js([n,BAD])===old)return;CL=n;
-    if(window.caches)for(let k of await caches.keys())if(k.startsWith('haru-'))await(await caches.open(k)).put('config.js',new Response(raw,{headers:{'Content-Type':'text/javascript; charset=utf-8'}}));
-    if(CL&&!AU&&db)AU=await kv('auth')||null;redraw();plan(0)}catch(e){}}
-let AU=null,SX={st:'',at:0,msg:'',busy:false,again:false,t:0},needDraw=false;
+let CL=true,conf=()=>{};
+let AU=null,SX={st:'',at:0,msg:'',busy:false,again:false,t:0,hold:0},needDraw=false;
 let bc='BroadcastChannel' in window?new BroadcastChannel('haru'):null;
 let kv=(k,v)=>new Promise((ok,no)=>{let w=v!==undefined,t=db.transaction('kv',w?'readwrite':'readonly'),s=t.objectStore('kv'),r=!w?s.get(k):v===null?s.delete(k):s.put(v,k);if(w)t.oncomplete=()=>ok();else r.onsuccess=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)});
-let both=b=>new Promise((ok,no)=>{let t=db.transaction('kv','readwrite'),s=t.objectStore('kv');s.put(S,'state');s.put(b,'sync');t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error)});
 /* 순서가 달라도 같은 내용이면 같은 글자가 되게 */
 let js=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
-let ONLY=['tip','tipb','tipc','backup','first'];
-function flat(){
-  let m=new Map();LISTS.forEach(k=>S[k].forEach(x=>m.set(k+'/'+x.id,js(x))));S.trash.forEach(e=>m.set('trash/'+e.k+'/'+e.x.id,js(e)));
-  for(let h in S.log)for(let d in S.log[h])m.set('log/'+h+'/'+d,'1');
-  for(let k in S.meta)if(!ONLY.includes(k)&&S.meta[k]!==undefined&&S.meta[k]!==null)m.set('meta/'+k,js(S.meta[k]));return m}
 function putKey(key,v){
   let r=key.split('/'),t=r.shift();
   let into=(l,i,v)=>{if(v===undefined){if(i>=0)l.splice(i,1)}else if(i>=0){for(let p in l[i])delete l[i][p];Object.assign(l[i],v)}else l.push(v)};
@@ -2901,28 +3526,54 @@ function mix3(b,l,r){
   let o=x=>x&&typeof x==='object'&&!Array.isArray(x);
   if(o(l)&&o(r)){let B=o(b)?b:{},out={};new Set([...Object.keys(r),...Object.keys(l)]).forEach(k=>{let v=mix3(B[k],l[k],r[k]);if(v!==undefined)out[k]=v});return out}
   return b===undefined?r:l}
-/* ----- 로그인 ----- */
+/* ----- 연결 : 내 GitHub의 비공개 저장소 -----
+   haru.json 에는 기록이, p 폴더에는 사진이 들어가요. 사진은 한 번만 올리고 기록에는 이름만 적어요.
+   열쇠(토큰)는 이 기기에만 두고, 백업 파일에도 저장소에도 넣지 않아요 */
 class Oops extends Error{constructor(kind,msg){super(msg||kind);this.kind=kind}}
-async function call(path,o={},tk){
-  let r;try{r=await fetch(CL.url+path,{...o,cache:'no-store',headers:{apikey:CL.key,...(tk?{Authorization:'Bearer '+tk}:{}),...(o.body?{'Content-Type':'application/json'}:{}),...o.headers}})}catch(e){throw new Oops('off')}
-  let t=await r.text(),j=null;try{j=t?JSON.parse(t):null}catch(e){}
-  if(r.ok)return j;let c=(j&&(j.error_code||j.code||j.error))||'',m=(j&&(j.msg||j.message||j.error_description))||'';
-  throw new Oops(/api key/i.test(m)?'key':c==='email_provider_disabled'?'mail':r.status===401?'auth':r.status>=500?'off':/42P01|PGRST205|42501/.test(c)?'table':/not_confirmed/.test(c+m)?'confirm':r.status===429?'many':path.startsWith('/auth')?'login':'err',m||c||String(r.status))}
-let keepAuth=j=>{AU={a:j.access_token,r:j.refresh_token,exp:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),id:j.user?j.user.id:AU.id,mail:j.user?j.user.email:AU.mail};return kv('auth',AU)};
-async function token(force){
-  if(!force&&AU.exp-90>Date.now()/1000)return AU.a;
-  try{await keepAuth(await call('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:AU.r})}))}catch(e){if(['login','auth'].includes(e.kind))throw new Oops('auth');throw e}return AU.a}
-async function signIn(mail,pw){
-  let j=await call('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:mail,password:pw})});await keepAuth(j);
-  let b=await kv('sync');if(!b||b.uid!==AU.id)await kv('sync',{uid:AU.id,base:{},cur:''})}
+let GH='https://api.github.com',GREPO='haru-data',GFILE='haru.json';
+async function gh(path,o={},tk){
+  let r;try{r=await fetch(GH+path,{method:o.method,body:o.body,cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(o.body?120000:40000):undefined,headers:{Authorization:'Bearer '+(tk||AU.t),Accept:o.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(o.tag?{'If-None-Match':o.tag}:{})}})}catch(e){throw new Oops('off')}
+  if(r.ok||r.status===304)return r;
+  let m='';try{m=(await r.json()).message||''}catch(e){}
+  throw new Oops(r.status===401?'auth':r.status===404?'none':r.status===409||r.status===422?'clash':r.status===429||r.status===403&&(/rate limit|abuse/i.test(m)||r.headers.get('retry-after'))?'many':r.status===403?'perm':r.status>=500?'off':'err',m||String(r.status))}
+let ghPath=f=>`/repos/${AU.o}/${AU.r}/contents/${f}`;
+let ghGet=(f,tag)=>gh(ghPath(f),{raw:1,tag});
+function b64(text){let u=new TextEncoder().encode(text),s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
+let ghPut=async(f,text,sha)=>(await(await gh(ghPath(f),{method:'PUT',body:JSON.stringify({message:'하루 자동 저장',content:b64(text),...(sha?{sha}:{})})})).json()).content.sha;
+/* GitHub이 파일마다 붙이는 이름표를 받은 내용으로 똑같이 계산해요 */
+async function ghSha(buf){let h=new TextEncoder().encode('blob '+buf.byteLength+'\0'),a=new Uint8Array(h.length+buf.byteLength);a.set(h);a.set(new Uint8Array(buf),h.length);return [...new Uint8Array(await crypto.subtle.digest('SHA-1',a))].map(x=>x.toString(16).padStart(2,'0')).join('')}
+let hs=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)};
+let recH=v=>v===undefined?undefined:hs(js(JSON.parse(mgSig(v))));
+let recHs=m=>{let o={};m.forEach((v,k)=>o[k]=recH(v));return o};
+/* ----- 사진 ----- */
+let isPic=v=>typeof v==='string'&&v.startsWith('data:')&&v.length>1500,picId=v=>hs(v)+v.length.toString(36);
+let walk=(o,f)=>{for(let k in o){let v=o[k];if(v&&typeof v==='object')walk(v,f);else if(typeof v==='string'){let n=f(v);if(n!==v)o[k]=n}}};
+function pack(){let pics=new Map(),text=JSON.stringify(S,(k,v)=>{if(!isPic(v))return v;let i=picId(v);pics.set(i,v);return 'gh-pic:'+i});return {o:JSON.parse(text),pics}}
+async function unpack(o,pic){
+  let need=new Set(),have=new Map();walk(o,v=>{if(v.startsWith('gh-pic:'))need.add(v.slice(7));return v});if(!need.size)return;
+  mgMap(S).forEach(x=>{if(x&&typeof x==='object')walk({x},v=>{if(isPic(v))have.set(picId(v),v);return v})});
+  for(let f of new Set([...need].filter(i=>!have.has(i)&&pic[i]).map(i=>pic[i])))try{let j=await(await ghGet('p/'+f)).json();for(let i in j)have.set(i,j[i])}catch(e){if(e.kind!=='none')throw e}
+  walk(o,v=>v.startsWith('gh-pic:')?have.get(v.slice(7))||'':v)}
+async function putPics(pics,pic){
+  let part={},size=0,flush=async()=>{let l=Object.keys(part);if(!l.length)return;let f=hs(l.join())+'.json';try{await ghPut('p/'+f,JSON.stringify(part))}catch(e){if(e.kind!=='clash')throw e;/* 이미 올라가 있는지, 다른 기기와 부딪친 것인지 확인 */try{await ghGet('p/'+f)}catch(x){throw x.kind==='none'?e:x}}l.forEach(i=>pic[i]=f);part={};size=0};
+  for(let [i,v] of pics)if(!pic[i]){part[i]=v;size+=v.length;if(size>3e6)await flush()}await flush()}
+/* ----- 연결하고 끊기 ----- */
+async function signIn(t){
+  let u=await(await gh('/user',{},t)).json(),r;
+  try{r=await(await gh(`/repos/${u.login}/${GREPO}`,{},t)).json()}catch(e){if(e.kind!=='none'&&e.kind!=='perm')throw e;
+    let l=(await(await gh('/user/repos?per_page=100&affiliation=owner',{},t)).json()).filter(x=>x.private&&/^haru/i.test(x.name));if(l.length!==1)throw new Oops('none');r=l[0]}
+  if(!r.private)throw new Oops('pub');
+  AU={gh:1,t,o:r.owner.login,r:r.name};SX.st='';SX.hold=0;await kv('auth',AU);let b=await kv('sync');if(!b||b.id!==AU.o+'/'+AU.r)await kv('sync',null);
+  await sync();while(SX.busy)await new Promise(r=>setTimeout(r,60));
+  if(['perm','none','auth'].includes(SX.st)){let k=SX.st;AU=null;SX.st='';await kv('auth',null);throw new Oops(k)}}
 async function signOut(wipe){
   let rest=async()=>{while(SX.busy)await new Promise(r=>setTimeout(r,60))};await rest();
-  if(wipe){await sync();await rest();if(SX.st!=='ok')return toast('아직 서버에 못 올린 기록이 있어요. 인터넷을 확인해 주세요')}
-  let old=AU.a;clearTimeout(SX.t);await lock(async()=>{AU=null;SX.st='';SX.at=0;await kv('auth',null);await kv('sync',null)});call('/auth/v1/logout?scope=local',{method:'POST'},old).catch(()=>{});
-  if(wipe){let m=S.meta;S=blank();migrate(S);['theme','theme11','theme17','theme27','theme41','theme42','theme43','theme44','theme45','skin','g27','g35','g41','g42','g43','g44','order'].forEach(k=>{if(m[k])S.meta[k]=m[k]});await kv('state',S);if(bc)bc.postMessage('s')}
-  close();U.r='x';go('all');toast(wipe?'이 기기의 기록을 지우고 로그아웃했어요':'로그아웃했어요. 기록은 이 기기에 남아 있어요')}
+  if(wipe){await sync();await rest();if(SX.st!=='ok')return toast('아직 못 올린 기록이 있어요. 인터넷을 확인해 주세요')}
+  clearTimeout(SX.t);await lock(async()=>{AU=null;SX.st='';SX.at=0;await kv('auth',null);await kv('sync',null)});
+  if(wipe){let m=S.meta;S=blank();migrate(S);['theme','theme11','theme17','theme27','theme41','theme42','theme43','theme44','theme45','theme56','doll','skx','skin','g27','g35','g41','g42','g43','g44','order'].forEach(k=>{if(m[k])S.meta[k]=m[k]});MGo=null;mgBase();await kv('state',S);if(bc)bc.postMessage('s')}
+  close();U.r='x';go('all');toast(wipe?'이 기기의 기록을 지우고 연결을 끊었어요':'연결을 끊었어요. 기록은 이 기기에 남아 있어요')}
 /* ----- 맞추기 ----- */
-let plan=(ms=1200)=>{if(!CL||!AU||SX.st==='auth')return;clearTimeout(SX.t);SX.t=setTimeout(sync,ms)};
+let plan=(ms=1500)=>{if(!AU||['auth','perm','none'].includes(SX.st))return;clearTimeout(SX.t);SX.t=setTimeout(sync,ms)};
 let lock=f=>navigator.locks?navigator.locks.request('haru-sync',f):f();
 /* 다른 창에서 바뀐 기록을 이 창에도 */
 /* 이 창에서 글을 적는 동안에는 화면을 다시 그리지 않고, 다 적은 뒤에 그려요 (한글 조합이 끊기지 않게) */
@@ -2937,76 +3588,109 @@ let wear=()=>{let s=skinKey(S.meta.skin);if(s!==SK)dress(s);applyTheme(myTheme()
 function redraw(){
   if(modal()||DP||U.pick||P||opened||writing()){needDraw=true;return}needDraw=false;let a=document.activeElement,i=a&&a.id,s=a&&'selectionStart' in a?a.selectionStart:null,y=scrollY;
   wear();render();scrollTo(0,y);if(i&&/^(qi|q)$/.test(i)){let n=$('#'+i);if(n){n.focus({preventScroll:true});try{n.setSelectionRange(s,s)}catch(e){}}}}
+/* 마지막으로 맞췄을 때(base)와 비교해서 한쪽만 바뀌었으면 바뀐 쪽을, 둘 다 바뀌었으면 나중에 고친 쪽을 남겨요 */
+function ghJoin(R,b){
+  let x=mgMap(S),y=mgMap(R),B=b.base,ta=S.mt||{},tb=R.mt||{},out=new Map();
+  new Set([...x.keys(),...y.keys()]).forEach(k=>{
+    let l=x.get(k),r=y.get(k),hl=recH(l),hr=recH(r),o=B[k],p=ta[k]||0,q=tb[k]||0,v;
+    if(hl===hr)v=r&&r.last>l.last?{...l,last:r.last}:l;else if(hl===o)v=r;else if(hr===o)v=l;
+    else if(k.startsWith('meta/'))v=mix3(b.meta[k.slice(5)],l,r);
+    else if(l===undefined)v=p>q?undefined:r;else if(r===undefined)v=q>p?undefined:l;
+    else v=p>q?l:q>p||k.startsWith('trash/')||k.startsWith('log/')?r:mgMix(r,l);
+    if(v!==undefined)out.set(k,v)});
+  [...out.keys()].forEach(k=>{if(k.startsWith('trash/')&&out.has(k.slice(6)))out.delete(k)});return out}
+function ghApply(out,R){
+  let a=mgMap(S),n=0,cp=v=>v&&typeof v==='object'?JSON.parse(JSON.stringify(v)):v;
+  if(!LISTS.some(k=>S[k].length))for(let k in R.meta)if(k!=='backup'&&!MGM.includes(k)&&S.meta[k]===undefined){S.meta[k]=cp(R.meta[k]);n++}
+  a.forEach((v,k)=>{if(!out.has(k)){putKey(k);n++}});
+  out.forEach((v,k)=>{let o=a.get(k);if(o===undefined||o!==v&&js(o)!==js(v)){putKey(k,cp(v));n++}});
+  S.mt=S.mt||{};for(let k in R.mt||{})S.mt[k]=Math.max(S.mt[k]||0,R.mt[k]);MGo=S;MG=mgSigs(S);return n}
+let sameH=(a,b)=>{let k=Object.keys(a);return k.length===Object.keys(b).length&&k.every(i=>a[i]===b[i])};
+let metaB=()=>{let o={};MGM.forEach(k=>{if(S.meta[k]!==undefined&&S.meta[k]!==null)o[k]=JSON.parse(JSON.stringify(S.meta[k]))});return o};
 async function sync(){
-  if(!CL||!AU||!db)return;if(SX.busy){SX.again=true;return}
-  SX.busy=true;clearTimeout(SX.t);showSync();let was=SX.st;
+  if(!AU||!AU.gh||!db)return;if(SX.busy){SX.again=true;return}if(SX.hold>Date.now())return;
+  SX.busy=true;clearTimeout(SX.t);SX.t=0;showSync();let was=SX.st;
   try{await lock(async()=>{
-    /* 옆 창에서 로그아웃했거나 새 열쇠를 받았을 수 있어요 */
-    let a=await kv('auth');if(!a){AU=null;return}AU=a;
-    let seen=await adopt(),b=await kv('sync');if(!b||b.uid!==AU.id)b={uid:AU.id,base:{},cur:''};
-    /* 기록이 통째로 비었으면 지운 게 아니라 잃어버린 것으로 보고 서버에서 다시 받아요 */
-    if(!LISTS.some(k=>S[k].length)&&!S.trash.length&&Object.keys(b.base).filter(k=>!k.startsWith('meta/')).length>10){b.base={};b.cur=''}
-    let get=async tk=>{let rows=[],f=b.cur?'&updated_at=gte.'+encodeURIComponent(new Date(new Date(b.cur).getTime()-5000).toISOString()):'';for(;;){let p=await call(`/rest/v1/haru?select=id,data,deleted,updated_at&order=updated_at.asc,id.asc&limit=1000&offset=${rows.length}${f}`,{},tk);rows.push(...p);if(!p.length||rows.length<1000&&f)break}return rows};
-    let tk=await token(),rows;try{rows=await get(tk)}catch(e){if(e.kind!=='auth')throw e;tk=await token(true);rows=await get(tk)}
-    /* 여기부터 저장까지는 끊기지 않고 한 번에 */
-    let cur=flat(),ch=false;
-    rows.forEach(w=>{
-      let k=w.id,r=w.deleted?undefined:js(w.data),l=cur.get(k),o=b.base[k];if(r===o&&!(w.deleted&&l!==undefined&&k.startsWith('money/fx-')))return;
-      if(l!==r){let p=x=>x===undefined?undefined:JSON.parse(x),q=x=>x===undefined?undefined:js(x),m=l===o?r:w.deleted&&k.startsWith('money/fx-')?undefined:q(mix3(p(o),p(l),p(r)));if(m!==l){putKey(k,p(m));ch=true}}
-      if(r===undefined)delete b.base[k];else b.base[k]=r});
-    let last=rows.length&&rows[rows.length-1].updated_at;if(last&&(!b.cur||new Date(last)>=new Date(b.cur)))b.cur=last;
-    let c2=flat(),up=[];c2.forEach((v,k)=>{if(v!==b.base[k])up.push([k,v])});for(let k in b.base)if(!c2.has(k))up.push([k]);
-    await both(b);if(ch&&bc)bc.postMessage('s');if(ch||seen)redraw();
-    for(let i=0;i<up.length;i+=400){let part=up.slice(i,i+400);
-      await call('/rest/v1/haru?on_conflict=user_id,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(part.map(([k,v])=>({user_id:AU.id,id:k,data:v===undefined?null:JSON.parse(v),deleted:v===undefined})))},tk);
-      part.forEach(([k,v])=>{if(v===undefined)delete b.base[k];else b.base[k]=v});await kv('sync',b)}
+    /* 옆 창에서 연결을 끊었을 수 있어요 */
+    let a=await kv('auth');if(!a||!a.gh){AU=null;return}AU=a;
+    let id=AU.o+'/'+AU.r,seen=await adopt(),b=await kv('sync'),ch=0;if(!b||b.id!==id)b={id,tag:'',sha:'',base:{},meta:{},pic:{}};
+    /* 기록이 통째로 비었으면 지운 게 아니라 잃어버린 것으로 보고 다시 받아요 */
+    if(!LISTS.some(k=>S[k].length)&&!S.trash.length&&Object.keys(b.base).length>10)b={id,tag:'',sha:'',base:{},meta:{},pic:b.pic};
+    for(let i=0;;i++){
+      let r=null;try{r=await ghGet(GFILE,b.tag)}catch(e){if(e.kind!=='none')throw e}
+      if(!r)b={id,tag:'',sha:'',base:{},meta:{},pic:{}};
+      else if(r.status!==304){
+        let buf=await r.arrayBuffer(),sha=await ghSha(buf),tag=r.headers.get('etag')||'';
+        if(sha!==b.sha){
+          let j;try{j=JSON.parse(new TextDecoder().decode(buf))}catch(e){}if(!j||j.app!=='haru-sync'||!j.s)throw new Oops('file');
+          let R=Object.assign(blank(),j.s);await unpack(R,j.pic||{});
+          /* 여기부터 저장까지는 끊기지 않고 한 번에 */
+          if(!AU)return;noteSave();amtSave();mgBase();mgStamp();let old=S;migrate(R);try{S=R;upgrade()}finally{S=old}MGo=S;
+          let hr=recHs(mgMap(R)),n=ghApply(ghJoin(R,b),R);ch+=n;b.base=hr;b.meta=JSON.parse(JSON.stringify(Object.fromEntries(MGM.filter(k=>R.meta[k]!==undefined&&R.meta[k]!==null).map(k=>[k,R.meta[k]]))));b.pic=j.pic||{};b.sha=sha;
+          if(n){tidyTodos();if(bc)setTimeout(()=>bc.postMessage('s'),300)}
+          await new Promise((ok,no)=>{let t=db.transaction('kv','readwrite'),s=t.objectStore('kv');s.put(S,'state');s.put({...b,tag},'sync');t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error)})}
+        b.tag=tag}
+      let hl=recHs(mgMap(S));if(b.sha&&sameH(hl,b.base)){await kv('sync',b);break}
+      let {o,pics}=pack(),mb=metaB(),pic={...b.pic};
+      try{await putPics(pics,pic);b.sha=await ghPut(GFILE,JSON.stringify({app:'haru-sync',v:1,at:Date.now(),s:o,pic}),b.sha)}
+      catch(e){if(e.kind!=='clash')throw e;if(i>5)throw new Oops('many',e.message);b.pic=pic;b.tag='';await new Promise(r=>setTimeout(r,300*(i+1)+Math.random()*400));continue}
+      b.base=hl;b.meta=mb;b.pic=pic;b.tag='';await kv('sync',b);
+      /* 올리는 사이에 또 적었으면 곧 한 번 더 */
+      if(!sameH(recHs(mgMap(S)),hl))SX.again=true;break}
+    if(ch||seen)redraw();
   });SX.st=AU?'ok':'';if(AU)SX.at=Date.now();SX.msg=''}
-  catch(e){SX.st=e.kind||'err';SX.msg=e.message}
-  SX.busy=false;showSync();if(U.r==='sync'&&(!AU||(was==='auth')!==(SX.st==='auth')))redraw();if(SX.again){SX.again=false;plan(300)}}
-let SAYS={ok:'맞춰져 있어요',off:'서버에 연결되지 않아요. 연결되면 저절로 맞춰요',key:'config.js의 key가 맞지 않아요. 설정 6단계를 확인해 주세요',mail:'Supabase에서 이메일 로그인이 꺼져 있어요. 설정 5단계를 확인해 주세요',auth:'다시 로그인해 주세요',table:'서버에 표가 아직 없어요. 설정 3단계를 해 주세요',many:'요청이 많아요. 잠시 뒤 다시 할게요',err:'맞추지 못했어요',login:'이메일이나 비밀번호가 달라요',confirm:'이메일 확인이 안 된 계정이에요. 설정 4단계를 확인해 주세요'};
-let syncWord=()=>!CL?'설정 전':!AU?'로그인 전':SX.busy?'맞추는 중':SX.st==='ok'?'연결됨':SX.st==='off'?'오프라인':SX.st?'확인 필요':'연결됨';
-function showSync(){document.querySelectorAll('[data-sw]').forEach(n=>n.textContent=syncWord());let l=$('#syl');if(l)l.textContent=SX.busy?'맞추는 중이에요':SAYS[SX.st]||'';let e=$('#sya');if(e&&SX.at)e.textContent=`마지막으로 ${tm(new Date(SX.at).toTimeString().slice(0,5))}에 맞췄어요`}
-let SQL=`create table if not exists public.haru (
-  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
-  id text not null,
-  data jsonb,
-  deleted boolean not null default false,
-  updated_at timestamptz not null default clock_timestamp(),
-  primary key (user_id, id)
-);
-create index if not exists haru_sync on public.haru (user_id, updated_at);
-
-alter table public.haru enable row level security;
-revoke all on public.haru from anon;
-grant select, insert, update, delete on public.haru to authenticated;
-
-drop policy if exists "내 기록만" on public.haru;
-create policy "내 기록만" on public.haru for all to authenticated
-  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
-
-create or replace function public.haru_touch() returns trigger
-language plpgsql set search_path = '' as $$
-begin new.updated_at = clock_timestamp(); return new; end $$;
-drop trigger if exists haru_touch on public.haru;
-create trigger haru_touch before insert or update on public.haru
-  for each row execute function public.haru_touch();`;
-let steps=()=>`<section class="card"><h2>처음 한 번만 하는 설정</h2><ol class="stp">
-<li><b>supabase.com</b>에 가입하고 <b>New project</b>를 만들어요. 지역은 Seoul로 골라요</li>
-<li>왼쪽 <b>SQL Editor</b>를 열어요</li>
-<li>아래 버튼으로 복사한 내용을 붙여 넣고 <b>Run</b>을 눌러요<button class="btn" style="display:block;margin-top:8px" data-a="sql">설정 내용 복사</button></li>
-<li><b>Authentication → Users → Add user → Create new user</b>에서 내 이메일과 비밀번호를 만들어요. <b>Auto Confirm User</b>는 켜 두세요</li>
-<li><b>Authentication → Sign In / Providers</b>에서 <b>Allow new users to sign up</b>을 꺼요. 다른 사람이 가입하지 못하게요</li>
-<li><b>Project Settings</b>의 <b>Data API</b>에서 Project URL을, <b>API Keys</b>에서 Publishable key를 복사해 GitHub의 <b>config.js</b>에 붙여 넣고 저장해요</li></ol></section>`;
+  catch(e){SX.st=e.kind||'err';SX.msg=e.message;if(SX.st==='many')SX.hold=Date.now()+12e4;
+    if(['auth','perm','none'].includes(SX.st)&&was!==SX.st&&was&&U.r!=='sync')toast('자동 저장이 멈췄어요',()=>go('sync'),'확인하기')}
+  SX.busy=false;showSync();if(U.r==='sync'&&was!==SX.st&&!($('#lt')&&$('#lt').value))redraw();if(SX.again){SX.again=false;plan(800)}}
+let SAYS={ok:'모두 저장했어요',off:'인터넷이 끊겨 있어요. 이 기기에 적어 두었다가 연결되면 저절로 올려요',auth:'열쇠가 맞지 않거나 기한이 끝났어요. 새 열쇠를 만들어 붙여 넣어 주세요',perm:'이 열쇠로는 저장할 수 없어요. 2단계 단추로 열쇠를 다시 만들어 주세요',none:'이 열쇠로는 haru-data 저장소가 안 보여요. 열쇠를 만들 때 haru-data를 골랐는지 확인해 주세요',pub:'haru-data가 모두에게 공개된 저장소예요. 비공개(Private)로 바꾼 다음 다시 눌러 주세요',file:'저장소의 haru.json 파일을 읽을 수 없어요. 이 기기의 기록은 그대로 있어요',many:'잠깐 쉬었다가 2분 뒤에 다시 올릴게요',err:'저장하지 못했어요. 잠시 뒤 다시 해 볼게요'};
+let syncWord=()=>!AU?'꺼짐':SX.busy?'저장 중':SX.st==='off'?'오프라인':SX.st&&SX.st!=='ok'&&SX.st!=='many'?'확인 필요':'켜짐';
+function showSync(){document.querySelectorAll('[data-sw]').forEach(n=>{let w=syncWord();if(n.textContent!==w)n.textContent=w});let l=$('#syl');if(l)l.textContent=SX.busy?'맞추는 중이에요':SAYS[SX.st]||'';let e=$('#sya');if(e&&SX.at)e.textContent=`마지막 확인 ${tm(new Date(SX.at).toTimeString().slice(0,5))}`}
+let keyUrl=()=>`https://github.com/settings/personal-access-tokens/new?name=haru-${isPhone()?'phone':'pc'}-${Math.random().toString(36).slice(2,5)}&expires_in=none&contents=write`;
+let keyForm=b=>`<form id="lf"><label class="f"><span>열쇠 붙여 넣기</span><input type="password" id="lt" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p class="err" id="le" role="alert" hidden></p><button class="btn big fill">${b}</button></form>`;
+let keyHow=`<p>초록색 <b>Generate token</b>을 누르기 전에 <b>Repository access</b>에서 <b>Only select repositories</b>를 누르고 <b>haru-data</b>를 골라요. 나온 글자(github_pat_…)를 복사해요.</p>`;
+let gLink=(u,t)=>`<a class="btn big gray sy-a" href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+/* ----- 다른 기기는 QR로 연결 -----
+   아이폰 카메라 앱으로 찍으면 Safari로 넘어가서, 홈 화면에 있는 하루 앱 안에서 찍게 해요 */
+let qrLib=()=>window.jsQR?Promise.resolve():new Promise((ok,no)=>{let e=document.createElement('script');e.src='qr.js';e.onload=ok;e.onerror=()=>{e.remove();no()};document.head.append(e)});
+let qrShow=async()=>{
+  try{await qrLib()}catch(e){return toast('인터넷에 연결한 다음 다시 눌러 주세요')}
+  if(!AU)return;let q=qrcode(0,'M');q.addData('haru:'+AU.t);q.make();
+  sheet(`<h2>다른 기기 연결하기</h2><ol class="stp"><li>연결할 휴대폰에서 <b>하루 앱</b>을 열어요</li><li><b>앱 관리 → 자동 저장 → QR 찍기</b>를 눌러요</li><li>아래 그림을 찍으면 끝이에요</li></ol><div class="sy-q" role="img" aria-label="연결 QR">${q.createSvgTag({cellSize:4,margin:16,scalable:true})}</div><p class="hint">이 그림이 열쇠예요. 사진으로 찍어 보내거나 남에게 보여 주지 마세요. 2분 뒤에 저절로 사라져요.</p><button class="btn big gray" data-a="close">닫기</button>`);
+  let n=$('.sy-q');setTimeout(()=>{if(n.isConnected)close()},12e4)};
+let qrRead=(src,w,h)=>{for(let m of [900,500,1500]){let k=Math.min(1,m/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);let g=c.getContext('2d',{willReadFrequently:true});g.drawImage(src,0,0,c.width,c.height);let r=jsQR(g.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(r&&r.data)return r.data;if(k===1&&m>=900||src.srcObject)break}return ''};
+let qrBusy=false;
+async function qrGot(v){
+  let er=$('#qe'),say=t=>{if(er&&er.isConnected){er.textContent=t;er.hidden=false}};if(qrBusy)return;
+  if(!/^haru:(github_pat_|gh[a-z]_)\w+$/.test(v))return say(v?'하루 앱의 연결 QR이 아니에요':'QR이 잘 안 보여요. 그림이 화면에 꽉 차게 다시 찍어 주세요');
+  qrBusy=true;say('연결하는 중이에요');
+  try{await signIn(v.slice(5));if($('#qe'))close();render();scrollTo(0,0);toast(SX.st==='ok'?'연결했어요. 이제 저절로 저장돼요':SAYS[SX.st]||SAYS.err)}catch(e){say(SAYS[e.kind]||SAYS.err)}
+  qrBusy=false}
+let qrScan=async()=>{
+  try{await qrLib()}catch(e){return toast('인터넷에 연결한 다음 다시 눌러 주세요')}
+  sheet(`<h2>QR 찍기</h2><p class="hint">이미 연결된 기기에서 <b>앱 관리 → 자동 저장 → 다른 기기 연결하기</b>를 누르면 QR이 나와요.</p><video class="sy-v" id="qv" playsinline muted hidden></video><p class="err" id="qe" role="alert" style="margin:10px 0 0" hidden></p><label class="btn big gray sy-a">사진으로 찍기<input type="file" id="qf2" accept="image/*" capture="environment" hidden></label><button class="btn big gray" style="margin-top:8px" data-a="close">닫기</button>`);
+  let v=$('#qv'),er=$('#qe');
+  $('#qf2').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;let u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);qrGot(qrRead(i,i.naturalWidth,i.naturalHeight))};i.onerror=()=>{URL.revokeObjectURL(u);qrGot('')};i.src=u};
+  let st;try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280}},audio:false})}catch(e){er.textContent='카메라를 바로 켤 수 없어요. 아래 사진으로 찍기를 눌러 주세요';er.hidden=false;return}
+  let off=()=>st.getTracks().forEach(t=>t.stop());if(!v.isConnected)return off();
+  v.srcObject=st;v.hidden=false;try{await v.play()}catch(e){}
+  let bad='',look=()=>{if(!v.isConnected||document.hidden){off();if(v.isConnected)close();return}
+    if(!qrBusy&&v.videoWidth){let r=qrRead(v,v.videoWidth,v.videoHeight);if(r&&r!==bad){bad=r;qrGot(r)}}setTimeout(look,250)};look()};
 V.sync=()=>{
-  let h=hero('기기 연결',AU?'PC랑 폰이 이어졌어요':'PC랑 폰을 이어 볼까요?',AU?'joy':'hi');
-  if(BAD)h+='<section class="card"><h2 style="color:var(--red)">Secret key가 들어가 있어요</h2><p>공개되면 안 되는 값이에요. config.js를 Publishable key로 바꾸고, Supabase의 API Keys에서 이 Secret key를 지운 뒤 새로 만들어 주세요.</p></section>';
-  if(!CL)return h+`<section class="card"><h2>PC와 폰에서 같은 기록 보기</h2><p style="color:var(--sub)">무료 서버를 연결하면 어느 기기에서 적어도 똑같이 보여요. 연결하지 않으면 지금처럼 이 기기에만 저장돼요.</p></section>`+steps();
-  if(!AU)return h+`<section class="card"><h2>로그인</h2><form id="lf"><label class="f"><span>이메일</span><input type="email" id="lm" autocomplete="username" autocapitalize="off"></label><label class="f"><span>비밀번호</span><input type="password" id="lp" autocomplete="current-password"></label><p class="err" id="le" role="alert" hidden></p><button class="btn big fill">로그인하고 연결하기</button></form><p class="hint" style="margin-top:12px">이 기기에 적어둔 기록은 지워지지 않고 서버의 기록과 합쳐져요.</p></section>`+steps();
-  return h+`<section class="card"><h2>${esc(AU.mail)}</h2><p id="syl" style="font-weight:600">${SX.busy?'맞추는 중이에요':SAYS[SX.st]||''}</p><p class="hint" id="sya">${SX.at?`마지막으로 ${tm(new Date(SX.at).toTimeString().slice(0,5))}에 맞췄어요`:''}</p>${SX.st==='auth'?`<form id="lf" style="margin-top:12px"><input type="hidden" id="lm" value="${esc(AU.mail)}"><label class="f"><span>비밀번호</span><input type="password" id="lp" autocomplete="current-password"></label><p class="err" id="le" role="alert" hidden></p><button class="btn big fill">다시 로그인</button></form>`:'<button class="btn big" style="margin-top:12px" data-a="syncnow">지금 맞추기</button>'}</section>${list('<button class="go" data-a="signout"><b>이 기기에서 로그아웃</b></button>')}<p class="lead" style="font-size:var(--s14);margin-top:8px">적으면 몇 초 안에 서버에 올라가고, 다른 기기에서는 앱을 열거나 30초 안에 보여요. 회사처럼 함께 쓰는 PC에서는 다 쓴 뒤 로그아웃해 주세요.</p>`};
-/* 자동으로 맞추는 때 : 앱을 열 때, 돌아올 때, 적은 직후, 켜 둔 동안 30초마다 */
+  let h=hero('자동 저장',AU?'어디서 열어도 똑같아요':'기기마다 한 번만 연결해요',AU?'joy':'hi','set');
+  if(!AU){let ph=isPhone()||matchMedia('(pointer:coarse)').matches,
+    qr=`<section class="card"><h2>${ph?'PC에서 이미 켰다면':'다른 기기에서 이미 켰다면'}</h2><p>그 기기 화면에 나온 QR을 찍으면 바로 연결돼요.</p><button class="btn big ${ph?'fill':'gray'}" style="margin-top:12px" data-a="qrscan">QR 찍기</button></section>`,
+    first=`${ph?'<h2 class="gh">처음 켜는 거라면 (PC에서 하는 게 편해요)</h2>':''}<section class="card"><h2>1. 저장소 만들기</h2><p>내 GitHub에 나만 보는 저장소를 만들어요. <b>Private</b>인지 보고 <b>Create repository</b>를 눌러요.</p>${gLink('https://github.com/new?name='+GREPO+'&visibility=private','저장소 만들러 가기')}</section>
+  <section class="card"><h2>2. 열쇠 만들기</h2>${keyHow}${gLink(keyUrl(),'열쇠 만들러 가기')}</section>
+  <section class="card"><h2>3. 연결하기</h2>${keyForm('연결하기')}<p class="hint" style="margin-top:12px">여기까지 한 번만 하면, 다른 기기는 QR만 찍으면 돼요. 이 기기의 기록은 지워지지 않고 합쳐져요.</p></section>`;
+    return h+(ph?qr+first:first+qr)}
+  let bad=['auth','perm','none'].includes(SX.st);
+  return h+`<section class="card"><h2>${esc(AU.o)} / ${esc(AU.r)}</h2><p id="syl" style="font-weight:600">${SX.busy?'맞추는 중이에요':SAYS[SX.st]||''}</p><p class="hint" id="sya">${SX.at?`마지막 확인 ${tm(new Date(SX.at).toTimeString().slice(0,5))}`:''}</p>${bad?`<button class="btn big" style="margin:12px 0" data-a="qrscan">연결된 기기의 QR 찍기</button><div>${keyHow}${gLink(keyUrl(),'새 열쇠 만들러 가기')}<div style="height:12px"></div>${keyForm('다시 연결하기')}</div>`:'<button class="btn big fill" style="margin-top:12px" data-a="qrshow">다른 기기 연결하기</button><button class="btn big gray" style="margin-top:8px" data-a="syncnow">지금 맞추기</button>'}</section>${list('<button class="go" data-a="signout"><b>이 기기에서 연결 끊기</b></button>')}<p class="lead" style="font-size:var(--s14);margin-top:8px">적으면 몇 초 안에 저장되고, 다른 기기에서는 앱을 열 때나 켜 둔 동안 15초 안에 보여요. 디자인과 메뉴 순서는 기기마다 따로예요. 백업 내보내기는 그대로 쓸 수 있어요.</p>`};
+/* 앱을 닫거나 다른 앱으로 넘어갈 때는 기다리지 않고 바로 올려요 */
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&SX.t&&AU)sync()});
+/* 자동으로 맞추는 때 : 앱을 열 때, 돌아올 때, 적은 직후, 켜 둔 동안 15초마다 */
 if(bc)bc.onmessage=()=>{if(db)adopt().then(c=>{if(c)redraw()})};
 addEventListener('online',()=>plan(300));
-setInterval(()=>{if(!document.hidden)plan(0)},30000);
+setInterval(()=>{if(!document.hidden&&!SX.t)plan(0)},15000);
 /* ===== 파일 ===== */
 async function send(name,text,type){
   let f=new File([text],name,{type});
@@ -3258,7 +3942,15 @@ let A={
     sheet(`<h2>무엇을 추가할까요?</h2><button class="btn big" style="margin-bottom:10px" data-a="paste">복사한 링크 저장</button><div class="pick">${(U.r==='cal'?['events','shifts','jobs','todos','periods']:['events','shifts','jobs','todos','habits','memo','links','works','places','money','weights','periods']).filter(r=>!off(r)).map(r=>K.pick?K.pick(r):`<button data-a="new" data-k="${R[r].k}" data-n="${r}">${icon(R[r].i,44)}${R[r].n}</button>`).join('')}</div>`);},
   new:e=>form(e.k,null,e.n==='memo'||e.n==='idea'?{kind:e.n}:null),
   edit:e=>{let x=find(e.k,e.id);if(x)form(e.k,x)},
-  syncnow:()=>sync(),
+  /* 버전 1과 버전 2 */
+  skx:()=>{U.skx=!U.skx;keepY()},
+  skhide:e=>{let x=skX();S.meta.skx=x.includes(e.v)?x.filter(k=>k!==e.v):[...x,e.v];save();keepY()},
+  plbg:e=>{if(SK==='plush')return A.theme(e);S.meta.theme56=e.v;A.skin({v:'plush'})},
+  doll:e=>{let p=SK==='plush';if(p&&e.v===doll())return;S.meta.doll=e.v;if(!p)return A.skin({v:'plush'});save();keepY();hop();toast(`이제 ${jo(DOLLS.find(d=>d[0]===e.v)[1],'이랑','랑')} 함께해요`)},
+  pickd:()=>plPick('누구랑 함께할까요?','doll',DOLLS.map(([k,n])=>[k,n,`p-h-${k}.webp`,k===doll()])),
+  pickt:()=>plPick('어디로 갈까요?','theme',Object.entries(PLT).map(([k,v])=>[k,v.n,v.p,k===themeKey(myTheme())])),
+  pickv:e=>{let k=e.k,v=e.v;close();A[k]({v})},
+  syncnow:()=>{SX.hold=0;sync()},qrshow:()=>qrShow(),qrscan:()=>qrScan(),
   amtq:e=>{let y=scrollY;amtSave();U.am=U.am===e.id?'':e.id;render();scrollTo(0,y)},
   amtd:e=>{let x=find('jobs',e.id),y=scrollY;if(!x)return;amtWait=false;clearTimeout(AT);x.amount=String(Math.max(0,(+x.amount||0)+ +e.v));save();render();scrollTo(0,y)},
   al:e=>alOpen(e.k,e.id),alput:e=>alPut(e.k,e.id,e.v),alown:e=>alOwn(e.k,e.id),algo:e=>{let d=$('#form [name=d]').value,t=$('#form [name=t]').value;alPut(e.k,e.id,d+'T'+t)},
@@ -3269,8 +3961,7 @@ let A={
   dpm:e=>{DP.ym=shiftM(DP.ym,+e.v*(DP.mon?12:1));dpDraw();$(`.dpc [data-a=dpm][data-v="${e.v}"]`).focus({preventScroll:true})},
   dpt:()=>{DP.mon=!DP.mon;dpDraw();$('.dph button').focus({preventScroll:true})},dpy:e=>{DP.ym=e.v;DP.mon=false;dpDraw();$('.dph button').focus({preventScroll:true})},
   note:e=>noteOpen(e.id,[...document.querySelectorAll('button.jn')].find(b=>b.dataset.id===e.id&&b.dataset.k===e.k),e.k),
-  sql:async()=>{try{await navigator.clipboard.writeText(SQL);toast('복사했어요. SQL Editor에 붙여 넣으세요')}catch(e){sheet(`<h2>길게 눌러 모두 복사하세요</h2><label class="f"><span>설정 내용</span><textarea readonly style="min-height:300px;font:13px/1.5 monospace">${esc(SQL)}</textarea></label><button class="btn big gray" data-a="close">닫기</button>`)}},
-  signout:()=>sheet(`<h2>이 기기에서 로그아웃할까요?</h2><p class="hint" style="margin-bottom:16px">서버의 기록은 그대로 있어서, 다시 로그인하면 돌아와요.</p><button class="btn big fill" data-a="outwipe">이 기기 기록도 지우고 로그아웃</button><button class="btn big gray" style="margin-top:8px" data-a="outkeep">기록은 두고 로그아웃</button><button class="btn big" style="margin-top:8px;background:none" data-a="close">취소</button>`),
+  signout:()=>sheet(`<h2>이 기기에서 연결을 끊을까요?</h2><p class="hint" style="margin-bottom:16px">저장소의 기록은 그대로 있어서, 다시 연결하면 돌아와요.</p><button class="btn big fill" data-a="outwipe">이 기기 기록도 지우고 끊기</button><button class="btn big gray" style="margin-top:8px" data-a="outkeep">기록은 두고 끊기</button><button class="btn big" style="margin-top:8px;background:none" data-a="close">취소</button>`),
   outwipe:()=>signOut(true),outkeep:()=>signOut(false),
   close:()=>tryClose(),dim:tryClose,askx:()=>askClose(),askok:()=>close(),
   del:()=>{let {k,id}=cur;close();trash(k,[id])},
@@ -3642,7 +4333,7 @@ function stOpen(id){
   let c=w.lastElementChild,y=r.bottom+6;if(y+c.offsetHeight>innerHeight-90)y=r.top-6-c.offsetHeight;c.style.top=y+'px';c.style.left=Math.max(12,Math.min(r.left+r.width/2-c.offsetWidth/2,document.documentElement.clientWidth-12-c.offsetWidth))+'px';c.querySelector('[aria-checked=true]').focus({preventScroll:true})}
 /* ===== 습관 : 물주기, 비고, 아이콘 ===== */
 let PICN=['events','cal','todos','jobs','habits','plants','memo','idea','links','money','fixed','weights','periods','backup','set','drop','haru','harus'],HPIC=[['plants','화분'],['drop','물방울'],['habits','불꽃'],['periods','하트'],['haru','하루'],['harus','자는 하루'],['events','시계'],['todos','할 일'],['memo','메모'],['idea','전구'],['weights','체중계'],['money','저금통']],HEMO=['🧘','💊','📚','🏃','🦷','🥗','😴','🧹','🎹','🐶','✏️'];
-let hPic=(v,s)=>{if(v&&v.startsWith('e:'))return `<b class="k-emo" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.74)}px;line-height:${s}px">${esc(v.slice(2))}</b>`;let i=Math.max(0,PICN.indexOf((v||'p:habits').slice(2)));return `<i class="k-pic" style="width:${s}px;height:${s}px;background-size:${s*6}px ${s*3}px;background-position:${-(i%6)*s}px ${-Math.floor(i/6)*s}px"></i>`};
+let hPic=(v,s)=>{if(v&&v.startsWith('e:'))return `<b class="k-emo" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.74)}px;line-height:${s}px">${esc(v.slice(2))}</b>`;if(SK==='plush'){let p=(v||'p:habits').slice(2);return `<i class="k-pic" style="width:${s}px;height:${s}px;background:url(${p==='haru'||p==='harus'?'p-face.webp':icSrcOf(p)}) 50%/contain no-repeat"></i>`}let i=Math.max(0,PICN.indexOf((v||'p:habits').slice(2)));return `<i class="k-pic" style="width:${s}px;height:${s}px;background-size:${s*6}px ${s*3}px;background-position:${-(i%6)*s}px ${-Math.floor(i/6)*s}px"></i>`};
 let hIcon=x=>x.icon||(x.id==='water'?'p:plants':'p:habits');
 let gapW=()=>{let a=wdays().filter(d=>d<=now()).slice(-11),g=a.slice(1).map((d,i)=>diff(a[i],d));return g.length?Math.max(1,Math.round(g.reduce((s,n)=>s+n,0)/g.length)):0};
 let dueW=()=>{let g=gapW(),n=lastWater();return !!g&&n>=g};
@@ -4072,18 +4763,42 @@ A.mgok=()=>{let old=S,{N,c}=mgPlan();S=N;MGo=null;mgBase();save();wear();close()
 let mgOld=null;
 A.mgout=()=>{close();A.export()};
 A.mgundo=()=>{if(!mgOld)return;S=mgOld;mgOld=null;save();wear();close();render();toast('합치기 전으로 돌아왔어요')};
-A.mgrep=()=>sheet(`<h2>파일의 기록으로 바꿀까요?</h2><p class="mg-s">지금 이 기기에 있는 기록 ${LISTS.reduce((s,k)=>s+S[k].length,0)}개는 지워지고, 가져온 파일의 내용만 남아요.</p><div class="acts"><button class="btn gray" data-a="close">취소</button><button class="btn kill" data-a="restore">바꾸기</button></div>`);
+A.mgrep=()=>sheet(`<h2>파일의 기록으로 바꿀까요?</h2><p class="mg-s">지금 이 기기에 있는 기록 ${LISTS.reduce((s,k)=>s+S[k].length,0)}개는 지워지고, 가져온 파일의 내용만 남아요.${AU?' 자동 저장으로 이어진 다른 기기도 똑같이 바뀌어요.':''}</p><div class="acts"><button class="btn gray" data-a="close">취소</button><button class="btn kill" data-a="restore">바꾸기</button></div>`);
 /* ===== 바탕화면 아이콘 고르기 (버전 52) =====
    바탕화면에 추가하는 순간의 그림이 그대로 남아요. 그래서 고른 다음 다시 추가해야 바뀌어요 */
 let ICN=[['','빼꼼 하루'],['room','고양이'],['sea','고래'],['pop','작은 그림'],['cloud','구름 하루'],['friends','파란 하루'],['nap','낮잠 고양이'],['loaf','식빵 고양이'],['jelly','해파리'],['tulip','튤립'],['sun','해님'],['dal','달님'],['byul','별님'],['gureum','구름님'],['heart','하트님']];
 let icSrc=k=>k?`icon-${k}-180.png?v=52`:'icon-180.png?v=33',icAlone=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-{let v0=V.set;V.set=()=>{let h=v0(),i=h.indexOf('<section class="card"><h2>컬러 테마');return h.slice(0,i)+`<section class="card"><h2>바탕화면 아이콘</h2><p class="hint">고른 다음 바탕화면에 새로 추가하면 바뀌어요.</p><div class="dzs ics">${ICN.map(([k,n])=>`<button class="dz" data-a="icset" data-v="${k}" aria-pressed="${k===icNow}"><img src="${icSrc(k)}" alt="" width="60" height="60"><b>${n}</b></button>`).join('')}</div></section>`+h.slice(i)}}
+/* ===== 버전 1과 버전 2 (버전 69) =====
+   앱 관리의 큰 카드 두 개에서 들어가요. 버전 1은 처음부터 있던 디자인 일곱 개, 버전 2는 털 인형 디자인 하나에 배경 다섯 개예요.
+   기록은 하나라서 어느 쪽을 골라도 똑같이 보여요. S.meta.skx 에는 숨긴 테마를 적어요 */
+let ICP=[['p-sun','해님 아이'],['p-cat','귤 고양이'],['p-cloud','구름이']];
+let skX=()=>(S.meta.skx||[]).filter(k=>k!==SK&&SKN.some(x=>x[0]===k));
+let icRow=l=>`<section class="card"><h2>바탕화면 아이콘</h2><p class="hint">고른 다음 바탕화면에 새로 추가하면 바뀌어요.</p><div class="dzs ics">${l.map(([k,n])=>`<button class="dz" data-a="icset" data-v="${k}" aria-pressed="${k===icNow}"><img src="${icSrc(k)}" alt="" width="60" height="60"><b>${n}</b></button>`).join('')}</div></section>`;
+let verCard=()=>{let p=SK==='plush',l=SKN.find(x=>x[0]===SK),c=(r,on,pv,n,s)=>`<button class="vc" data-a="go" data-r="${r}"${on?' aria-current="true"':''}><span class="vp" aria-hidden="true">${pv}</span><b>${n}${on?'<em>쓰는 중</em>':''}</b><small>${s}</small></button>`,d=DOLLS.find(x=>x[0]===doll()),h=PLT[S.meta.theme56]||PLT.plush;
+  return `<section class="card vcs"><h2>디자인</h2><p class="hint">모양만 바뀌고 기록은 그대로예요. 눌러서 골라요.</p><div class="v2c">${c('v1',!p,`<svg viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice">${PIC[p?'room':SK]}</svg>`,'버전 1',p?`테마 ${SKN.length}개, 아이콘 ${ICN.length}개`:l[1])}${c('v2',p,`<img src="${h.p}" alt=""><img class="dl" src="${dollSrc(d[0])}" alt="">`,'버전 2',p?h.n+', '+d[1]:`배경 ${Object.keys(PLT).length}개, 인형 ${DOLLS.length}개`)}</div></section>`};
+let colorCard=()=>{let t=themeKey(myTheme()),cu=TH[t]?'':t;
+  return `<section class="card"><h2>컬러 테마</h2><div class="ths">${Object.entries(TH).map(([k,v])=>`<button class="th" data-a="theme" data-v="${k}" aria-pressed="${k===t}">${K.sw(v,k===t)}${v.n}</button>`).join('')}<label class="th" aria-pressed="${!!cu}"><span style="background:${cu?palette(cu).m:'conic-gradient(#ff7a7a,#ffc53d,#6ed39a,#5cc4f2,#9b7bf5,#ff7a7a)'}">${K.cust(cu)}</span>${K.custn}<input type="color" id="tc" value="${cu||'#ffd1e3'}" aria-label="테마 색 직접 고르기"></label></div></section>`};
+V.v1=()=>{let p=SK==='plush',x=skX(),ed=U.skx,l=ed?SKN:SKN.filter(d=>!x.includes(d[0]));
+  return hero('버전 1',p?'테마를 누르면 바뀌어요':'어떤 색이 좋아요?','joy','set')+`<section class="card"><h2>테마<button class="txt" data-a="skx">${ed?'완료':x.length?`숨긴 테마 ${x.length}개`:'숨기기'}</button></h2><p class="hint">${ed?'안 쓰는 테마를 누르면 숨겨지고, 다시 누르면 나와요.':'누르면 바로 바뀌어요.'}</p><div class="dzs${ed?' sked':''}">${l.map(([k,n])=>`<button class="dz" data-a="${ed?'skhide':'skin'}" data-v="${k}" aria-pressed="${ed?!x.includes(k):k===SK}"${ed&&k===SK?' disabled':''}><svg viewBox="0 0 120 84" aria-hidden="true">${PIC[k]}</svg><b>${n}</b></button>`).join('')}</div></section>${p?'':colorCard()}${icRow(ICN)}`};
+V.v2=()=>{let p=SK==='plush',t=p?themeKey(myTheme()):'';
+  return hero('버전 2',p?'누구랑 같이 있을까요?':'배경을 누르면 바뀌어요','joy','set')+`<section class="card"><h2>배경</h2><p class="hint">누르면 바로 바뀌어요.</p><div class="dzs tms">${Object.entries(PLT).map(([k,v])=>`<button class="dz" data-a="plbg" data-v="${k}" aria-pressed="${k===t}"><img class="bg" src="${v.p}" alt=""><b>${v.n}</b></button>`).join('')}</div></section><section class="card"><h2>인형 친구</h2><p class="hint">첫 화면에 함께 있을 친구예요.</p><div class="dzs dls">${DOLLS.map(([k,n])=>`<button class="dz" data-a="doll" data-v="${k}" aria-pressed="${p&&k===doll()}"><img class="dl" src="p-h-${k}.webp" alt=""><b>${n}</b></button>`).join('')}</div></section>${icRow(ICP)}`};
+/* 첫 화면의 인형, 테마 버튼 */
+let plPick=(t,a,l)=>sheet(`<h2>${t}</h2><div class="dzs pks">${l.map(([k,n,p,on])=>`<button class="dz" data-a="pickv" data-k="${a}" data-v="${k}" aria-pressed="${on}"><img class="${a==='doll'?'dl':'bg'}" src="${p}" alt=""><b>${n}</b></button>`).join('')}</div>`);
 A.icset=e=>{icUse(e.v);keepY();let ph=/iPhone|iPad|Android/.test(navigator.userAgent)||navigator.standalone!==undefined&&navigator.maxTouchPoints>1,al=icAlone();
   let st=ph&&al?['<b>내보내기</b>를 눌러 기록을 저장해요.','<b>주소 복사하기</b>를 누르고 Safari 주소 칸에 붙여 넣어 열어요.','Safari에서 공유 버튼, <b>홈 화면에 추가</b>를 눌러요.','새로 생긴 앱에서 <b>백업 > 불러와서 합치기</b>로 저장한 파일을 골라요.','기록이 다 있는지 본 다음에 예전 아이콘을 지워요.']
     :ph?['이 화면에서 공유 버튼을 눌러요.','<b>홈 화면에 추가</b>를 누르면 이 아이콘으로 생겨요.','예전 앱에 적은 기록은 거기서 <b>내보내기</b>, 새 앱에서 <b>불러와서 합치기</b>로 옮겨요. 옮기기 전에는 예전 아이콘을 지우지 마세요.']
     :['인터넷 창 탭의 작은 그림은 바로 바뀌어요.','바탕화면에 두려면 브라우저 메뉴에서 <b>앱 설치</b>를 눌러요.','이미 설치했다면 먼저 <b>내보내기</b>로 기록을 저장한 다음, 지우고 다시 설치해요.'];
-  sheet(`<div class="ic-h"><img src="${icSrc(e.v)}" alt="" width="72" height="72"><h2>${ICN.find(x=>x[0]===e.v)[1]} 아이콘으로 바꾸기</h2></div><ol class="ic-l">${st.map(x=>`<li>${x}</li>`).join('')}</ol>${ph&&!al?'':'<button class="btn big fill" data-a="mgout">내보내기</button>'}${ph&&al?'<button class="btn big gray" style="margin-top:8px" data-a="iccopy">주소 복사하기</button>':''}<button class="btn big gray" style="margin-top:8px" data-a="close">닫기</button>`)};
+  sheet(`<div class="ic-h"><img src="${icSrc(e.v)}" alt="" width="72" height="72"><h2>${[...ICN,...ICP].find(x=>x[0]===e.v)[1]} 아이콘으로 바꾸기</h2></div><ol class="ic-l">${st.map(x=>`<li>${x}</li>`).join('')}</ol>${ph&&!al?'':'<button class="btn big fill" data-a="mgout">내보내기</button>'}${ph&&al?'<button class="btn big gray" style="margin-top:8px" data-a="iccopy">주소 복사하기</button>':''}<button class="btn big gray" style="margin-top:8px" data-a="close">닫기</button>`)};
 A.iccopy=async()=>{let u=location.origin+location.pathname+'?icon='+(icNow||'0');try{await navigator.clipboard.writeText(u);let b=$('[data-a=iccopy]');if(b)b.textContent='복사했어요'}catch(e){toast(u)}};
+/* 테마와 아이콘 줄 (버전 68) : 화면 끝까지 밀리게 하고, 고른 것이 보이는 자리에서 시작해요. 밀어 둔 자리는 앱 관리에 있는 동안 기억해요 */
+let dzX={};
+function dzFit(){
+  if(U.r==='set')dzX={};if(U.r!=='v1')U.skx=0;if(U.r!=='v1'&&U.r!=='v2')return;
+  qa('#app .dzs').forEach((e,i)=>{let c=e.closest('.card'),p=parseFloat(getComputedStyle(c).paddingLeft)||0;
+    if(!p)p=Math.max(0,c.getBoundingClientRect().left);e.style.setProperty('--dzx',p+'px');
+    let on=e.querySelector('[aria-pressed=true]'),n=U.r+i+(U.skx?'e':''),x=dzX[n];
+    if(x===undefined)x=on?on.offsetLeft-e.offsetLeft-(e.clientWidth-on.offsetWidth)/2:0;
+    e.scrollLeft=x;e.addEventListener('scroll',()=>{dzX[n]=e.scrollLeft},{passive:true})})}
 /* ===== 안 쓰는 메뉴 숨기기 (버전 56) =====
    S.meta.off 에 숨긴 메뉴를 적어요. 기록은 그대로 두고, 첫 화면 · 메뉴 목록 · 오늘 · 달력 · 추가 창에서만 빼요 */
 let OFFA={ads:'jobs',forms:'shifts',plants:'habits',idea:'memo'},OFFC={event:'events',job:'jobs',ship:'shifts',todo:'todos',period:'periods',water:'habits'};
@@ -4251,8 +4966,8 @@ document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b&&!
   /* 다른 곳을 누르면 금액 칸을 접어요 */
   if(U.am&&!e.target.closest('.amq,[data-a=amtq]')){amtSave();U.am='';let q=$('.amq');if(q){let c=q.parentNode.querySelector('button.amt');if(c)c.setAttribute('aria-expanded','false');q.remove()}}});
 document.addEventListener('submit',e=>{e.preventDefault();let f=e.target;
-  if(f.id==='lf'){let m=$('#lm').value.trim(),w=$('#lp').value,er=$('#le'),b=f.querySelector('.btn.fill');if(!m||!w){er.textContent='이메일과 비밀번호를 적어 주세요';er.hidden=false;return}
-    b.disabled=true;b.textContent='연결하는 중';er.hidden=true;signIn(m,w).then(async()=>{await sync();render();toast(SX.st==='ok'?'연결했어요. 이제 어디서 적어도 같이 보여요':SAYS[SX.st])}).catch(e=>{b.disabled=false;b.textContent='로그인하고 연결하기';er.textContent=SAYS[e.kind]||'연결하지 못했어요. '+(e.message||'');er.hidden=false});return}
+  if(f.id==='lf'){let t=$('#lt').value.trim(),er=$('#le'),b=f.querySelector('.btn.fill'),n=b.textContent;if(!/^(github_pat_|gh[a-z]_)\w+$/.test(t)){er.textContent=t?'github_pat_ 로 시작하는 글자를 통째로 붙여 넣어 주세요':'열쇠를 붙여 넣어 주세요';er.hidden=false;return}
+    b.disabled=true;b.textContent='연결하는 중';er.hidden=true;signIn(t).then(()=>{$('#lt')&&($('#lt').value='');render();scrollTo(0,0);toast(SX.st==='ok'?'연결했어요. 이제 저절로 저장돼요':SAYS[SX.st]||SAYS.err)}).catch(e=>{b.disabled=false;b.textContent=n;er.textContent=SAYS[e.kind]||SAYS.err;er.hidden=false});return}
  if(f.id==='form')return submit(f);if(f.id==='qf')return addQuick(f);
   if(f.dataset.opt){let k=f.dataset.opt,i=f.querySelector('input'),l=tags(i.value);if(!l.length)return i.focus();l.forEach(v=>keepOpt(k,v));save();let y=scrollY;render();scrollTo(0,y);$('#oi-'+k).focus({preventScroll:true});return}
   if(f.id==='cf'){let n=$('#ci').value.trim();if(!n)return $('#ci').focus();if(catsA().includes(n))return toast('이미 있는 분류예요');S.meta.cats=[...catsA(),n];save();let y=scrollY;render();scrollTo(0,y);$('#ci').focus({preventScroll:true})}});
@@ -4305,7 +5020,7 @@ let EZ='cubic-bezier(.25,.8,.3,1)';
 let an=(el,kf,o)=>el&&el.animate(kf,{duration:240,easing:EZ,fill:'backwards',...o});
 let qa=(s,r=document)=>[...r.querySelectorAll(s)];
 let inView=r=>r.bottom>0&&r.top<innerHeight&&r.width>0;
-let act=null,from='',HI=()=>$('#pet .ico,#pet svg,#pet .pl');
+let act=null,from='',HI=()=>$('#pet .ico,#pet svg,#pet .pl,#pet img');
 /* 그림마다 다른 몸짓. 누른 그림이 다음 화면에서 한 번만 움직여요 */
 let rot=(l,o='50% 50%')=>l.map(d=>({transform:`rotate(${d}deg)`,transformOrigin:o}));
 let SIG={
@@ -4350,7 +5065,7 @@ function opening(){qa('.sky .w').forEach((e,n)=>an(e,[{transform:'translateY(16p
 function arrive(f){
   let sp=qa('.sayb>.pl');if(sp.length){an(sp[0],[{transform:'translateY(26px) scale(.82) rotate(-14deg)',opacity:0},{transform:'none',opacity:1}],{duration:460,easing:SP});an(sp[1],[{transform:'translate(-70px,80px) scale(.7)',opacity:0},{transform:'none',opacity:1}],{duration:620,delay:160,easing:SP})}
   let i=$('.sayb .ico');if(sp.length);else if(!i&&HI())an(HI(),H[1],{duration:520,easing:'ease-in-out',delay:120});else if(i&&i&&f===i.dataset.i)sign(i,140);else an(i,[{transform:'scale(.6)',opacity:0},{transform:'none',opacity:1}],{duration:340,easing:SP});
-  an($('.tabs [aria-current] svg:last-of-type'),[{transform:'scale(.6)'},{transform:'none'}],{duration:340,easing:SP});
+  an($('.tabs [aria-current] :is(svg:last-of-type,.big)'),[{transform:'scale(.6)'},{transform:'none'}],{duration:340,easing:SP});
   qa('.cat p i').forEach((e,k)=>an(e,[{transform:'scaleX(0)',transformOrigin:'0 50%'},{transform:'none',transformOrigin:'0 50%'}],{delay:120+k*50,duration:520}));
   qa('.card polyline').forEach(e=>{let n=e.getTotalLength();e.animate([{strokeDasharray:n,strokeDashoffset:n},{strokeDasharray:n,strokeDashoffset:0}],{duration:620,delay:120,easing:EZ,fill:'backwards'})})}
 function play(o){
@@ -4399,7 +5114,7 @@ let H=[];
  /* 생리 달력 : 누른 날이 통 튀고, 끝난 날을 누르면 시작한 날부터 차례로 이어져요 */
  let d0=A.pday;A.pday=e=>{let was=JSON.stringify(S.periods);d0(e);if(!FUN())return;let l=qa('.pcg button'),i=l.findIndex(b=>b.dataset.d===e.d),b=l[i];if(!b||e.d>now())return;if(POP())an(b.querySelector('em'),[{transform:'scale(.7)'},{transform:'scale(1.28)',offset:.5},{transform:'none'}],{duration:380,easing:'ease-out'});if(was===JSON.stringify(S.periods)||!b.matches('.z'))return;let a=i;while(a>0&&!l[a].matches('.a')&&l[a-1].matches('.on'))a--;for(let k=a;k<=i;k++)try{l[k].animate([{transform:'scaleX(0)',transformOrigin:'0 50%'},{transform:'none',transformOrigin:'0 50%'}],{duration:110,delay:(k-a)*45,easing:'ease-out',fill:'backwards',pseudoElement:'::before'})}catch(_){}};
  let c0=A.theme;A.theme=e=>{c0(e);if(POP())an(qa('.th').find(b=>b.dataset.v===e.v)?.querySelector('span'),[{transform:'scale(.7)'},{transform:'none'}],{duration:360,easing:SP})};
- document.addEventListener('click',e=>{let b=e.target.closest('[data-a=go]'),i=b&&b.querySelector('.ico');from=i?i.dataset.i:'';if(b&&b.dataset.r===U.r)from='';if(b&&b.closest('.tabs')&&b.dataset.r===U.r)setTimeout(()=>{if(POP())an($('.tabs [aria-current] svg:last-of-type'),SIG.todos[0],{duration:460,easing:'ease-in-out'})})},true);
+ document.addEventListener('click',e=>{let b=e.target.closest('[data-a=go]'),i=b&&b.querySelector('.ico');from=i?i.dataset.i:'';if(b&&b.dataset.r===U.r)from='';if(b&&b.closest('.tabs')&&b.dataset.r===U.r)setTimeout(()=>{if(POP())an($('.tabs [aria-current] :is(svg:last-of-type,.big)'),SIG.todos[0],{duration:460,easing:'ease-in-out'})})},true);
  document.addEventListener('mouseover',e=>{let b=e.target.closest('.tl');if(b&&!b.contains(e.relatedTarget)&&matchMedia('(hover:hover)').matches)sign(b)})}
 /* ----- 손가락을 따라오는 움직임 : 누르고 있는 동안만 반응하고, 떼면 제자리로 돌아와요 ----- */
 {let near=[],tilt=null,pet=null,lp=null;
@@ -4431,7 +5146,7 @@ document.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList
 /* 옆 메뉴 : 줄이 차례로 들어와요 */
 new MutationObserver(m=>{let d=$('#layer .drawer');if(!d||!POP()||!m.some(x=>[...x.addedNodes].includes(d)))return;qa('.dr',d).forEach((e,i)=>an(e,[{transform:'translateX(30px)',opacity:0},{transform:'none',opacity:1}],{delay:80+i*22,duration:320,easing:SP}))}).observe($('#layer'),{childList:true});
 /* ===== 메뉴 순서 바꾸기 : 끌어서 옮기거나, 고른 다음 앞으로·뒤로 ===== */
-let MT=()=>SK==='mint'||!!WORLD[SK];
+let MT=()=>SK==='mint'||SK==='plush'||!!WORLD[SK];
 let oicon=r=>icon(MT()?r:SK==='pop'?(ICON[r]?r:R[r].i):r==='cal'?(SK==='friends'?'events':'cal'):R[r].i,SK==='pop'||MT()?40:32);
 A.order=e=>{let l=ord(MENU).filter(r=>MT()||SK==='pop'||!['fixed','backup','set'].includes(r));if($('.drawer'))close();
  sheet(`<h2>메뉴 순서·숨기기</h2><p class="hint">그림을 끌어서 옮기세요. 하나를 누른 다음 아래 단추로 옮겨도 돼요.</p><div class="og" role="group" aria-label="메뉴 순서">${l.map(r=>`<button class="ot" data-a="opick" data-r="${r}" aria-pressed="${!!e&&r===e.v}">${oicon(r)}${R[r].n}</button>`).join('')}</div><div class="ob o3"><button class="btn gray" data-a="omove" data-v="-1">앞으로</button><button class="btn gray" data-a="omove" data-v="1">뒤로</button><button class="btn gray" data-a="ohide">숨기기</button></div>${offL().length?`<p class="hint">숨긴 메뉴예요. 누르면 다시 나와요.</p><div class="chips" style="margin-bottom:12px">${OFFM().filter(off).map(r=>`<button data-a="moff" data-r="${r}">${R[r].n}</button>`).join('')}</div>`:''}<button class="btn big fill" data-a="dim">다 했어요</button><button class="more" data-a="oreset">처음 순서로 되돌리기</button>`);osync()};
@@ -4456,14 +5171,14 @@ let ly=0;function onScroll(){let y=scrollY,f=$('.fab');if(!FUN()){f.classList.re
 addEventListener('scroll',onScroll,{passive:true});
 A.fxset=e=>{S.meta.fx=e.v==='0'?0:e.v;save();let y=scrollY;render();scrollTo(0,y)};
 {let v0=V.set;V.set=()=>{let h=v0(),i=h.indexOf('<section class="card"><h2>메뉴 관리'),c=S.meta.fx===0?'0':S.meta.fx==='calm'?'calm':'pop';return h.slice(0,i)+`<section class="card"><h2>움직임</h2><p class="hint">${still()?'기기 설정의 ‘동작 줄이기’가 켜져 있어서 지금은 쉬고 있어요.':'누르거나 바뀔 때 얼마나 움직일지 골라요.'}</p><div class="chips">${[['pop','통통하게'],['calm','차분하게'],['0','끄기']].map(([v,n])=>`<button data-a="fxset" data-v="${v}" aria-pressed="${v===c}">${n}</button>`).join('')}</div></section>`+h.slice(i)}}
-{let s,t;try{s=localStorage.getItem('haru-skin');t=localStorage.getItem({friends:'haru-theme11',cloud:'haru-theme',mint:'haru-theme27',isle:'haru-theme42',sea:'haru-theme44',room:'haru-theme45'}[skinKey(s)]||'haru-theme17')||(DFT[s]||localStorage.getItem('haru-theme'))}catch(e){}dress(s,t)}
+{let s,t;try{s=localStorage.getItem('haru-skin');t=localStorage.getItem({friends:'haru-theme11',cloud:'haru-theme',mint:'haru-theme27',isle:'haru-theme42',sea:'haru-theme44',room:'haru-theme45',plush:'haru-theme56'}[skinKey(s)]||'haru-theme17')||(DFT[s]||localStorage.getItem('haru-theme'))}catch(e){}dress(s,t)}
 history.scrollRestoration='manual';
 let tellFixed=m=>toast(`고정 내역 ${m.length}건을 가계부에 적었어요`,()=>{U.mm=now().slice(0,7);go('quicks')},'보러 가기');
 (async()=>{
   try{db=await openDB();let o=await load();if(o)S=Object.assign(blank(),o);migrate(S);mgBase();noteBack()}
   catch(e){db=null;setTimeout(()=>toast('이 브라우저에서는 기록이 저장되지 않아요'),300)}
   let old=S.trash.filter(e=>diff(e.at,now())>=30);if(old.length){sweepLog(old);S.trash=S.trash.filter(e=>!old.includes(e));save()}
-  if(db&&CL){try{AU=await kv('auth')||null}catch(e){}if(AU&&navigator.onLine!==false)await Promise.race([sync(),new Promise(r=>setTimeout(r,2500))])}
+  if(db){try{AU=await kv('auth')||null;if(AU&&!AU.gh)AU=null}catch(e){}}
   if(db&&upgrade())save();if(db&&up57())save();if(db&&up58())save();if(db&&up60())save();if(db&&tidyTodos())save();
   let made=db?runFixed():[];U.r=start();if(U.r==='cal')U.qk='events';history.replaceState({r:U.r,d:0},'');
   let sp=new URLSearchParams(location.search),got=['title','text','url'].map(k=>sp.get(k)||'').join(' ').trim();if(got)history.replaceState({r:U.r,d:0},'',location.pathname);
@@ -4475,7 +5190,7 @@ let tellFixed=m=>toast(`고정 내역 ${m.length}건을 가계부에 적었어�
   /* 색을 새로 고치면서, 민트 그대로 쓰던 기기는 한 번만 라벤더로 시작해요 */
   if(db&&!S.meta.g35){S.meta.g35=1;if(!S.meta.theme27||S.meta.theme27==='mint'){S.meta.theme27='grape'}save()}
   wear();render();if(got&&db)takeText(got);else if(made.length)tellFixed(made);else setTimeout(tip,1200);
-  setTimeout(checkNew,1500);try{if(sessionStorage.getItem('haru-new')){sessionStorage.removeItem('haru-new');toast('새 버전으로 바꿨어요')}}catch(e){}
+  plan(50);setTimeout(checkNew,1500);try{if(sessionStorage.getItem('haru-new')){sessionStorage.removeItem('haru-new');toast('새 버전으로 바꿨어요')}}catch(e){}
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
