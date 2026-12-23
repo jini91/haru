@@ -2189,6 +2189,18 @@ body .v2c.v2c{display:flex;gap:10px;max-width:none;overflow-x:auto;overscroll-be
 .v2c .vc{flex:none;width:136px}@media (min-width:700px){.v2c .vc{flex:1 0 128px;width:auto;max-width:200px}}
 .vp .q4v{position:absolute;inset:0;display:block}.q4v img{position:absolute;height:62%;width:auto;left:21%;bottom:8%;translate:-50% 0}.q4v img:nth-child(2){left:79%}.q4v img:nth-child(3){left:50%;bottom:3%;height:74%}
 .nts.q4n{grid-template-columns:repeat(2,minmax(0,1fr))}.q4n img{width:34px;height:34px;object-fit:contain;display:block;margin:0 auto 4px}
+/* 버전 76 : 아이폰 맨 위 시간 칸과 그림을 한 색으로 이어요 (폰에서만) */
+#bts{display:none}
+@media (max-width:699px){
+html.btt.btt body{background:var(--bt)}
+html.btt #app{position:relative;min-height:100dvh}html.btt #app::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bg,#fff)}
+html.btt #bts{display:block;position:fixed;left:0;right:0;top:0;height:max(4px,var(--top,0px));background:var(--bt);z-index:7;pointer-events:none}
+html.btt.btt.p .hero{background-image:linear-gradient(var(--bt) 5px,color-mix(in srgb,var(--bt) 0%,transparent)),var(--bgi);background-size:100% calc(var(--top) + 58px),auto 330px;background-position:0 0,50% 74%;background-repeat:no-repeat,repeat}
+html.btt.btt.p .t-all.hero{background-size:100% calc(var(--top) + 58px),auto 100%;background-position:0 0,50% 100%}
+html.btt #app:has(.q4r)::after,html.btt .mrp::after{content:"";position:absolute;left:0;right:0;top:0;height:58px;z-index:-1;background:linear-gradient(var(--bt) 5px,color-mix(in srgb,var(--bt) 0%,transparent));pointer-events:none}
+html.btt .mrp::after{z-index:1}
+}
+@media (min-width:600px) and (max-width:699px){html.btt.p .hero,html.btt.btt.p .t-all.hero{background-size:100% 58px,cover}}
 </style>
 <style data-skin="plush" media="not all">
 /* 털 인형 (버전 56, 테마는 62). 털 방석은 그림(p-f-색.webp)을 9칸으로 나눠 가장자리에 둘러요 */
@@ -3024,7 +3036,7 @@ function applyTheme(t){
   let v={acc:m,'main-bg':mix(m,'#ffffff',.88),'main-ink':deep(m,mix(m,'#ffffff',.88),5),grad:`linear-gradient(90deg,${m},${mix(m,'#ffffff',.25)})`,dk2:m,pb:m,blue:m,s1:s[0],s2:m,s3:mix(m,'#3a2466',.35),s4:s[2],r1:s[0],r2:s[1],r3:s[2]};
   for(let k in v)st.setProperty('--'+k,v[k]);tint();
 }
-let tint=()=>{$('meta[name=theme-color]').content=FR&&q4On()&&U.r==='all'?q4Tint():night()?'#2f2a60':U.r==='all'?palette(myTheme()).s[0]:'#ffefea'};
+let tint=()=>{$('meta[name=theme-color]').content=FR&&q4On()&&U.r==='all'?q4Tint():night()?'#2f2a60':U.r==='all'?palette(myTheme()).s[0]:'#ffefea';btGo()};
 let KZ='cal todos idea links memo events plants money jobs habits fixed periods weights cat'.split(' '),ZK={today:'todos',shifts:'jobs',jobset:'jobs',find:'memo'};
 let hl=s=>String(s).replace(/(D-\d+|\d[\d,.]*(?:만원|개|원|건|일|번)(?!\s*\())/g,'<u>$1</u>');
 /* 벽 달력에 오늘 날짜를 얹어요 */
@@ -3509,7 +3521,7 @@ function render(){
   nav.classList.toggle('pk',!!U.pick);side();
   nav.innerHTML=U.pick?`<div class="pbar"><button class="btn gray" data-a="pickall">전체 선택</button><button class="btn kill" data-a="pickdel" ${U.pick.size?'':'disabled'}>${U.pick.size?U.pick.size+'개 ':''}삭제</button></div>`:`<div>${t.map(k=>`<button data-a="go" data-r="${k}" ${on===k?'aria-current="page"':''}>${K.fi?K.fi(k):ic(R[k].p)}${R[k].t||R[k].n}</button>`).join('')}</div>`;
   $('.fab').style.display=U.pick||['set','v1','v2','v3','v4','backup','trash','find','jobset','money','fixed','habits','weights','jobs','shifts','works','places','sync','wx','talk'].includes(U.r)||(U.r==='todo'&&U.todo==='jobs')?'none':'';
-  if(U.r==='all'||U.r==='wx'){wxDraw();wxGet()}offTidy();pane();dzFit();if(K.after)K.after();
+  if(U.r==='all'||U.r==='wx'){wxDraw();wxGet()}offTidy();pane();dzFit();if(K.after)K.after();btGo();
   showSync();$('#mini').innerHTML=`<div>${t.includes(U.r)?'<i></i>':`<button class="back" data-a="back" aria-label="뒤로">${PREV}</button>`}<b>${U.r==='today'?md(now()):U.r==='cal'?+U.ym.slice(5)+'월':R[U.r].n}</b>${burger()}</div>`;
 }
 /* ===== 외주 : 고르고 누르기만 하는 관리 ===== */
@@ -5196,6 +5208,29 @@ V.v4=()=>{let on=q4On(),b=on?q4B():'',nt=S.meta.nt||'';
   return hero('버전 4',on?'오늘은 어디로 놀러 갈까요?':'배경을 누르면 바뀌어요','joy','set')+`<section class="card"><h2>배경</h2><p class="hint">첫 화면에서 인형 친구들이 놀 곳이에요.</p><div class="dzs tms q4t">${Object.entries(PLT).map(([k,v])=>`<button class="dz" data-a="q4bg" data-v="${k}" aria-pressed="${k===b}"><img class="bg" src="${v.p}" alt=""><b>${v.n}</b></button>`).join('')}</div></section>
   <section class="card"><h2>첫 화면 모습</h2><p class="hint">첫 화면의 동그란 단추로도 바꿔요.</p><div class="nts q4n">${[['menu','메뉴 친구들과','눌러서 바로 가요','p-i-all.webp'],['big','인형만 크게','셋이 크게 보여요','p-face.webp']].map(([v,n,s,p])=>`<button data-a="q4m" data-v="${v}" aria-pressed="${on&&(v==='big')===q4Big()}"><img src="${p}" alt="">${n}<small>${s}</small></button>`).join('')}</div></section>
   ${ntCard(nt)}${icRow(ICP)}`};
+/* ===== 아이폰 맨 위 시간 칸 색 (버전 76) =====
+   버전 2, 3, 4 를 폰에서 볼 때 시간과 배터리가 나오는 칸을 화면 맨 위 그림과 같은 색으로 맞춰요.
+   아이폰은 버전에 따라 theme-color, 바탕색, 맨 위에 붙은 띠 가운데 하나를 보고 칠해서 셋 다 같은 색으로 둬요 (--bt).
+   그림 맨 위는 같은 색에서 스르르 시작해서 경계가 안 보여요. BTR 은 방 그림을 메뉴마다 가까이 본 자리의 맨 위 색이에요 */
+let BTK='cal todos idea links memo events plants money jobs habits fixed periods weights cat'.split(' '),BTR={pinkd:'ffe8e1fffaf0fbccaee6ca94eeb8b3f9c4bdfed5cdecab96ecd3ebdaa4b8f6ae82eebcb3edab81ffdce0',pinkn:'957690ad8ba0b2847c96766ca67476a47c91a27687785a6199729f764d75855750716479835a528d6692',skyd:'fafffffffffff2cfb6dad199dbc0ceedd2d8dcf1fcd4d0d4ebe3f2c8b8cdedb48cb6c9d6e1b390faecff',skyn:'8385b29e94b3ae857e8c7d709b78899481a08280a5706f89867ea37659837f5a576969907d5d5c736aab',mintd:'edffe9fffff6f2d0aed9d294d9c0b8edd5c0d4eccee1b680f5e4c1cea6b1e2a576afcdabd59e70faf3d6',mintn:'7b83959e95a5ad857b8c7e6b99777a9582957b8389775f51907d80694e737a5249686973775345726a8c',lavd:'fdedfffffbfff9ccb6dfcb9ae2b9cef1c6d7e9cdfbe5b4b6f9d6eedfadb9edb19dc6b2d4dfaea4fbcdfe',lavn:'8677ada48cb3b0837e8e77719e75899a7d9f896ea4785e7595769f7b56757f59656b628f7d5a677a63a7',lemond:'ffffcfffffe1fbcfa9e7d18eefc1a9f8d5b8ffeba1ecb078fee1b5e1ada5f6b07aefcd84ecae71fff1af',lemonn:'978284ae9599b3857a977e69a67972a4828ca3816b785c4ca07b797a536e84584c72695a835b46906b71'};
+let BTP={plush:['#90d0fa','#a7dbfc'],snow:['#aad1f8','#bcdbf9'],fall:['#ffd9af','#ffe2bc'],lav:['#cbb8f5','#dac6ef'],room:['#d1d8bb','#dbe1b9']};
+let BTM=matchMedia('(max-width:699px)'),btMul=(a,b)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*parseInt(b.slice(i,i+2),16)/255).toString(16).padStart(2,'0')).join('');
+let btOn=()=>(SK==='plush'||SK==='fur')&&BTM.matches;
+/* 지금 화면의 맨 위 색. 내려서 머리줄이 하얘지면 그 색으로 */
+function btCol(){
+  let all=U.r==='all',sc=document.body.classList.contains('sc');
+  if(U.r==='talk'){let w=$('.tkw');if(w)return SK==='plush'?'#fff6df':mix(getComputedStyle(document.documentElement).getPropertyValue('--main-bg').trim()||'#ffe4ee','#ffffff',.45)}
+  if(SK==='plush')return sc?'#fffefa':(BTP[themeKey(myTheme())]||BTP.plush)[all?0:1];
+  let n=frNight();if(all&&q4On()){let c=BTP[q4B()][0];return n?btMul(c,'#7472b6'):c}
+  if(all)return n?'#2f2a60':palette(myTheme()).s[0];if(sc)return '#ffffff';
+  let i=$('.mrp i'),r=U.r==='todo'?U.todo:U.r==='rec'?U.rec:U.r,k=({today:'todos',shifts:'jobs',jobset:'jobs',find:'memo'})[r]||(BTK.includes(r)?r:'cat');
+  return i?'#'+BTR[frMood(themeKey(myTheme()))+(n?'n':'d')].substr(BTK.indexOf(k)*6,6):'#ffffff'}
+function btGo(){
+  let h=document.documentElement,on=btOn();h.classList.toggle('btt',on);if(!on||!db&&!S)return;let c=btCol();h.style.setProperty('--bt',c);if(U.r==='all'&&SK==='fur'&&q4On())h.style.setProperty('--q4t',c);
+  let m=$('meta[name=theme-color]');if(m.content!==c)m.content=c}
+document.body.insertAdjacentHTML('beforeend','<i id="bts" aria-hidden="true"></i>');
+{let was=null;addEventListener('scroll',()=>{let s=document.body.classList.contains('sc');if(s!==was){was=s;if(btOn())btGo()}},{passive:true})}
+BTM.addEventListener('change',()=>{if(S){if(!btOn())applyTheme(myTheme());btGo()}});
 function pane(){
   if(!pcOn())return;let b=$('#app .pcb');if(!b||U.r==='all')return;let r=U.r==='todo'?U.todo:U.r==='rec'?U.rec:U.r==='memo'?U.nt:U.r,sg=b.querySelector(':scope>.seg'),mk=(c,t='div')=>{let e=document.createElement(t);e.className=c;return e};
   if(sg)$('.pcm').append(sg);
