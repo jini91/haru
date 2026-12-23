@@ -1430,7 +1430,11 @@ main{overflow:clip;min-height:100dvh}
 .mrp{background:var(--r1)}
 .mlamp{position:absolute;left:12px;bottom:3%;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px -2px rgba(90,40,80,.32);z-index:4;transition:scale .3s cubic-bezier(.3,1.8,.5,1)}.mlamp:active{scale:.86}.mlamp svg{width:28px;height:28px}.mrnt .mlamp{background:#4b4392}
 .tl .ico{scale:1.28}
-.tabs .big{width:35px;height:35px;object-fit:contain;margin:-2px 0 -1px;transition:scale .3s cubic-bezier(.3,1.8,.5,1)}.tabs button:active .big{scale:.86}.tabs [aria-current] .big{scale:1.1}.moa .big{display:block;width:30px;height:30px;object-fit:contain;margin:0 auto}</style>
+.tabs .big{width:35px;height:35px;object-fit:contain;margin:-2px 0 -1px;transition:scale .3s cubic-bezier(.3,1.8,.5,1)}.tabs button:active .big{scale:.86}.tabs [aria-current] .big{scale:1.1}/* 버전 71 : 탭 바 여백과 글씨 */
+.tabs button{height:62px;gap:3px;padding:0;font-size:9.5px;font-weight:500!important;color:#a097ad;letter-spacing:-.01em}.tabs button[aria-current=page]{color:color-mix(in srgb,var(--dk2) 78%,#fff)!important;font-weight:600!important}
+body .tabs button .big{width:27px;height:27px;margin:0}body .tabs [aria-current] .big{scale:1}
+.fun .tabs button[aria-current=page]::before{background:color-mix(in srgb,var(--main-bg) 72%,#fff);left:4px;top:3px;width:calc(100% - 8px);height:calc(100% - 6px);border-radius:22px}
+.moa .big{display:block;width:30px;height:30px;object-fit:contain;margin:0 auto}</style>
 <style data-skin="plush" media="not all">
 /* v32 : 모든 디자인에서 함께 쓰는 반응 */
 .pop .tl,.pop .crc button{transition:translate .36s cubic-bezier(.3,1.7,.5,1)}
@@ -2047,6 +2051,31 @@ body .ics .dz{width:47px}body .ics .dz b{font-size:10px;letter-spacing:-.07em;ma
 body .v2c{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:640px}body .vp{height:clamp(92px,26vw,132px)}.vc em{position:absolute;left:8px;top:8px;box-shadow:0 2px 6px rgba(60,40,70,.22)}.vc b{padding:9px 11px 0}.vc small{padding:0 11px}.vp img.rm{object-fit:contain;padding:5px 3px 0}
 body .dz img.rm{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:14px;margin:0 0 7px;padding:4px}body .dz[aria-pressed=true] img.rm{box-shadow:0 0 0 2px var(--card,#fff),0 0 0 4px var(--acc,var(--main))}body .dzs.rms .dz{width:92px}body .dzs.rms .dz b{font-size:12px}.rms .th{flex:none;width:64px;padding-top:24px}
 .nts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;max-width:420px}.nts button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 4px 10px;border-radius:16px;background:var(--fill);color:var(--ink);font-size:14px;font-weight:700}.nts small{font-size:11.5px;font-weight:400;color:var(--sub);letter-spacing:-.03em}.nts svg{width:26px;height:26px}.nts button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--acc,var(--dk2,var(--main)));background:var(--card,#fff)}
+/* 버전 71 : 달력. 오늘은 날짜 동그라미만 색칠, 고른 날은 동그라미 테두리만 (칸 배경은 칠하지 않아요) */
+body .day.sel,body .day.sel:hover{background:none!important}body .day.sel:not(.today) em{box-shadow:inset 0 0 0 1.5px var(--k1);opacity:1}
+body .k-gr .sel{background:none}body .k-gr .sel:not(.td) em{width:24px;margin:0 auto;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--k1)}
+body .pcg .td:not(.on) em{background:var(--k1);color:#fff;box-shadow:none}
+@media (hover:none){body .day:hover{background:none!important}}
+/* 일정, 할 일 달력 */
+body .k-gr button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}.k-cal.evc .k-gr{row-gap:2px}.k-cal.evc .k-gr button{height:calc(33px + var(--n)*17px);padding-left:0;padding-right:0}.k-gr .k-ev{overflow:hidden;white-space:nowrap}.evc .k-gr .k-ev{margin:1px 1px;padding:0 3px;text-align:left;font-size:10.5px;text-overflow:clip}.evc .k-ev.gh{background:none!important;box-shadow:inset 0 0 0 1px currentColor;opacity:.7}
+@media (min-width:960px){.k-cal.evc .k-gr button{height:calc(46px + var(--n)*23px)}.evc .k-gr .k-ev{margin:2px 4px;padding:1px 7px;font-size:12px;line-height:18px}.evc .k-gr button:hover{background:var(--fill)}.evc .k-gr button.sel:hover{background:none}}
+.tool .k-v2{margin-left:2px}.row>.dd{flex:none;margin:0 2px 0 6px;font-style:normal}i.nb0{flex:none;width:34px}.gh .dd{margin-left:7px;font-style:normal}
+/* 목록에서 고르기 (공고문의 요청자, 재단, 진행 항목, 특이사항) */
+button.slk{display:flex;align-items:center;gap:8px;white-space:normal}.slk span{flex:1;min-width:0;line-height:1.45;overflow-wrap:anywhere}.slk svg{flex:none;width:17px;height:17px;transform:rotate(90deg);opacity:.45}.slk:not(.no) span{font-weight:600}
+.slb{position:fixed;inset:0;z-index:14;background:rgba(25,28,36,.34);touch-action:none;animation:fade .15s}
+.slp{--kb:0px;position:fixed;z-index:15;left:0;right:0;bottom:var(--kb);margin:auto;max-width:560px;height:min(76dvh,calc(100dvh - var(--kb) - 54px));display:flex;flex-direction:column;background:var(--card,#fff);color:var(--ink);border-radius:26px 26px 0 0;box-shadow:0 -10px 34px rgba(30,30,60,.2);animation:up .26s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.slh{flex:none;display:flex;align-items:center;gap:6px;padding:14px 12px 8px 20px}.slh b{flex:1;font-size:17px;font-weight:700}.slh button{min-height:40px;padding:0 13px;border-radius:14px;font-size:14px;color:var(--sub)}.slh .ok{background:var(--k1);color:#fff;font-weight:700}
+.slq{flex:none;margin:0 20px 4px;display:flex;align-items:center;border-radius:15px;background:var(--fill)}.slq>svg{flex:none;width:18px;height:18px;margin-left:14px;color:var(--sub)}.slq input{flex:1;min-width:0;height:46px;padding:0 10px;border:0;background:none!important;box-shadow:none!important;outline:0;font-size:16px!important;-webkit-appearance:none}.slq:focus-within{box-shadow:inset 0 0 0 1.5px var(--k1)}.slq button{width:42px;height:46px;display:grid;place-items:center;color:var(--sub)}.slq button[hidden]{display:none}.slq button svg{width:14px;height:14px}
+.sln{flex:none;margin:5px 22px 2px;font-size:12.5px;line-height:1.5;color:var(--sub);min-height:19px}
+.sll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 12px calc(var(--bot,0px) + 20px)}
+.slr{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:8px 10px;border-radius:13px;text-align:left;font-size:15px;line-height:1.4;color:var(--ink)}.slr>span{flex:1;min-width:0;overflow-wrap:anywhere}.slr mark{background:none;color:var(--k1);font-weight:700}
+.slr>i{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line,#ddd);display:grid;place-items:center;color:#fff}.slr>i svg{width:14px;height:14px;opacity:0}.multi .slr>i{border-radius:7px}
+.slr[aria-pressed=true]{font-weight:700}.slr[aria-pressed=true]>i{background:var(--k1);box-shadow:none}.slr[aria-pressed=true]>i svg{opacity:1}
+.slr.nw{background:var(--main-bg);color:var(--main-ink);font-weight:700;margin-bottom:4px}.slr.nw>i{box-shadow:none;background:var(--k1)}.slr.nw>i svg{opacity:1}
+.slr button{min-height:36px;padding:0 12px;border-radius:12px;background:var(--fill);color:var(--red);font-size:13px}
+.sle{padding:34px 16px;text-align:center;font-size:14px;line-height:1.6;color:var(--sub)}
+@media (hover:hover){button.slr:hover{background:var(--fill)}}
+@media (min-width:960px){.slp{left:268px;top:0;bottom:0;max-width:440px;height:min(640px,calc(100dvh - 80px));border-radius:26px;animation:pop .2s ease-out}}
 body .dz img.bg,body .dz img.dl{display:block;width:100%;aspect-ratio:120/84;object-fit:cover;border-radius:9px;margin:0 0 7px;background:var(--fill)}body .dz img.dl{object-fit:contain;padding:4px 0}
 body .dz[aria-pressed=true] img.bg,body .dz[aria-pressed=true] img.dl{box-shadow:0 0 0 2px var(--card,#fff),0 0 0 4px var(--acc,var(--main))}
 .sked .dz[aria-pressed=false]{opacity:.38}.sked .dz[aria-pressed=false] b{text-decoration:line-through}body .sked .dz[aria-pressed=true] svg{box-shadow:none}
@@ -2340,7 +2369,7 @@ let ordG=g=>ordGA(g).map(([a,l])=>[a,l.filter(r=>!off(r))]).filter(x=>x[1].lengt
 let mid=()=>[...new Set((Array.isArray(S.meta.tabs)?S.meta.tabs:['cal','todo','rec']).map(r=>r==='idea'?'memo':r))].filter(r=>PINS.includes(r)&&!off(r)).slice(0,4);
 let tabsNow=()=>['all','today',...mid()];
 let start=()=>['all','today','cal'].includes(S.meta.start)&&!off(S.meta.start)?S.meta.start:'all';
-let U={r:'all',todo:'todos',rec:'memo',ym:now().slice(0,7),mm:now().slice(0,7),hm:now().slice(0,7),wm:now().slice(0,7),jm:now().slice(0,7),pm:now().slice(0,7),ps:'',job:'do',sel:now(),hide:{},f:{},pick:null,q:'',qk:'todos',qv:'',done:false};
+let U={evv:'list',evm:now().slice(0,7),evs:now(),tdv:'list',tdm:now().slice(0,7),tds:now(),r:'all',todo:'todos',rec:'memo',ym:now().slice(0,7),mm:now().slice(0,7),hm:now().slice(0,7),wm:now().slice(0,7),jm:now().slice(0,7),pm:now().slice(0,7),ps:'',job:'do',sel:now(),hide:{},f:{},pick:null,q:'',qk:'todos',qv:'',done:false};
 let show=k=>!off(k)&&!(S.meta.hide&&S.meta.hide[k]);
 let catX=()=>Array.isArray(S.meta.catx)?S.meta.catx:[],cats=()=>{let l=catsA().filter(c=>!catX().includes(c));return l.length?l:catsA()},catsA=()=>Array.isArray(S.meta.cats)&&S.meta.cats.length?S.meta.cats:['식품','월세','공과금','생활','교통','쇼핑','통신','보험','의료','경조사','월급','부업','기타'];
 let find=(k,id)=>S[k].find(x=>x.id===id);
@@ -3144,7 +3173,7 @@ let mhead=(ym,k)=>`<div class="mhead"><h2>${+ym.slice(0,4)===new Date().getFullY
 let tool=(r,o,n)=>`<div class="tool"><div class="chips">${o.map(([v,t,c])=>`<button data-a="flt" data-k="${r}" data-v="${v}" aria-pressed="${flt(r,o[0][0])===v}">${t}${c?' '+c:''}</button>`).join('')}</div>${n||U.pick?`<button class="txt" data-a="pickon">${U.pick?'취소':'선택'}</button>`:''}</div>`;
 let flt=(r,d)=>U.f[r]||d;
 let em=(late,t)=>`<em style="font-style:normal" class="${late?'late':''}">${t}</em>`;
-let todoRow=x=>{let late=x.date&&x.date<now()&&!x.done;return row('todos',x,mdot([...(x.done?doneSub(x):[x.date?em(late,when(x.date)):'',tm(x.time),REP[x.repeat]]),esc((x.memo||'').split('\n')[0])]),check('todo',x.id,x.done,x.title),bell('todos',x),x.done?'done':'')};
+let todoRow=x=>{let late=x.date&&x.date<now()&&!x.done;return row('todos',x,mdot([...(x.done?doneSub(x):[x.date?em(late,when(x.date))+(diff(now(),x.date)>1?` · D-${diff(now(),x.date)}`:''):'',tm(x.time),REP[x.repeat]]),esc((x.memo||'').split('\n')[0])]),check('todo',x.id,x.done,x.title),bell('todos',x),x.done?'done':'')};
 let habitRow=x=>{let ds='',t=now();for(let i=6;i>=0;i--){let d=plus(t,-i),on=habitDone(x,d);ds+=`<i class="${on||x.id==='water'||habitOn(x,d)?'':'off'}${on&&!i&&justNow===x.id+t?'pop':''}">${on?K.stamp:W[D(d).getDay()]}</i>`}let n=streak(x),wt=x.id==='water'&&dueW()&&!habitDone(x,t);return sw('habits',x.id,`<div class="row">${check('habit',x.id,habitDone(x,t),x.title,t)}<button class="tx" data-a="edit" data-k="habits" data-id="${esc(x.id)}"><b>${esc(x.title)}</b><span class="stamps" role="img" aria-label="최근 7일 중 ${[0,1,2,3,4,5,6].filter(i=>habitDone(x,plus(t,-i))).length}일 완료">${ds}</span></button>${n||wt?`<span class="tag" style="${K.tag}">${wt?'줄 차례':n+'일째'}</span>`:''}</div>`)};
 let justNow='';
 let byTodo=(a,b)=>((a.date||'9')+(a.time||'99')<(b.date||'9')+(b.time||'99')?-1:1);
@@ -3225,7 +3254,7 @@ V.cal=()=>{
   h+=L.length?list(L.map(b=>{
     if(b.k==='todos'&&b.g&&!b.id)return `<div class="row">${bar('todo')}<span class="tx"><b>${esc(b.t)}</b><span class="s">반복 예정</span></span></div>`;
     if(b.k==='todos')return todoRow(find('todos',b.id)); if(b.k==='jobs')return '';if(b.k==='shifts')return shRow(find('shifts',b.id));
-    if(b.k==='events'){let x=find('events',b.id);return row('events',x,mdot([tm(x.time)||'하루 종일',REP[x.repeat]]),bar('event'),bell('events',x))}
+    if(b.k==='events'){let x=find('events',b.id);return row('events',x,mdot([tm(x.time)||'하루 종일',REP[x.repeat]]),bar('event'),(b.s>now()?ddC(b.s):'')+bell('events',x))}
     if(b.g)return `<div class="row">${bar('period')}<span class="tx"><b>생리 예상</b><span class="s">지난 기록으로 계산한 날짜예요</span></span></div>`;
     return row('periods',{id:b.id,title:'생리'},'',bar('period'));
   }).join('')):'';
@@ -3233,8 +3262,8 @@ V.cal=()=>{
 };
 let todoGroups=o=>{let t=now();return [['지난 할 일',o.filter(x=>x.date&&x.date<t)],['오늘',o.filter(x=>x.date===t)],['앞으로',o.filter(x=>x.date>t)],['날짜 없음',o.filter(x=>!x.date)]].map(([n,l])=>l.length?card(n,l.length+'개',l.map(todoRow).join('')):'').join('')};
 V.todo=()=>{
-  let r=U.todo,h=hero('할 일',...SAY[r]())+seg('todo',[['todos','할 일'],['jobs','공고문'],['habits','습관']])+(r==='jobs'?'<div style="height:12px"></div>'+jobAdd():quick(r));
-  if(r==='todos'){let o=S.todos.filter(x=>!x.done).sort(byTodo);h+=lateBar();h+=(o.length?todoGroups(o):none(r,S.todos.length?'남은 할 일이 없어요':''))}
+  let r=U.todo,h=hero('할 일',...SAY[r]())+seg('todo',[['todos','할 일'],['jobs','공고문'],['habits','습관']])+(r==='jobs'?'<div style="height:12px"></div>'+jobAdd():r==='todos'&&U.tdv==='cal'?calOf('todos'):quick(r));
+  if(r==='todos'&&U.tdv!=='cal'){let o=S.todos.filter(x=>!x.done).sort(byTodo);h+=lateBar();if(o.length)h+=`<div class="k-hd tdh"><b class="k-ym">남은 할 일 ${o.length}개</b><i></i>${VIEW('tdv')}</div>`;h+=(o.length?todoGroups(o):none(r,S.todos.length?'남은 할 일이 없어요':''))}
   if(r==='jobs'){let o=unpaid();h+=o.length?o.map(jobCard).join(''):none(r)}
   if(r==='habits')h+=S.habits.length?card('도장판','최근 7일',S.habits.map(habitRow).join('')):none(r);
   return h+more(r==='jobs'?'ads':r,{todos:'할 일만 따로 관리하기',jobs:'공고문만 따로 관리하기',habits:'습관만 따로 관리하기'}[r]);
@@ -3249,15 +3278,17 @@ V.rec=()=>{
 let dt=(d,on)=>`<span class="dt ${on?'on':''}"><b>${D(d).getDate()}</b>${W[D(d).getDay()]}</span>`;
 V.events=()=>{
   let c=coming(),p=S.events.filter(x=>!x.repeat&&(x.end||x.date)<now()).sort((a,b)=>a.date<b.date?1:-1),o=[['up','다가오는',c.length],['rep','반복',S.events.filter(x=>x.repeat).length],['old','지난 일정',p.length]],f=flt('events','up');
-  let l=f==='up'?c:f==='rep'?c.filter(x=>x.x.repeat):p.map(x=>({x,d:x.date})),h=head('events')+quick('events')+tool('events',o,l.length),g='',b='';
+  if(U.evv==='cal')return head('events')+calOf('events');
+  let l=f==='up'?c:f==='rep'?c.filter(x=>x.x.repeat):p.map(x=>({x,d:x.date})),h=head('events')+quick('events')+toolV('events',tool('events',o,l.length)),g='',b='';
   if(!l.length)return h+none('events',f==='up'?'':'여기에 해당하는 일정이 없어요');
   l.forEach(({x,d})=>{let ym=d.slice(0,7);if(ym!==g){if(b)h+=list(b);b='';g=ym;h+=`<h2 class="gh">${ym.slice(0,4)===now().slice(0,4)?'':ym.slice(0,4)+'년 '}${+ym.slice(5)}월</h2>`}
-    b+=row('events',x,mdot([f==='old'?'':when(d)===md(d)?'':when(d),tm(x.time)||'하루 종일',x.end&&x.end>x.date?`${diff(x.date,x.end)+1}일 동안`:'',REP[x.repeat]]),dt(d,d===now()),f==='old'?'':bell('events',x))});
+    b+=row('events',x,mdot([tm(x.time)||'하루 종일',x.end&&x.end>x.date?`${diff(x.date,x.end)+1}일 동안`:'',REP[x.repeat]]),dt(d,d===now()),f==='old'?'':ddC(d)+(bell('events',x)||'<i class="nb0"></i>'))});
   return h+list(b);
 };
 V.todos=()=>{
   let t=now(),o=S.todos.filter(x=>!x.done).sort(byTodo),d=S.todos.filter(x=>x.done).sort((a,b)=>(a.doneAt||'')<(b.doneAt||'')?1:-1),F={all:o,today:o.filter(x=>x.date&&x.date<=t),next:o.filter(x=>x.date>t),no:o.filter(x=>!x.date),done:d},f=flt('todos','all'),l=F[f];
-  let h=head('todos')+quick('todos',f==='today'?t:'')+(f==='all'||f==='today'?lateBar():'')+tool('todos',[['all','전체',o.length],['today','오늘까지',F.today.length],['next','예정',F.next.length],['done','완료',d.length]],l.length);
+  if(U.tdv==='cal')return head('todos')+calOf('todos');
+  let h=head('todos')+quick('todos',f==='today'?t:'')+(f==='all'||f==='today'?lateBar():'')+toolV('todos',tool('todos',[['all','전체',o.length],['today','오늘까지',F.today.length],['next','예정',F.next.length],['done','완료',d.length]],l.length));
   if(!l.length)return h+none('todos',f==='all'?(d.length?'남은 할 일이 없어요':''):'여기에 해당하는 할 일이 없어요');
   return h+(f==='done'?list(l.slice(0,200).map(todoRow).join(''))+'<button class="more" style="color:var(--red)" data-a="sweep">완료한 할 일 모두 지우기</button>':todoGroups(l));
 };
@@ -3373,7 +3404,7 @@ let tags=s=>String(s||'').split(/\s*,\s*|\n+/).filter(Boolean);
 let byEnd=(a,b)=>a.end<b.end?-1:a.end>b.end?1:a.at-b.at;
 let unpaid=()=>S.jobs.filter(x=>!x.paid).sort(byEnd);
 /* 고를 수 있는 목록 : 한 번 적은 말은 저절로 들어가고, 자주 쓴 순서로 나와요 */
-let optOf=(k,x)=>k==='memo'?tags(x.memo).filter(v=>v.length<=20):x[k]?[x[k]]:[];
+let optOf=(k,x)=>k==='memo'?tags(x.memo).filter(v=>v.length<=20):k==='title'?tags(x.title):x[k]?[x[k]]:[];
 /* 띄어쓰기만 다른 이름은 같은 것으로 봐요 (희망재단 = 희망 재단) */
 let nk=v=>String(v||'').replace(/\s/g,'').toLowerCase();
 function opts(k){
@@ -3394,7 +3425,7 @@ function fits(q,o){
   let t=jamo(o),j=jamo(q);if(t.includes(j))return true;
   let l=JONG[j.charCodeAt(j.length-1)-0x11A8],i=l?CHO.indexOf(l):-1;return i>=0&&t.includes(j.slice(0,-1)+String.fromCharCode(0x1100+i))}
 /* ----- 입력창 ----- */
-let JF={memo:[]};
+let JF={client:[],org:[],title:[],memo:[]};
 function optChips(k,val){
   let a=opts(k),v=val.trim(),m=k==='memo',hit=a.find(o=>nk(o)===nk(v)),on=m?JF.memo:[hit],q=!m&&hit?'':v;
   let l=q?a.filter(o=>fits(q,o)).sort((x,y)=>nk(y).startsWith(nk(q))-nk(x).startsWith(nk(q))):m?[...JF.memo.filter(o=>!a.includes(o)),...a]:a;
@@ -3411,23 +3442,23 @@ let DAYS=[[0,'오늘'],[1,'내일'],[2,'모레']];
 let dayPick=d=>`${DAYS.map(([n,l])=>`<button type="button" data-a="jday" data-v="${plus(now(),n)}" aria-pressed="${plus(now(),n)===d}">${l}</button>`).join('')}<button type="button" class="dl2" data-a="dp" data-n="jend" data-on="${!DAYS.some(([n])=>plus(now(),n)===d)}" aria-haspopup="dialog" aria-label="작업일자 직접 고르기, ${md(d)}">${SVG(R.cal.p,17)}${md(d)}</button><input type="hidden" id="jend" value="${d}">`;
 function jobForm(x,pre){
   let nw=!x,v={client:'',org:'',title:'',memo:'',end:U.r==='cal'?U.sel:plus(now(),1),status:'대기',paid:'',...pre,...x},amt=v.amount===undefined||v.amount===''&&nw?fee():+v.amount||0;
-  JF={memo:tags(v.memo)};
+  JF={client:v.client?[v.client]:[],org:v.org?[v.org]:[],title:tags(v.title),memo:tags(v.memo)};
   sheet(`<h2>${icon('jobs',36)}${nw?'새 공고문 작업':'공고문 작업 수정'}</h2><form id="form" novalidate>
-  ${combo('client',v.client||'','요청자를 고르거나 적으세요')}${combo('org',v.org||'','재단을 고르거나 적으세요')}${combo('title',v.title||'','무엇을 하나요?')}
+  ${pkField('client')}${pkField('org')}${pkField('title')}
   <div class="cb"><span class="lb">작업일자</span><div class="co wr" id="jd">${dayPick(v.end)}</div></div>
   <div class="cb"><label for="jam">금액</label><div class="am"><button type="button" data-a="amt" data-v="-10000" aria-label="만원 빼기">−1만</button><input id="jam" inputmode="numeric" data-money value="${amt.toLocaleString('ko-KR')}" autocomplete="off"><button type="button" data-a="amt" data-v="10000" aria-label="만원 더하기">+1만</button><button type="button" data-a="amt" data-v="50000" aria-label="5만원 더하기">+5만</button></div></div>
-  ${combo('memo','','고르거나 적으세요. 여러 개도 돼요')}
+  ${pkField('memo')}
   <label class="f"><span>비고</span><textarea name="note" placeholder="자유롭게 적어 두세요">${esc(v.note||'')}</textarea></label>
   <div class="cb" role="group" aria-label="진행 상태"><span class="lb">진행 상태</span><div class="opts">${STEP.map(s=>`<label><input type="radio" name="status" value="${s}" ${(v.status||'대기')===s?'checked':''}><span>${s}</span></label>`).join('')}</div></div>
   ${v.paid?`${dateF('paid','입금된 날',v.paid,1)}`:''}
   <p class="err" id="err" role="alert" hidden></p><div class="acts stick"><button type="button" class="btn gray" data-a="close">취소</button><button class="btn fill">저장</button></div></form>${nw?'':'<button class="btn big red" style="margin-top:4px" data-a="del">삭제</button>'}`);
   cur={k:'jobs',id:nw?null:x.id};}
 function submitJob(fm){
-  let id=cur.id&&find('jobs',cur.id)?cur.id:null,g=k=>{let v=$('#cb-'+k).value.trim();return v&&canon(k,v)},m=g('memo'),mm=m&&!JF.memo.includes(m)?[...JF.memo,m]:JF.memo,fd=new FormData(fm),end=$('#jend').value||plus(now(),1);
-  let v={client:g('client'),org:g('org'),title:g('title'),memo:mm.join(', '),note:String(fd.get('note')||'').trim(),amount:$('#jam').value.replace(/[^\d]/g,'')||'0',end,status:fd.get('status')||'대기'};
+  let id=cur.id&&find('jobs',cur.id)?cur.id:null,g=k=>JF[k].join(', '),fd=new FormData(fm),end=$('#jend').value||plus(now(),1);
+  let v={client:g('client'),org:g('org'),title:g('title'),memo:g('memo'),note:String(fd.get('note')||'').trim(),amount:$('#jam').value.replace(/[^\d]/g,'')||'0',end,status:fd.get('status')||'대기'};
   if(!v.client&&!v.org&&!v.title){let e=$('#err');e.textContent='요청자, 재단, 진행 항목 중 하나는 골라 주세요';e.hidden=false;return}
   if(id&&fd.has('paid'))v.paid=fd.get('paid');
-  ['client','org','title'].forEach(k=>v[k]&&keepOpt(k,v[k]));mm.forEach(t=>keepOpt('memo',t));
+  ['client','org','title','memo'].forEach(k=>JF[k].forEach(t=>keepOpt(k,t)));
   if(!id){close();return addJob(v)}
   let x=find('jobs',id),mv=x.end!==end,y=scrollY;v.date=x.date&&x.date<x.end&&x.end===end?x.date:end;Object.assign(x,v);save();close();render();if(mv){scrollTo(0,y);follow(id)}toast('수정했어요')}
 function addJob(v){
@@ -3840,11 +3871,11 @@ function dpTab(e){let l=[...document.querySelectorAll('.dpc button:enabled')],i=
 /* ===== 시트 ===== */
 let cur=null,dirty=false,tt;
 function sheet(html){clearTimeout(tt);$('#toast').innerHTML='';$('#layer').innerHTML=`<div class="dim" data-a="dim"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab" aria-hidden="true"></div>${html}</div>`;oneRow();document.body.classList.add('lock');dirty=false;form0=formNow()}
-function close(){KB=null;dpClose();askClose();$('#layer').innerHTML='';$('#layer').className='';$('#toast').innerHTML='';document.body.classList.remove('lock');cur=null;dirty=false;if(needDraw)setTimeout(()=>{if(needDraw)redraw()},0)}
+function close(){KB=null;dpClose();if(PK){PK=null;let w=$('#pk');if(w)w.remove()}askClose();$('#layer').innerHTML='';$('#layer').className='';$('#toast').innerHTML='';document.body.classList.remove('lock');cur=null;dirty=false;if(needDraw)setTimeout(()=>{if(needDraw)redraw()},0)}
 let modal=()=>$('.sheet,.drawer');
 let fold=()=>{let d=$('.drawer');if(!d||still())return close();$('#layer').classList.add('out');d.style.transform='';setTimeout(()=>{if(d.isConnected)close()},200)};
 /* 처음 열었을 때와 달라진 내용이 있을 때만, 버리기 전에 한 번 물어봐요 */
-let formNow=()=>JSON.stringify([[...document.querySelectorAll('#form input,#form textarea,#form select')].map(i=>/radio|checkbox/.test(i.type)?i.checked:i.value),JF.memo]),form0='';
+let formNow=()=>JSON.stringify([[...document.querySelectorAll('#form input,#form textarea,#form select')].map(i=>/radio|checkbox/.test(i.type)?i.checked:i.value),JF]),form0='';
 let tryClose=()=>{if($('.drawer'))return fold();if(!dirty||formNow()===form0||$('#form.al'))return close();let s=$('.sheet');if(s)s.style.transform='';askOpen()};
 let ASK=null;
 function askOpen(){if(ASK)return;let a=document.activeElement;if(a&&a.matches('input,textarea'))a.blur();ASK=document.createElement('div');ASK.id='ask';ASK.innerHTML='<div class="dpd" data-a="askx"></div><div class="dpc" role="alertdialog" aria-modal="true" aria-label="적던 내용을 버릴까요?"><b>적던 내용을 버릴까요?</b><div class="acts"><button class="btn gray" data-a="askok">버리기</button><button class="btn fill" data-a="askx">계속 적기</button></div></div>';document.body.append(ASK);ASK.querySelector('.fill').focus({preventScroll:true})}
@@ -3916,7 +3947,7 @@ function go(r,how,calm){
 addEventListener('popstate',e=>{
   let s=e.state||{r:start(),d:0};
   /* 창이 열려 있으면 뒤로가기는 창만 닫고 화면은 그대로 둬요 */
-  if(DP||modal()){history.pushState({r:U.r,d:depth},'');if(DP)dpClose();else if(ASK)askClose();else tryClose();return}
+  if(DP||modal()){history.pushState({r:U.r,d:depth},'');if(DP)dpClose();else if(PK)pkClose();else if(ASK)askClose();else tryClose();return}
   /* 아이폰이 이미 화면을 밀어 보여줬으면 앱의 전환 효과는 생략해요 */
   depth=s.d||0;go(V[s.r]?s.r:start(),'pop',e.hasUAVisualTransition)});
 function tip(){
@@ -3961,7 +3992,7 @@ let A={
   planet:e=>{let c=qa('.sc1').find(c=>c.dataset.r===e.r);if(!c||c.classList.contains('on'))return go(e.r);let w=$('.spc');w.scrollTo({left:c.offsetLeft+c.offsetWidth/2-w.clientWidth/2,behavior:still()?'auto':'smooth'})},
   mmore:()=>{U.mx=!U.mx;render()},
   flt:e=>{U.f[e.k]=e.v;if(U.pick)U.pick=new Set();let c=$('.tool .chips').scrollLeft;render();$('.tool .chips').scrollLeft=c},
-  mon:e=>{U[e.k]=+e.v?shiftM(U[e.k],+e.v):now().slice(0,7);let t45={mm:'ms',sm:'sd',wm:'ws'}[e.k];if(t45)U[t45]=U[e.k]===now().slice(0,7)?now():U[e.k]+'-01';if(U.pick)U.pick=new Set();if(e.k==='pm')U.ps='';if(e.k==='ym')U.sel=U.ym===now().slice(0,7)?now():U.ym+'-01';render()},
+  mon:e=>{U[e.k]=+e.v?shiftM(U[e.k],+e.v):now().slice(0,7);let t45={mm:'ms',sm:'sd',wm:'ws',evm:'evs',tdm:'tds'}[e.k];if(t45)U[t45]=U[e.k]===now().slice(0,7)?now():U[e.k]+'-01';if(U.pick)U.pick=new Set();if(e.k==='pm')U.ps='';if(e.k==='ym')U.sel=U.ym===now().slice(0,7)?now():U.ym+'-01';render()},
   day:e=>{U.sel=e.d;if(e.d.slice(0,7)!==U.ym)U.ym=e.d.slice(0,7);render()},
   hide:e=>{U.hide[e.k]=!U.hide[e.k];render()},
   qkind:e=>{U.qk=e.k;render();$('#qi').focus({preventScroll:true})},
@@ -4004,7 +4035,7 @@ let A={
   fq:e=>{let f=$('#qf'),k=f.dataset.q,x=often(k)[+e.i];if(!x)return;let d=f.dataset.d;if(k==='money')addItem('money',{kind:x.kind,amount:x.amount,date:now(),cat:x.cat,title:x.title},`${x.title} ${won(x.amount)}`);else if(k==='todos')addItem('todos',{title:x.title,date:d||now(),time:'',repeat:'',memo:''},x.title);else addItem('events',{title:x.title,date:d||now(),end:'',time:x.time||'',repeat:'',memo:''},`${when(d||now())} ${x.title}`)},
   habit:e=>{let l=S.log[e.id]=S.log[e.id]||{},t=now();if(e.d>t)return;if(l[e.d])delete l[e.d];else{l[e.d]=1;justNow=e.id+e.d}save();render();if(l[e.d])e.d===t?cheer():hop()},
   jst:e=>{let x=find('jobs',e.id);if((x.status||'대기')===e.v)return;x.status=e.v;save();let y=scrollY;render();scrollTo(0,y);hop()},
-  cb:e=>{if(e.n)keepOpt(e.k,e.v);setOpt(e.k,e.v);if(e.k==='place')shTitle()},
+  cb:e=>{if(e.n)optSave(e.k,[e.v]);setOpt(e.k,e.v);if(e.k==='place')shTitle()},
   cbx:e=>{let i=$('#cb-'+e.k);i.value='';dirty=true;showOpt(e.k);if(e.k==='place')shTitle();i.focus()},
   jday:e=>{dirty=true;$('#jd').innerHTML=dayPick(e.v)},
   amt:e=>{let i=$('#jam');dirty=true;i.value=Math.max(0,+i.value.replace(/[^\d]/g,'')+ +e.v).toLocaleString('ko-KR')},
@@ -4379,15 +4410,15 @@ function hCard(x,wk){
   if(wk){for(let i=6;i>=0;i--){let d=plus(t,-i),on=habitDone(x,d);g+=day(d,`<small>${i?W[D(d).getDay()]:'오늘'}</small><i>${on?w?DROP:SVG(TICK,18):+d.slice(8)}</i>`,on?w?'on wt':'on':'')}g=`<div class="k-w7">${g}</div>`}
   else{let [y,m]=U.hm.split('-').map(Number),n=new Date(y,m,0).getDate();g='<i></i>'.repeat(new Date(y,m-1,1).getDay());for(let i=1;i<=n;i++){let d=U.hm+'-'+p2(i),on=habitDone(x,d);if(on)c++;g+=day(d,on?w?`<span class="k-dr">${DROP}</span>`:K.stamp:i)}g=`<div class="bdg">${[...W].map(w=>`<span>${w}</span>`).join('')}${g}</div>`}
   let n=lastWater(),gp=gapW(),sub=w?mdot([wk?'':`${+U.hm.slice(5)}월에 ${c}번`,gp?`보통 ${gp}일마다`:'',n<0?'물 준 날을 눌러 주세요':n?`마지막 ${n}일 전`:'오늘 줬어요']):mdot([wk?'':`${+U.hm.slice(5)}월에 ${c}번`,x.days&&x.days.length&&x.days.length<7?x.days.map(i=>W[i]).join(' '):'매일']),tag=w?dueW()?'오늘 줄 차례':'':s?`${s}일째`:'';
-  return sw('habits',x.id,`<div class="card jc k-hc"><div class="k-hh"><button class="k-hi" data-a="hico" data-id="${id}" aria-label="${esc(x.title)} 아이콘 바꾸기">${hPic(hIcon(x),42)}<i>${SVG(PEN,11)}</i></button><button class="k-ht" data-a="edit" data-k="habits" data-id="${id}"><b>${esc(x.title)}</b><span class="s">${sub}</span></button>${tag?`<span class="tag" style="${K.tag}">${tag}</span>`:''}</div>${g}${noteBox(x,'habits')}</div>`,'box')}
+  return sw('habits',x.id,`<div class="card jc k-hc"><div class="k-hh"><button class="k-hi" data-a="hico" data-id="${id}" aria-label="${esc(x.title)} 아이콘 바꾸기">${hPic(hIcon(x),42)}<i>${SVG(PEN,11)}</i></button><button class="k-ht" data-a="edit" data-k="habits" data-id="${id}"><b>${esc(x.title)}</b><span class="s">${sub}</span></button>${tag?`<span class="tag" style="${K.tag}">${tag}</span>`:''}</div>${g}</div>`,'box')}
 function hForm(x,pre){
   let v={title:'',days:[],icon:'p:habits',note:'',...pre,...x};v.icon=x?hIcon(x):v.icon;
   sheet(`<h2>${x?'습관 고치기':'습관 추가'}</h2><form id="form" class="k-f" novalidate><div class="k-hx"><span id="hpv">${hPic(v.icon,48)}</span><input name="title" value="${esc(v.title)}" placeholder="예) 스트레칭 10분" aria-label="습관 이름" autocomplete="off" maxlength="60"></div><input type="hidden" name="icon" value="${esc(v.icon)}">
   <div class="f"><span>아이콘</span><div id="hig">${iconPick(v.icon,'hset')}</div></div>${x&&x.id==='water'?'':field(['days','하는 요일','days'],v)}
-  <label class="f"><span>비고</span><textarea name="note" placeholder="자유롭게 적어 두세요">${esc(v.note||'')}</textarea></label><p class="err" id="err" role="alert" hidden></p>${KEND}</form>${x?KDEL:''}`);
+  ${v.note?`<label class="f"><span>비고</span><textarea name="note">${esc(v.note)}</textarea></label>`:''}<p class="err" id="err" role="alert" hidden></p>${KEND}</form>${x?KDEL:''}`);
   cur={k:'habits',id:x?x.id:null}}
 function hSubmit(fm){
-  let x=cur.id&&find('habits',cur.id),fd=new FormData(fm),v={title:String(fd.get('title')).trim(),icon:fd.get('icon'),note:String(fd.get('note')).trim()};if(!x||x.id!=='water')v.days=fd.getAll('days');
+  let x=cur.id&&find('habits',cur.id),fd=new FormData(fm),v={title:String(fd.get('title')).trim(),icon:fd.get('icon'),note:String(fd.get('note')||'').trim()};if(!x||x.id!=='water')v.days=fd.getAll('days');
   if(!v.title)return bad45('습관 이름을 적어 주세요');let nw=!x;if(x)Object.assign(x,v);else S.habits.push({id:uid(),at:Date.now(),...v});U.qv='';first45();save();close();keepY();if(nw)hop();toast(nw?'저장했어요':'수정했어요',nw&&U.r!=='habits'?()=>go('habits'):null,'보러 가기')}
 /* ===== 저장과 창 고르기 ===== */
 let FORM45={money:(x,p)=>kForm('money',x,p),quicks:(x,p)=>kForm('quicks',x,p),fixed:(x,p)=>kForm('fixed',x,p),shifts:(x,p)=>shForm('shifts',x,p),forms:(x,p)=>shForm('forms',x,p),savings:x=>svForm(x?x.ym:now().slice(0,7)),assets:asForm,habits:hForm};
@@ -4665,7 +4696,7 @@ let BIG=matchMedia('(min-width:1200px)'),PCL='.shw,.k-cp,.qk,.qin,.k-two,.k-hd,.
 function pane(){
   if(!BIG.matches)return;let r=U.r==='todo'?U.todo:U.r==='rec'?U.rec:U.r,b=$('#app .body');if(!b)return;
   if(U.r==='all'&&$('.mroom')){let a=document.createElement('aside');a.className='wsp';b.classList.add('wsb','wsh');$('.mrg').before(a);a.append($('.mrg'),$('.mroom'));return}
-  if(!PCR.includes(r))return;
+  if(!PCR.includes(r)||r==='events'&&U.evv==='cal'||r==='todos'&&U.tdv==='cal')return;
   let l=[];for(let e of b.children){if(e.matches('.sayb,.seg'))continue;if(e.matches(PCL)||r==='weights'&&e.matches('.card:not(.li)'))l.push(e);else break}
   if(!l.length)return;let a=document.createElement('aside');a.className='wsp';l[0].before(a);a.append(...l);b.classList.add('wsb')}
 /* 많이 쌓인 목록은 조금씩 : 고르는 조건이 바뀌면 처음부터 */
@@ -4797,6 +4828,61 @@ A.mgrep=()=>sheet(`<h2>파일의 기록으로 바꿀까요?</h2><p class="mg-s">
    바탕화면에 추가하는 순간의 그림이 그대로 남아요. 그래서 고른 다음 다시 추가해야 바뀌어요 */
 let ICN=[['','빼꼼 하루'],['room','고양이'],['sea','고래'],['pop','작은 그림'],['cloud','구름 하루'],['friends','파란 하루'],['nap','낮잠 고양이'],['loaf','식빵 고양이'],['jelly','해파리'],['tulip','튤립'],['sun','해님'],['dal','달님'],['byul','별님'],['gureum','구름님'],['heart','하트님']];
 let icSrc=k=>k?`icon-${k}-180.png?v=52`:'icon-180.png?v=33',icAlone=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+/* ===== 버전 71 : 목록에서 고르는 창 =====
+   공고문의 요청자와 재단은 하나, 진행 항목과 특이사항은 여러 개를 골라요. 새로 적은 말은 그 자리에서 바로 저장해서,
+   창을 닫거나 다른 기기와 맞추는 중에도 사라지지 않아요 */
+let PK=null,PKM={title:1,memo:1};
+let pkField=k=>`<div class="cb"><span class="lb">${OPT[k]}</span><button type="button" class="dbt slk ${JF[k].length?'':'no'}" data-a="pk" data-k="${k}" aria-haspopup="dialog" aria-label="${OPT[k]} ${esc(JF[k].join(', '))||'고르기'}"><span>${esc(JF[k].join(', '))||{client:'누가 맡겼나요?',org:'어느 재단인가요?',title:'무엇을 하나요? 여러 개도 돼요',memo:'여러 개도 돼요'}[k]}</span>${CHEV}</button></div>`;
+let optSave=(k,l)=>{l.forEach(v=>keepOpt(k,v));save()};
+let pkHas=v=>JF[PK.k].some(x=>nk(x)===nk(v));
+let pkFit=()=>{let v=visualViewport,e=$('.slp');if(e&&v)e.style.setProperty('--kb',Math.max(0,Math.round(innerHeight-v.height-v.offsetTop))+'px')};
+if(window.visualViewport)['resize','scroll'].forEach(n=>visualViewport.addEventListener(n,pkFit));
+let pkNew=q=>tags(q).map(v=>v.replace(/\s+/g,' ').trim()).filter((v,i,a)=>v&&!same(PK.k,v)&&a.findIndex(y=>nk(y)===nk(v))===i);
+function pkDraw(){
+  let k=PK.k,q=$('#pki').value.trim(),all=[...PK.top,...opts(k)].filter((v,i,a)=>a.findIndex(y=>nk(y)===nk(v))===i),l=q?all.filter(o=>fits(q,o)).sort((x,y)=>nk(y).startsWith(nk(q))-nk(x).startsWith(nk(q))):all,nw=PK.ed?[]:pkNew(q),e=$('.sll');
+  let hl=o=>{let i=q?o.toLowerCase().indexOf(q.toLowerCase()):-1;return i<0?esc(o):esc(o.slice(0,i))+'<mark>'+esc(o.slice(i,i+q.length))+'</mark>'+esc(o.slice(i+q.length))};
+  e.innerHTML=(nw.length?`<button type="button" class="slr nw" data-a="pkadd"><i>${SVG(PLUS,14)}</i><span>${nw.length>1?`${nw.map(v=>`‘${esc(v)}’`).join(', ')} ${nw.length}개 추가`:`‘${esc(nw[0])}’ 새로 추가`}</span></button>`:'')
+    +l.map(o=>PK.ed?`<div class="slr"><span>${hl(o)}</span><button type="button" data-a="pkdel" data-v="${esc(o)}" aria-label="${esc(o)} 목록에서 빼기">빼기</button></div>`:`<button type="button" class="slr" data-a="pkt" data-v="${esc(o)}" aria-pressed="${pkHas(o)}"><span>${hl(o)}</span><i>${SVG(TICK,14)}</i></button>`).join('')
+    ||'';
+  if(!l.length&&!nw.length)e.innerHTML='<p class="sle">아직 목록이 비어 있어요.<br>위 칸에 적고 추가를 누르면 계속 쌓여요.</p>';
+  $('.slq button').hidden=!q;$('.sln').textContent=PK.ed?'빼도 이미 적은 작업은 그대로예요.':PK.say||(PK.m?JF[k].length?`${JF[k].length}개 골랐어요`:'여러 개를 골라도 돼요':'')||`${all.length}개 중에서 골라요. 쉼표로 여러 개를 한 번에 추가할 수 있어요.`;
+  $('.slh [data-a=pked]').textContent=PK.ed?'정리 끝':'목록 정리'}
+A.pk=e=>{
+  pkClose();let a=document.activeElement;if(a&&a.matches('input,textarea'))a.blur();PK={k:e.k,m:!!PKM[e.k],top:[...JF[e.k]],ed:0,say:'',b:document.querySelector(`.slk[data-k="${e.k}"]`)};
+  let w=document.createElement('div');w.id='pk';w.innerHTML=`<div class="slb" data-a="pkx"></div><div class="slp ${PK.m?'multi':''}" role="dialog" aria-modal="true" aria-label="${OPT[e.k]} 고르기"><div class="slh"><b>${OPT[e.k]}</b><button type="button" data-a="pked"></button><button type="button" class="ok" data-a="pkx">완료</button></div><div class="slq">${SVG(LENS,18)}<input id="pki" autocomplete="off" autocorrect="off" enterkeyhint="done" placeholder="찾거나 새로 적어 보세요" aria-label="${OPT[e.k]} 찾거나 새로 적기"><button type="button" data-a="pkc" aria-label="적은 글 지우기">${X}</button></div><p class="sln" role="status"></p><div class="sll"></div></div>`;
+  document.body.append(w);pkDraw();if(matchMedia('(hover:hover)').matches)$('#pki').focus({preventScroll:true})};
+function pkClose(){if(!PK)return;let k=PK.k;PK=null;let w=$('#pk');if(w)w.remove();let b=document.querySelector(`.slk[data-k="${k}"]`);if(b){b.closest('.cb').outerHTML=pkField(k);document.querySelector(`.slk[data-k="${k}"]`).focus({preventScroll:true})}}
+/* 적던 말이 남아 있으면 그냥 닫지 않아요 : 비슷한 것이 없으면 추가하고, 있으면 한 번 물어봐요 */
+A.pkx=()=>{let q=PK.ed?'':$('#pki').value.trim(),l=q?pkNew(q):[];
+  if(l.length){if(!opts(PK.k).some(o=>fits(q,o)))A.pkadd();else if(PK.warn!==q){PK.warn=q;PK.say=`‘${q}’은(는) 아직 목록에 없어요. 새로 추가하거나 아래에서 골라 주세요.`;return pkDraw()}}
+  pkClose()};
+A.pkc=()=>{let i=$('#pki');i.value='';pkDraw();i.focus({preventScroll:true})};
+A.pked=()=>{PK.ed=!PK.ed;PK.say='';pkDraw()};
+A.pkt=e=>{dirty=true;let k=PK.k,on=pkHas(e.v),rest=JF[k].filter(x=>nk(x)!==nk(e.v));PK.say='';
+  if(PK.m){JF[k]=on?rest:[...JF[k],e.v];let q=$('#pki');if(q.value&&!on){q.value='';if(!PK.top.includes(e.v))PK.top.unshift(e.v)}let y=$('.sll').scrollTop;pkDraw();$('.sll').scrollTop=y;return}
+  JF[k]=on?[]:[e.v];if(on)pkDraw();else pkClose()};
+/* 새로 추가 : 창은 열어 둬서 이어서 계속 적을 수 있어요 */
+A.pkadd=()=>{let i=$('#pki'),k=PK.k,l=pkNew(i.value);if(!l.length)return;optSave(k,l);dirty=true;PK.top.unshift(...l);
+  if(PK.m)JF[k]=[...JF[k],...l];else if(l.length===1)JF[k]=l;
+  i.value='';PK.say=`${l.length>1?l.length+'개를':`‘${l[0]}’`} 목록에 추가했어요. 이어서 더 적어도 돼요.`;pkDraw();$('.sll').scrollTop=0;i.focus({preventScroll:true})};
+A.pkdel=e=>{let k=PK.k;dropOpt(k,e.v);PK.top=PK.top.filter(x=>nk(x)!==nk(e.v));save();let y=$('.sll').scrollTop;pkDraw();$('.sll').scrollTop=y};
+document.addEventListener('input',e=>{if(e.target.id==='pki'&&PK){PK.say='';pkDraw();$('.sll').scrollTop=0}});
+/* 엔터 : 똑같은 것이 있으면 고르고, 없으면 새로 추가해요 */
+function pkKey(e){
+  if(e.key==='Escape'){pkClose();return true}
+  if(e.key==='Tab'){let l=[...document.querySelectorAll('.slp button,.slp input')].filter(b=>!b.hidden),i=l.indexOf(document.activeElement);if(i<0||(e.shiftKey?!i:i===l.length-1)){e.preventDefault();l[e.shiftKey?l.length-1:0].focus()}return true}
+  if(e.key!=='Enter'||e.target.id!=='pki')return false;e.preventDefault();if(e.isComposing||e.keyCode===229||PK.ed)return true;
+  let q=e.target.value.trim(),s=q&&same(PK.k,q);if(!q)pkClose();else if(s){if(pkHas(s))A.pkc();else A.pkt({v:s})}else A.pkadd();return true}
+/* ===== 버전 71 : 디데이, 일정과 할 일만 모은 달력 ===== */
+let ddC=d=>{let n=diff(now(),d);return `<i class="dd ${n<2?'hot':''}">${n<0?'진행 중':n?'D-'+n:'D-DAY'}</i>`};
+let CV={events:['evv','evm','evs','ecal','eday','event'],todos:['tdv','tdm','tds','tcal','tday','todo']};
+let toolV=(r,h)=>h.replace(/<\/div>$/,VIEW(CV[r][0])+'</div>');
+function calOf(r){
+  let [v,mk,sk,id,act,c]=CV[r],ym=U[mk],n=new Date(+ym.slice(0,4),+ym.slice(5),0).getDate(),all=bars(ym+'-01',ym+'-'+p2(n),1).filter(b=>b.k===r),d=U[sk],at=d=>all.filter(b=>b.s<=d&&b.e>=d),l=at(d);
+  let g=kgrid(ym,id,act,d,d=>{let l=at(d),m=l.length>3?2:3;return l.slice(0,m).map(b=>`<i class="k-ev${b.g?' gh':''}" style="background:var(--${c}-s,var(--${c}-bg));color:var(--${c}-o,var(--${c}))">${esc(b.t)}</i>`).join('')+(l.length>m?`<i>+${l.length-m}</i>`:'')}).replace('card k-cal"','card k-cal evc" style="--n:'+Math.max(1,...Array.from({length:n},(_,i)=>Math.min(3,at(ym+'-'+p2(i+1)).length)))+'"');
+  let row1=b=>{if(r==='todos')return b.id?todoRow(find('todos',b.id)):`<div class="row">${bar('todo')}<span class="tx"><b>${esc(b.t)}</b><span class="s">반복 예정</span></span></div>`;let x=find('events',b.id);return row('events',x,mdot([tm(x.time)||'하루 종일',b.e>b.s?`${md(b.s)} ~ ${md(b.e)}`:'',REP[x.repeat]]),bar('event'),bell('events',x))};
+  return khead(ym,mk,VIEW(v))+g+`<h2 class="gh">${md(d)}<small>${HOL[d]||''}</small>${d>=now()?ddC(d):''}</h2>`+quick(r,d)+(l.length?list(l.map(row1).join('')):`<p class="lead k-cp">${r==='events'?'이날은 일정이 없어요.':'이날은 할 일이 없어요.'}</p>`)}
+A.eday=e=>{if(U.evs!==e.d)U.qv='';U.evs=e.d;keepY()};A.tday=e=>{if(U.tds!==e.d)U.qv='';U.tds=e.d;keepY()};
 /* ===== 버전 1, 버전 2 (버전 69), 버전 3 (버전 70) =====
    앱 관리의 큰 카드에서 들어가요. 버전 1은 처음부터 있던 디자인 일곱 개, 버전 2는 털 인형 디자인 하나에 배경 다섯 개, 버전 3은 털인형 미니 방 다섯 개예요.
    기록은 하나라서 어느 쪽을 골라도 똑같이 보여요. S.meta.skx 에는 숨긴 테마를 적어요 */
@@ -4899,7 +4985,7 @@ let doneToday=()=>S.todos.filter(x=>x.done&&x.doneAt===now());
 /* 오늘 화면에도 앞으로 할 일을 조금 보여요 */
 let nextTodos=()=>{let t=now(),l=show('todos')?S.todos.filter(x=>!x.done&&x.date>t).sort(byTodo):[];return l.length?card('앞으로 할 일',l.length+'개',l.slice(0,3).map(todoRow).join('')+(l.length>3?more('todos','할 일 모두 보기'):''),'todos'):''};
 /* 방금 적은 것이 고른 조건 때문에 안 보이면 조건을 풀어요 */
-function showNew(k,x){let t=now();if(k==='money'&&x.date)wkOpen(x.date);
+function showNew(k,x){let cv=CV[k];if(cv&&x.date&&U[cv[0]]==='cal'){U[cv[2]]=x.date;U[cv[1]]=x.date.slice(0,7)}let t=now();if(k==='money'&&x.date)wkOpen(x.date);
   if(k==='todos'){let f=flt('todos','all');if(f==='done'||f==='today'&&x.date>t||f==='next'&&x.date<=t)U.f.todos='all'}
   if(k==='events'){let f=flt('events','up'),old=!x.repeat&&(x.end||x.date)<t;if(old?f==='rep':f==='old'||f==='rep'&&!x.repeat)U.f.events='up'}
   if(k==='shifts'&&flt('shifts','all')!==x.kind)U.f.shifts='all'}
@@ -5041,15 +5127,15 @@ function found(t){
     let a=[],b=[],x=n;while(x=x.previousSibling)a.unshift(x);x=n;while(x=x.nextSibling)b.push(x);o.before(...a);o.after(...b)})}
 document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.amq&&!e.isComposing){e.preventDefault();return A.amtq({id:e.target.dataset.amq})}
-  if(e.key==='Enter'&&(e.target.id||'').startsWith('cb-')){e.preventDefault();if(e.isComposing||e.keyCode===229)return;let k=e.target.id.slice(3),q=e.target.value.trim(),l=q?opts(k).filter(o=>fits(q,o)):[];if(q&&!same(k,q)&&l.length===1)setOpt(k,l[0]);else if(q&&k==='memo')setOpt(k,q);else e.target.blur();return}
-  if(DP&&dpKey(e))return;
+  if(e.key==='Enter'&&(e.target.id||'').startsWith('cb-')){e.preventDefault();if(e.isComposing||e.keyCode===229)return;let k=e.target.id.slice(3),q=e.target.value.trim(),l=q?opts(k).filter(o=>fits(q,o)):[];if(q&&!same(k,q)&&l.length===1)setOpt(k,l[0]);else{if(q&&!same(k,q))optSave(k,[q]);e.target.blur();showOpt(k)}return}
+  if(PK&&pkKey(e))return;if(DP&&dpKey(e))return;
   if(ASK&&e.key==='Escape')return askClose();
   if(e.key==='Escape'&&modal())tryClose()});
 let tx=null,ty,tk;
-document.addEventListener('touchstart',e=>{let c=e.target.closest('#cal,#pcal,#kcal,#scal,#wcal');tx=c?e.touches[0].clientX:null;tk=c&&{pcal:'pm',kcal:'mm',scal:'sm',wcal:'wm'}[c.id]||'ym';ty=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchstart',e=>{let c=e.target.closest('#cal,#pcal,#kcal,#scal,#wcal,#ecal,#tcal');tx=c?e.touches[0].clientX:null;tk=c&&{pcal:'pm',kcal:'mm',scal:'sm',wcal:'wm',ecal:'evm',tcal:'tdm'}[c.id]||'ym';ty=e.touches[0].clientY},{passive:true});
 document.addEventListener('touchend',e=>{if(tx===null)return;let c=e.changedTouches[0],dx=c.clientX-tx;tx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(c.clientY-ty)*1.5)A.mon({k:tk,v:dx<0?1:-1})},{passive:true});
 let seen=now();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkNew();if(db&&S)adopt().then(c=>{if(c)redraw();plan(0)})}if(!document.hidden&&seen!==now()){let made=runFixed();if(made.length)setTimeout(()=>tellFixed(made),400);if(tidyTodos())save();seen=now();U.sel=U.ms=U.sd=U.ws=seen;U.sm=U.ym=U.mm=U.hm=U.wm=U.jm=U.pm=seen.slice(0,7);if(!modal()&&!U.qv)render()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkNew();if(db&&S)adopt().then(c=>{if(c)redraw();plan(0)})}if(!document.hidden&&seen!==now()){let made=runFixed();if(made.length)setTimeout(()=>tellFixed(made),400);if(tidyTodos())save();seen=now();U.sel=U.ms=U.sd=U.ws=U.evs=U.tds=seen;U.evm=U.tdm=U.sm=U.ym=U.mm=U.hm=U.wm=U.jm=U.pm=seen.slice(0,7);if(!modal()&&!U.qv)render()}});
 WIDE.addEventListener('change',()=>{if($('.drawer'))close();redraw()});
 /* ===== 움직임 (버전 32, 모든 디자인) =====
    기록을 다루는 코드는 그대로 두고, 화면을 그리기 전과 후의 위치를 비교해 짧게 이어 줘요.
@@ -5088,7 +5174,7 @@ let secs=()=>{let m=new Map();qa('#app .body>*').forEach(e=>{if(e.matches('.sw,.
 let rowsOf=()=>new Map(qa('#app .sw[data-id]').slice(0,80).map(e=>[e.dataset.k+'/'+e.dataset.id,e]));
 let NUMS='.num,.two b,.sum b,.cat .amt',NRE=/^([\d,]+(?:\.\d+)?)(원|kg|개|번|일|건)$/;
 /* 화면을 그린 직후의 상태. 다음에 그릴 때 '이전'이 돼요 */
-let ST={},stat=()=>({p:[SK,U.r,U.r==='todo'?U.todo:'',U.r==='rec'?U.rec:U.r==='memo'?U.nt:'',U.r==='jobs'?U.job:U.r==='shifts'?U.sv:U.r==='money'?U.gb+U.gv:U.r==='weights'?U.wv:'',U.pick?1:0].join(),r:U.r,mt:U.mt,mx:!!U.mx,ym:[U.ym,U.hm,U.wm,U.jm,U.mm,U.pm,U.sm].join(),y:U.ym,sel:U.sel,n:LISTS.reduce((s,k)=>s+S[k].length,0)});
+let ST={},stat=()=>({p:[SK,U.r,U.r==='todo'?U.todo:'',U.r==='rec'?U.rec:U.r==='memo'?U.nt:'',U.r==='jobs'?U.job:U.r==='shifts'?U.sv:U.r==='money'?U.gb+U.gv:U.r==='weights'?U.wv:U.r==='events'?U.evv:['todo','todos'].includes(U.r)?U.tdv:'',U.pick?1:0].join(),r:U.r,mt:U.mt,mx:!!U.mx,ym:[U.ym,U.hm,U.wm,U.jm,U.mm,U.pm,U.sm,U.evm,U.tdm].join(),y:U.ym,sel:U.sel,n:LISTS.reduce((s,k)=>s+S[k].length,0)});
 let snap=()=>{let r=e=>e&&e.getBoundingClientRect(),sc=s=>{let e=$(s);return e?e.scrollLeft:0};return {...ST,qi:r($('.qin')),gl:sc('.gl'),tab:r($('.tabs [aria-current]')),ct:r($('.ctab [aria-pressed=true]')),sg:r($('.seg [aria-pressed=true]')),
   rows:new Map([...rowsOf()].map(([k,e])=>[k,{e,r:r(e)}])),secs:new Map([...secs()].map(([k,e])=>[k,r(e)])),
   sw:new Map(qa('#app [role=switch]').map(b=>[keyOf(b),b.getAttribute('aria-checked')])),nums:qa(NUMS).map(e=>e.dataset.v||e.textContent),bn:sc('.bns'),cr:sc('.crc')}};
