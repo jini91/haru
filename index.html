@@ -1200,7 +1200,7 @@ button.srch{display:flex;align-items:center;gap:10px;text-align:left;color:var(-
 .tl:active{transform:scale(.95)}
 .tc{display:grid;place-items:center;width:58px;height:58px;border-radius:20px;margin-bottom:6px}
 .tc svg{width:46px;height:46px;overflow:visible}
-.t-weights+.body>.k-hd:first-child,.t-works+.body>.k-two:first-child,.t-places+.body>.k-two:first-child,.t-shifts+.body>.k-two:first-child{margin-top:34px}
+.t-weights+.body>.k-hd:first-child,.t-jobs+.body>.jtb:first-child,.t-shifts+.body>.k-hd:first-child,.t-works+.body>.k-two:first-child,.t-places+.body>.k-two:first-child,.t-shifts+.body>.k-two:first-child{margin-top:34px}
 .tl b{font:800 14px/1.3 Round,sans-serif;white-space:nowrap}.ts{font-size:11.5px;line-height:1.35;color:var(--sub);max-width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.03em}
 /* ===== 자주 적는 것 · 지난 할 일 · 꾹 누르기 ===== */
 .fq{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px 4px 5px 10px}
@@ -1740,7 +1740,7 @@ button.srch{display:flex;align-items:center;gap:10px;text-align:left;color:var(-
 .tl:active{transform:scale(.95)}
 .tc{display:grid;place-items:center;width:58px;height:58px;border-radius:20px;margin-bottom:6px}
 .tc svg{width:46px;height:46px;overflow:visible}
-.t-weights+.body>.k-hd:first-child,.t-works+.body>.k-two:first-child,.t-places+.body>.k-two:first-child,.t-shifts+.body>.k-two:first-child{margin-top:34px}
+.t-weights+.body>.k-hd:first-child,.t-jobs+.body>.jtb:first-child,.t-shifts+.body>.k-hd:first-child,.t-works+.body>.k-two:first-child,.t-places+.body>.k-two:first-child,.t-shifts+.body>.k-two:first-child{margin-top:34px}
 .tl b{font:800 14px/1.3 Pretendard,sans-serif;white-space:nowrap}.ts{font-size:11.5px;line-height:1.35;color:var(--sub);max-width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.03em}
 /* ===== 자주 적는 것 · 지난 할 일 · 꾹 누르기 ===== */
 .fq{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px 4px 5px 10px}
@@ -2266,6 +2266,20 @@ body.moon{overflow:hidden}body.moon .fab,body.moon #mini,body.mofl .tabs:not(.pk
 .mopc{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(318px,.85fr);gap:16px;padding:0 28px 24px;max-width:1700px;width:100%;margin:0 auto}.mocd{background:var(--pp);border-radius:24px;padding:18px 22px;overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#e6d8ca transparent}.pc{overflow:hidden;background:#f3e9dd}.mocd .mot2{margin-bottom:10px!important}.mocd .monv{margin-bottom:8px}.mocd .moch{flex-wrap:wrap;margin:0 0 6px;padding:0}.mocd .mosl{margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:2px 0}.mocd .mosl button{width:auto}.pc .moaq,.pc .motd{margin-top:4px}.mocd:first-child{padding-bottom:10px}
 @media (hover:hover){.mogr button:not(:disabled):hover,.mog4 button:not([aria-pressed=true]):hover,.morw:hover b{background:var(--gr)}.morw:hover b{background:none;text-decoration:underline;text-underline-offset:3px}}
 @media (prefers-reduced-motion:reduce){.mojr .nw,.mogr .nw>:first-child{animation:none}}
+/* 버전 83 */
+.jtb{display:flex;align-items:center;gap:6px;margin-top:12px}.jtb .chips{flex:1;margin:0;min-width:0}.kms{font-size:13px;color:var(--sub)}
+.dyb{flex:none;width:44px;text-align:center;font-size:12px;line-height:1.3;color:var(--sub);margin-right:8px}.dyb b{display:block;font-size:19px;line-height:1.2;color:var(--ink)}.dyb.td b{color:var(--red)}
+.jr{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px;padding:9px 0}.jr .k-pl{font-style:normal}.jl2 .tx b,.jl2 .tx .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.jl2 .tx{min-width:0}
+.pay.ty{min-height:26px;gap:6px;font-size:12.5px;color:var(--sub);padding:0;position:relative}.pay.ty i{width:36px;height:21px;border-radius:11px}.pay.ty i::after{left:2px;top:2px;width:17px;height:17px}.pay.ty[aria-checked=true] i::after{transform:translateX(15px)}
+.yhd{display:flex;align-items:center;gap:2px;margin:-4px 0 8px}.yhd .yb0{font-size:18px;font-weight:700;background:none;padding:0 2px;min-height:40px}.yhd .ib{width:36px;height:40px;background:none;display:grid;place-items:center}.yhd .ib:first-child{margin-left:-10px}.yhd span{margin-left:auto;font-size:13px;color:var(--sub)}.yhd em{font-style:normal;font-weight:700;font-size:16px;color:var(--ink);margin-left:3px}
+.yls button{display:grid;grid-template-columns:38px 1fr 92px;align-items:center;gap:8px;width:calc(100% + 16px);margin:0 -8px;padding:0 8px;height:36px;border-radius:12px;background:none;text-align:left}.yls b{font-size:14px;font-weight:600}.yls span{height:12px;border-radius:6px;background:color-mix(in srgb,var(--ink) 6%,transparent);overflow:hidden}.yls i{display:block;height:100%;border-radius:6px;background:color-mix(in srgb,var(--acc,#ffb84d) 55%,#fff)}.yls em{font-style:normal;font-size:14px;font-weight:600;text-align:right}.yls .no em,.yls .no b{color:var(--sub);font-weight:400}.yls [aria-pressed=true]{background:color-mix(in srgb,var(--acc,#ffb84d) 16%,transparent)}.yls [aria-pressed=true] i{background:var(--acc,#ffb84d)}
+.shb .s1{display:flex;align-items:baseline;justify-content:space-between}.shb .s1 span{font-size:14px;color:var(--sub)}.shb .s1 b{font-size:24px;letter-spacing:-.03em}.shb .s2{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}.shb .s2 span{font-size:12.5px;color:var(--sub);text-align:center}.shb .s2 b{display:block;font-size:15.5px;color:var(--ink)}.shb .s3{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:4px 4px 4px 14px;border-radius:14px;background:color-mix(in srgb,var(--acc,#ffb84d) 16%,#fff);font-size:13.5px}.shb .s3 button{height:36px;padding:0 12px;background:none;font-weight:700;font-size:13.5px}
+.slr .pn{display:flex;align-items:center;gap:3px;margin-left:auto}.slr.rn{gap:6px}.slr.rn input{flex:1;min-width:0;height:42px;border-radius:12px;padding:0 12px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--acc,#ffb84d)}.slr span small{margin-left:7px;color:var(--sub);font-size:12px}
+.pcuh:has(.jtb){display:flex;align-items:center;flex-wrap:wrap;gap:14px}.pcuh .jtb,.pcbar .jtb{margin:0}#app .pcbar>.jtb{flex:1;gap:14px}.pcuh:has(.jtb) .k-hd{margin-left:auto;flex:none}.pcs .shb{margin:0}
+.sw:has(>.jl2) .hx{right:122px}.sw:hover>.row.jl2{padding-right:18px}#app .pcbar>.k-hd:first-child{margin-left:0!important;flex:1}#app .pcbar>.k-hd:first-child>i{display:block}
+.ttx:has(.rb) h1{white-space:nowrap}
+.p .t-jobs+.body>.jtb:first-child,.p .t-shifts+.body>.k-hd:first-child{margin-top:10px}
+.slr .pn,.slr.rn button{color:var(--ink)!important}
 /* 버전 82 */
 .calno{padding:6px 4px 14px;font-size:14px;color:var(--sub)}
 /* 버전 80 : 글자 칸이 16px보다 작으면 아이폰이 화면을 저절로 확대해서 누르는 자리가 어긋나요 */
@@ -2569,7 +2583,7 @@ let ordG=g=>ordGA(g).map(([a,l])=>[a,l.filter(r=>!off(r))]).filter(x=>x[1].lengt
 let mid=()=>[...new Set((Array.isArray(S.meta.tabs)?S.meta.tabs:['cal','todo','rec']).map(r=>r==='idea'?'memo':r))].filter(r=>PINS.includes(r)&&!off(r)).slice(0,4);
 let tabsNow=()=>['all','today',...mid()];
 let start=()=>['all','today','cal'].includes(S.meta.start)&&!off(S.meta.start)?S.meta.start:'all';
-let U={evv:'list',evm:now().slice(0,7),evs:now(),tdv:'list',tdm:now().slice(0,7),tds:now(),r:'all',todo:'todos',rec:'memo',ym:now().slice(0,7),mm:now().slice(0,7),hm:now().slice(0,7),wm:now().slice(0,7),jm:now().slice(0,7),pm:now().slice(0,7),ps:'',job:'do',sel:now(),hide:{},f:{},pick:null,q:'',qk:'todos',qv:'',done:false};
+let U={evv:'list',jv:'list',jwm:now().slice(0,7),jd:now(),evm:now().slice(0,7),evs:now(),tdv:'list',tdm:now().slice(0,7),tds:now(),r:'all',todo:'todos',rec:'memo',ym:now().slice(0,7),mm:now().slice(0,7),hm:now().slice(0,7),wm:now().slice(0,7),jm:now().slice(0,7),pm:now().slice(0,7),ps:'',job:'do',sel:now(),hide:{},f:{},pick:null,q:'',qk:'todos',qv:'',done:false};
 let show=k=>!off(k)&&!(S.meta.hide&&S.meta.hide[k]);
 let catX=()=>Array.isArray(S.meta.catx)?S.meta.catx:[],cats=()=>{let l=catsA().filter(c=>!catX().includes(c));return l.length?l:catsA()},catsA=()=>Array.isArray(S.meta.cats)&&S.meta.cats.length?S.meta.cats:['식품','월세','공과금','생활','교통','쇼핑','통신','보험','의료','경조사','월급','부업','기타'];
 let find=(k,id)=>S[k].find(x=>x.id===id);
@@ -3619,15 +3633,34 @@ let unpaid=()=>S.jobs.filter(x=>!x.paid).sort(byEnd);
 let optOf=(k,x)=>k==='memo'?tags(x.memo).filter(v=>v.length<=20):k==='title'?tags(x.title):x[k]?[x[k]]:[];
 /* 띄어쓰기만 다른 이름은 같은 것으로 봐요 (희망재단 = 희망 재단) */
 let nk=v=>String(v||'').replace(/\s/g,'').toLowerCase();
+let JOK=['client','org','title','memo'],koS=(a,b)=>a.localeCompare(b,'ko',{numeric:true});
 function opts(k){
   let no=new Set(((S.meta.optx||{})[k]||[]).map(nk)),g=new Map(),put=(v,at)=>{let i=nk(v),o=g.get(i);if(!i||no.has(i))return;if(!o)g.set(i,o={n:0,at:0,w:new Map()});o.w.set(v,(o.w.get(v)||0)+(at?1:0));if(at){o.n++;o.at=Math.max(o.at,at)}};
   ((S.meta.opt||{})[k]||[]).forEach(v=>put(v,0));(['place','duty','floor'].includes(k)?[...S.shifts,...S.forms]:S.jobs).forEach(x=>optOf(k,x).forEach(v=>put(v,x.at||1)));
   let l=[...g.values()].map(o=>({n:o.n,at:o.at,v:[...o.w].sort((a,b)=>b[1]-a[1])[0][0]}));
-  return l.sort((a,b)=>(k==='org'?b.at-a.at:b.n-a.n)||(a.v<b.v?-1:1)).map(o=>o.v)}
+  return JOK.includes(k)?l.map(o=>o.v).sort(koS):l.sort((a,b)=>b.n-a.n||(a.v<b.v?-1:1)).map(o=>o.v)}
 let same=(k,v)=>opts(k).find(o=>nk(o)===nk(v));
 let canon=(k,v)=>same(k,v)||v.replace(/\s+/g,' ').trim();
 function keepOpt(k,v){let x=S.meta.optx=S.meta.optx||{},o=S.meta.opt=S.meta.opt||{};x[k]=(x[k]||[]).filter(y=>nk(y)!==nk(v));if(!same(k,v))o[k]=[...(o[k]||[]),v]}
 function dropOpt(k,v){let x=S.meta.optx=S.meta.optx||{},o=S.meta.opt=S.meta.opt||{};o[k]=(o[k]||[]).filter(y=>nk(y)!==nk(v));x[k]=[...(x[k]||[]),v]}
+/* 이름 바꾸기 (버전 83) : 이미 적은 기록과 최근 삭제에 있는 것까지 함께 바꿔요. 같은 이름이 있으면 하나로 합쳐요 */
+function renOpt(k,a,b){
+  let n=0,hit=v=>nk(v)===nk(a),uq=l=>l.filter((v,i)=>l.findIndex(y=>nk(y)===nk(v))===i),fix=x=>{
+    let many=k==='title'||k==='memo',l=many?tags(x[k]):x[k]?[x[k]]:[];if(!l.some(hit))return 0;
+    let au=k==='place'&&x.title===shAuto(x.place,x.kind);x[k]=uq(l.map(v=>hit(v)?b:v)).join(', ');if(au)x.title=shAuto(x.place,x.kind);return 1};
+  let job=JOK.includes(k),ks=job?['jobs']:['shifts','forms'];ks.forEach(q=>S[q].forEach(x=>n+=fix(x)));S.trash.forEach(e=>{if(ks.includes(e.k))fix(e.x)});
+  let o=S.meta.opt=S.meta.opt||{},x=S.meta.optx=S.meta.optx||{},no=v=>!hit(v)&&nk(v)!==nk(b);
+  o[k]=[...(o[k]||[]).filter(no),b];x[k]=(x[k]||[]).filter(no);if(nk(a)!==nk(b))x[k].push(a);
+  if(job&&JF&&JF[k])JF[k]=uq(JF[k].map(v=>hit(v)?b:v));return n}
+let renT=v=>v.replace(/[,\n]/g,' ').replace(/\s+/g,' ').trim();
+let renSay=(n,k)=>n?`이미 적은 ${JOK.includes(k)?'공고문':'풀필먼트'} ${n}개도 함께 바꿨어요`:'목록에서 이름을 바꿨어요';
+document.addEventListener('submit',e=>{
+  let f=e.target,pk=f.id==='pkrf';if(!pk&&f.id!=='opren')return;e.preventDefault();e.stopImmediatePropagation();
+  let k=pk?PK.k:f.dataset.k,a=pk?PK.rn:f.dataset.v,i=f.querySelector('input'),b=renT(i.value),o=same(k,b),say=t=>{if(pk){PK.say=t;$('.sln').textContent=t}else $('#opsay').textContent=t};
+  if(!b)return i.focus();if(b===a)return pk?A.pkrx():close();
+  if(o&&nk(o)!==nk(a)&&f.dataset.mg!==nk(b)){f.dataset.mg=nk(b);i.focus({preventScroll:true});return say(`‘${o}’은(는) 이미 목록에 있어요. 바꾸기를 한 번 더 누르면 하나로 합쳐요.`)}
+  if(o&&nk(o)!==nk(a))b=o;let n=renOpt(k,a,b);save();
+  if(pk){PK.rn='';PK.say=renSay(n,k)+'.';needDraw=true;pkDraw();pkSee(b)}else{let y=scrollY;close();render();scrollTo(0,y);toast(renSay(n,k))}},true);
 /* 타이핑에 맞춰 찾기 : 글자를 치는 중에도, 초성(ㅎㅁ)만 쳐도 찾아요 */
 let CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',JONG='ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
 let cho=s=>[...s].map(c=>{let n=c.charCodeAt(0)-44032;return n>=0&&n<11172?CHO[Math.floor(n/588)]:c}).join('');
@@ -3653,7 +3686,7 @@ function setOpt(k,v){
 let DAYS=[[0,'오늘'],[1,'내일'],[2,'모레']];
 let dayPick=d=>`${DAYS.map(([n,l])=>`<button type="button" data-a="jday" data-v="${plus(now(),n)}" aria-pressed="${plus(now(),n)===d}">${l}</button>`).join('')}<button type="button" class="dl2" data-a="dp" data-n="jend" data-on="${!DAYS.some(([n])=>plus(now(),n)===d)}" aria-haspopup="dialog" aria-label="작업일자 직접 고르기, ${md(d)}">${SVG(R.cal.p,17)}${md(d)}</button><input type="hidden" id="jend" value="${d}">`;
 function jobForm(x,pre){
-  let nw=!x,v={client:'',org:'',title:'',memo:'',end:U.r==='cal'?U.sel:plus(now(),1),status:'대기',paid:'',...pre,...x},amt=v.amount===undefined||v.amount===''&&nw?fee():+v.amount||0;
+  let nw=!x,v={client:'',org:'',title:'',memo:'',end:U.r==='cal'?U.sel:jCalOn()?U.jd:plus(now(),1),status:'대기',paid:'',...pre,...x},amt=v.amount===undefined||v.amount===''&&nw?fee():+v.amount||0;
   JF={client:v.client?[v.client]:[],org:v.org?[v.org]:[],title:tags(v.title),memo:tags(v.memo)};
   sheet(`<h2>${icon('jobs',36)}${nw?'새 공고문 작업':'공고문 작업 수정'}</h2><form id="form" novalidate>
   ${pkField('client')}${pkField('org')}${pkField('title')}
@@ -3674,7 +3707,7 @@ function submitJob(fm){
   if(!id){close();return addJob(v)}
   let x=find('jobs',id),mv=x.end!==end,y=scrollY;v.date=x.date&&x.date<x.end&&x.end===end?x.date:end;Object.assign(x,v);save();close();render();if(mv){scrollTo(0,y);follow(id)}toast('수정했어요')}
 function addJob(v){
-  let x={id:uid(),at:Date.now(),paid:'',...v,date:v.end};S.jobs.push(x);if(!S.meta.first)S.meta.first=now();U.qv='';if(U.r==='jobs'){U.job='do'}
+  let x={id:uid(),at:Date.now(),paid:'',...v,date:v.end};S.jobs.push(x);if(!S.meta.first)S.meta.first=now();U.qv='';if(U.r==='jobs'){U.job='do';U.jd=v.end;U.jwm=v.end.slice(0,7)}
   let here=['jobs','today','cal'].includes(U.r)||(U.r==='todo'&&U.todo==='jobs');save();render();hop();
   toast(`${when(x.end)} 작업으로 추가했어요`,here?()=>{S.jobs=S.jobs.filter(y=>y!==x);save();render()}:()=>go('ads'),here?'되돌리기':'보러 가기')}
 let jobAdd=()=>`<div class="qk ja"><button class="jnew" data-a="new" data-k="jobs"><span>새 작업 추가</span><i class="qb">${ADD}</i></button></div>`;
@@ -3727,28 +3760,35 @@ function payJob(id){
 /* ----- 화면 ----- */
 let selBtn=n=>n?`<button class="txt" data-a="pickon">${U.pick?'취소':'선택'}</button>`:'';
 let ghs=(t,s,b='')=>`<h2 class="gh g2">${t}<small>${s}</small>${b}</h2>`;
+/* ===== 공고문 (버전 83) : 추가는 제목 옆 동그란 단추, 리스트와 달력, 달마다 들어온 돈 ===== */
+let jCalOn=()=>U.r==='jobs'&&U.job!=='sum'&&U.jv==='cal';
+let jEv=x=>{let c=x.paid?['#0a6a4a','#c5f0df']:{'대기':['#4c4e59','#e6e8ef'],'진행':['#99490a','#ffdcb8'],'수정':['#3443c9','#dde2ff'],'완료':['#0a6a4a','#c5f0df']}[x.status||'대기'];return `<i class="k-ev" style="background:${c[1]};color:${c[0]}">${esc(x.org||jobName(x))}</i>`};
+let jCal=(l,ym,sel)=>{let at=d=>l.filter(x=>x.end===d),m=Math.max(1,...l.map(x=>Math.min(3,at(x.end).length)));
+  return kgrid(ym,'jcal','jday2',sel,d=>{let a=at(d),k=a.length>3?2:3;return a.slice(0,k).map(jEv).join('')+(a.length>k?`<i>+${a.length-k}</i>`:'')}).replace('card k-cal"',`card k-cal evc" style="--n:${m}"`)};
+function jYear(p){
+  let ys=U.jm.slice(0,4),n=+U.jm.slice(5),M=[...Array(12)].map((_,i)=>p.filter(x=>x.paid.slice(0,7)===ys+'-'+p2(i+1))),by=M.map(sumOf),mx=Math.max(1,...by),t=now().slice(0,7),m=M[n-1];
+  return `<section class="card ycd"><div class="yhd"><button class="ib" data-a="jy" data-v="-1" aria-label="이전 해">${PREV}</button><button class="yb0" data-a="jy" data-v="0" aria-label="${ys}년, 누르면 이번 달로">${ys}년</button><button class="ib" data-a="jy" data-v="1" aria-label="다음 해">${NEXT}</button><span>모두 <em>${won(by.reduce((a,b)=>a+b,0))}</em></span></div>
+  <div class="yls" role="group" aria-label="달 고르기">${by.map((w,i)=>{let ym=ys+'-'+p2(i+1);return `<button data-a="jm" data-v="${ym}" aria-pressed="${n===i+1}" class="${w?'':'no'}" aria-label="${i+1}월 ${won(w)}"><b>${i+1}월</b><span><i style="width:${w?Math.max(4,w/mx*100):0}%"></i></span><em>${w?won(w):ym>t?'':'0원'}</em></button>`}).join('')}</div></section>`
+    +(m.length?ghs(n+'월에 입금된 작업',`${m.length}건 · ${won(sumOf(m))}`)+list(m.map(paidRow).join('')):empty(`${n}월에 입금된 작업이 없어요`,'money'))}
 V.jobs=()=>{
-  let t=now(),u=unpaid(),p=S.jobs.filter(x=>x.paid).sort((a,b)=>a.paid<b.paid?1:a.paid>b.paid?-1:b.at-a.at),h=head('jobs');
-  h+=jobAdd()+`<div class="chips">${[['do',`할 작업 ${u.length||''}`],['done','완료'],['sum','월별 결산']].map(([v,n])=>`<button data-a="seg" data-k="job" data-v="${v}" aria-pressed="${U.job===v}">${n}</button>`).join('')}</div>`;
+  let t=now(),u=unpaid(),p=S.jobs.filter(x=>x.paid).sort((a,b)=>a.paid<b.paid?1:a.paid>b.paid?-1:b.at-a.at),h=headX(head('jobs'),`<button class="rb fl" data-a="new" data-k="jobs" aria-label="새 작업 추가" title="새 작업 추가">${SVG(PLUS,19)}</button>`);
+  h+=`<div class="jtb"><div class="chips">${[['do',`할 작업 ${u.length||''}`],['done','완료'],['sum','월별 입금']].map(([v,n])=>`<button data-a="seg" data-k="job" data-v="${v}" aria-pressed="${U.job===v}">${n}</button>`).join('')}</div>${U.job==='sum'||U.pick?'':VIEW('jv')}</div>`;
+  if(U.job==='sum')return h+jYear(p);
+  /* 달력 : 할 작업에서는 그 달의 작업을 모두, 완료에서는 입금된 것만 작업일에 놓아요 */
+  if(jCalOn()&&!U.pick){let l=S.jobs.filter(x=>x.end.slice(0,7)===U.jwm&&(U.job==='do'||x.paid)).sort(byEnd),a=l.filter(x=>x.end===U.jd);
+    return h+khead(U.jwm,'jwm',`<small class="kms">${U.job==='do'?'작업':'완료'} ${l.length}건</small>`)+jCal(l,U.jwm,U.jd)+ghs(md(U.jd),a.length?a.length+'건':'')+(a.length?a.map(jobCard).join(''):`<p class="calno">이날은 ${U.job==='do'?'작업이':'완료한 작업이'} 없어요</p>`)}
   if(U.job==='do'){
     let up=u.filter(x=>x.end>=t),old=u.filter(x=>x.end<t).reverse();
-    if(!u.length)return h+empty(p.length?'할 작업을 모두 끝냈어요':'새 작업 추가를 눌러 보세요','jobs');
+    if(!u.length)return h+empty(p.length?'할 작업을 모두 끝냈어요':'제목 옆 + 단추로 첫 작업을 적어 보세요','jobs');
     if(up.length)h+=ghs('다가오는 작업',`${up.length}건 · ${won(sumOf(up))}`,selBtn(1))+up.map(jobCard).join('');
     if(old.length)h+=ghs('작업일이 지난 작업',`${old.length}건 · ${won(sumOf(old))}`,selBtn(!up.length))+old.map(jobCard).join('');
     return h}
-  if(U.job==='done'){
-    if(!p.length)return h+empty('입금 스위치를 켜면 여기로 모여요','money');
-    let g='',b='',first=1;p.forEach(x=>{let m=x.paid.slice(0,7);if(m!==g){if(b)h+=list(b);b='';g=m;let l=p.filter(y=>y.paid.slice(0,7)===m);h+=ghs((m.slice(0,4)===t.slice(0,4)?'':m.slice(0,4)+'년 ')+ +m.slice(5)+'월',`${l.length}건 · ${won(sumOf(l))}`,selBtn(first));first=0}b+=paidRow(x)});
-    return h+list(b)}
-  let ys=U.jm.slice(0,4),y=p.filter(x=>x.paid.slice(0,4)===ys),m=y.filter(x=>x.paid.slice(0,7)===U.jm),by=[...Array(12)].map((_,i)=>sumOf(y.filter(x=>+x.paid.slice(5,7)===i+1))),mx=Math.max(1,...by),n=+U.jm.slice(5);
-  h+=`<div class="mhead"><h2>${ys}년</h2><div><button class="ib" data-a="jy" data-v="-1" aria-label="이전 해">${PREV}</button><button class="btn gray" style="background:var(--chip)" data-a="jy" data-v="0">이번 달</button><button class="ib" data-a="jy" data-v="1" aria-label="다음 해">${NEXT}</button></div></div>`;
-  h+=`<section class="card"><span style="color:var(--sub)">${n}월에 입금된 금액</span><div class="num">${won(sumOf(m))}</div><div class="two"><span>작업<b>${m.length}건</b></span><span>${ys}년 전체<b>${won(sumOf(y))}</b></span></div><div class="yb" role="group" aria-label="달 고르기">${by.map((v,i)=>`<button data-a="jm" data-v="${ys}-${p2(i+1)}" aria-pressed="${n===i+1}" aria-label="${i+1}월 ${won(v)}"><span><i style="height:${v?Math.max(6,v/mx*100):0}%"></i></span>${i+1}</button>`).join('')}</div></section>`;
-  if(!m.length)return h+empty(`${n}월에 입금된 작업이 없어요`,'money');
-  let part=(k,t)=>{let c=new Map();m.forEach(x=>{let v=x[k]?canon(k,x[k]):'적지 않음';c.set(v,(c.get(v)||0)+(+x.amount||0))});if(c.size<2&&c.has('적지 않음'))return '';return `<section class="card hf"><h2>${t}</h2>${[...c].sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="cat"><div><span>${esc(k)}</span><span class="amt">${won(v)}</span></div><p><i style="width:${v/Math.max(1,sumOf(m))*100}%"></i></p></div>`).join('')}</section>`};
-  return h+part('org','재단별')+part('client','요청자별')+ghs(n+'월에 입금된 작업',m.length+'건')+list(m.map(paidRow).join(''))};
+  if(!p.length)return h+empty('입금 스위치를 켜면 여기로 모여요','money');
+  let g='',b='',first=1;p.forEach(x=>{let m=x.paid.slice(0,7);if(m!==g){if(b)h+=list(b);b='';g=m;let l=p.filter(y=>y.paid.slice(0,7)===m);h+=ghs((m.slice(0,4)===t.slice(0,4)?'':m.slice(0,4)+'년 ')+ +m.slice(5)+'월',`${l.length}건 · ${won(sumOf(l))}`,selBtn(first));first=0}b+=paidRow(x)});
+  return h+list(b)};
 let paidRow=x=>row('jobs',{id:x.id,title:jobName(x)},mdot([x.org,x.client].filter(v=>v&&v!==jobName(x)).concat((x.note||'').split('\n')[0]).map(esc)),dt(x.paid),`<span class="amt">${won(x.amount)}</span>`);
 V.jobset=()=>hero('부업 설정','고를 말을 정리해요','hold','jobs')+`<section class="card"><h2>공고문 기본 금액</h2><p class="hint" style="margin-bottom:8px">새 작업을 추가할 때 처음 적혀 있는 금액이에요.</p><div class="am"><button data-a="feeadd" data-v="-10000">−1만</button><input id="fee" inputmode="numeric" data-money value="${fee().toLocaleString('ko-KR')}" aria-label="기본 금액"><button data-a="feeadd" data-v="10000">+1만</button></div><button class="swt" role="switch" aria-checked="${!!S.meta.payLog}" data-a="paylog" style="margin-top:8px">${icon('money',30)}<b>번 돈을 가계부에도 적기<span class="s2">입금을 켠 날의 수입으로 들어가요</span></b><i></i></button></section>`
-  +Object.keys(OPT).map(k=>`<section class="card cts"><h2>${OPT[k]}</h2><p class="hint">누르면 목록에서 빠져요. 이미 적은 작업은 그대로예요.</p><div class="chips">${opts(k).map(v=>`<button data-a="optdel" data-k="${k}" data-v="${esc(v)}" aria-label="${esc(v)} 빼기">${esc(v)}${X}</button>`).join('')||'<span class="hint">아직 없어요</span>'}</div><form class="qin" data-opt="${k}"><input id="oi-${k}" maxlength="80" autocomplete="off" placeholder="쉼표로 여러 개를 한 번에" aria-label="${OPT[k]} 추가"><button class="qb">추가</button></form></section>`).join('');
+  +Object.keys(OPT).map(k=>`<section class="card cts"><h2>${OPT[k]}</h2><p class="hint">누르면 이름을 바꾸거나 목록에서 뺄 수 있어요.</p><div class="chips">${opts(k).map(v=>`<button data-a="opted" data-k="${k}" data-v="${esc(v)}" aria-label="${esc(v)} 고치기" aria-haspopup="dialog">${esc(v)}</button>`).join('')||'<span class="hint">아직 없어요</span>'}</div><form class="qin" data-opt="${k}"><input id="oi-${k}" maxlength="80" autocomplete="off" placeholder="쉼표로 여러 개를 한 번에" aria-label="${OPT[k]} 추가"><button class="qb">추가</button></form></section>`).join('');
 /* ===== 물 준 날 : 습관의 '식물 물주기'가 이 기록을 써요 ===== */
 let wlog=()=>S.log.water=S.log.water||{};
 let wdays=()=>Object.keys(wlog()).sort();
@@ -4204,7 +4244,7 @@ let A={
   planet:e=>{let c=qa('.sc1').find(c=>c.dataset.r===e.r);if(!c||c.classList.contains('on'))return go(e.r);let w=$('.spc');w.scrollTo({left:c.offsetLeft+c.offsetWidth/2-w.clientWidth/2,behavior:still()?'auto':'smooth'})},
   mmore:()=>{U.mx=!U.mx;render()},
   flt:e=>{U.f[e.k]=e.v;if(U.pick)U.pick=new Set();let c=$('.tool .chips').scrollLeft;render();$('.tool .chips').scrollLeft=c},
-  mon:e=>{U[e.k]=+e.v?shiftM(U[e.k],+e.v):now().slice(0,7);let t45={mm:'ms',sm:'sd',wm:'ws',evm:'evs',tdm:'tds'}[e.k];if(t45)U[t45]=U[e.k]===now().slice(0,7)?now():U[e.k]+'-01';if(U.pick)U.pick=new Set();if(e.k==='pm')U.ps='';if(e.k==='ym')U.sel=U.ym===now().slice(0,7)?now():U.ym+'-01';render()},
+  mon:e=>{U[e.k]=+e.v?shiftM(U[e.k],+e.v):now().slice(0,7);let t45={mm:'ms',sm:'sd',wm:'ws',evm:'evs',tdm:'tds',jwm:'jd'}[e.k];if(t45)U[t45]=U[e.k]===now().slice(0,7)?now():U[e.k]+'-01';if(U.pick)U.pick=new Set();if(e.k==='pm')U.ps='';if(e.k==='ym')U.sel=U.ym===now().slice(0,7)?now():U.ym+'-01';render()},
   day:e=>{U.sel=e.d;if(e.d.slice(0,7)!==U.ym)U.ym=e.d.slice(0,7);render()},
   hide:e=>{U.hide[e.k]=!U.hide[e.k];render()},
   qkind:e=>{U.qk=e.k;render();$('#qi').focus({preventScroll:true})},
@@ -4552,17 +4592,19 @@ let shAuto=(p,k)=>`${p||'풀필먼트'} ${k}`;
 let otS=n=>{n=+n||0;return n>=60?`${Math.floor(n/60)}시간${n%60?` ${n%60}분`:''}`:`${n}분`};
 let shSub=(x,d)=>mdot([d?+x.date.slice(8)+'일':'',[x.duty,x.floor].filter(Boolean).map(esc).join(' '),+x.inc?`인센 ${+x.inc}만`:'',+x.ot?`연장 ${otS(x.ot)}`:'',x.note?esc(x.note.split('\n')[0]):'']);
 let shRow=(x,d)=>row('shifts',{id:x.id,title:x.title},shSub(x,d)||(x.date>now()?'예정':''),shPill(x),shPay(x));
+/* ===== 풀필먼트 화면 (버전 83) : 단추는 제목 옆으로, 숫자와 입금 전은 카드 하나로 ===== */
+let shBtns=()=>`<button class="rb" data-a="spop" data-d="${U.sv==='cal'?U.sd:''}" aria-label="내 폼" title="내 폼">${SVG(STARP,19)}</button><button class="rb fl" data-a="new" data-k="shifts" aria-label="직접 적기" title="직접 적기">${SVG(PEN,18)}</button>`;
+let shLn=x=>{let s=shSub({...x,note:''});if(!String(x.title).includes(x.kind))s=mdot([x.kind,s]);
+  return sw('shifts',x.id,`<div class="row jl2"><span class="dyb ${x.date===now()?'td':''}"><b>${+x.date.slice(8)}</b>${W[D(x.date).getDay()]}</span><button class="tx" data-a="edit" data-k="shifts" data-id="${esc(x.id)}"><b>${esc(x.title)}</b>${s?`<span class="s">${s}</span>`:''}${x.note?`<span class="s">${esc(x.note.split('\n')[0])}</span>`:''}</button><span class="jr"><span class="amt">${won(shT(x))}</span><button class="pay ty" role="switch" aria-checked="${!!x.paid}" data-a="shpaid" data-id="${esc(x.id)}" aria-label="${esc(x.title)} 입금">입금<i></i></button></span></div>`)};
 function ship(){
-  let t=now(),all=S.shifts.filter(x=>x.date.slice(0,7)===U.sm).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:b.at-a.at),did=all.filter(x=>x.date<=t),soon=all.filter(x=>x.date>t),sum=l=>l.reduce((s,x)=>s+shT(x),0),ot=did.reduce((s,x)=>s+(+x.ot||0),0);
-  let h=two('spop','내 폼',S.forms.length,'shifts',U.sv==='cal'?U.sd:'')+khead(U.sm,'sm',VIEW('sv'))+sum3([['번 돈',won(sum(did))],['일한 날',new Set(did.map(x=>x.date)).size+'일'],['연장',ot?otS(ot):'없음']]);
-  if(soon.length)h+=`<p class="lead k-cp">앞으로 ${soon.length}번 더 하면 ${won(sum(soon))}이 더해져요.</p>`;
-  h+=shWaitBar();
-  if(U.sv==='cal'){
-    h+=kgrid(U.sm,'scal','sday',U.sd,d=>{let l=all.filter(x=>x.date===d);return l.slice(0,2).map(x=>{let c=SHC[x.kind]||SHC.주간;return `<i class="k-ev" style="color:${c[0]};background:${c[1]}">${x.kind==='파트타임'?'파트':x.kind}</i>`}).join('')+(l.length>2?`<i>+${l.length-2}</i>`:'')});
-    let l=all.filter(x=>x.date===U.sd);return h+`<h2 class="gh">${md(U.sd)}<small>${l.length?won(sum(l)):''}</small></h2>`+(l.length?list(l.map(x=>shRow(x)).join('')):'')+addBtn(`${dm(U.sd)}에 적기`,`data-a="spop" data-d="${U.sd}"`)}
-  let f=flt('shifts','all'),l=all.filter(x=>f==='all'||x.kind===f);
-  h+=`<div class="tool"><div class="chips">${['all',...SHK].map(k=>`<button data-a="flt" data-k="shifts" data-v="${k}" aria-pressed="${f===k}">${k==='all'?'전체':k+' '+all.filter(x=>x.kind===k).length}</button>`).join('')}</div></div>`;
-  return h+(l.length?list(l.map(x=>shRow(x,1)).join('')):none('shifts',all.length?'여기에 해당하는 기록이 없어요':'내 폼을 만들어 두면 한 번 눌러 적을 수 있어요'))}
+  let t=now(),all=S.shifts.filter(x=>x.date.slice(0,7)===U.sm).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:b.at-a.at),did=all.filter(x=>x.date<=t),soon=all.filter(x=>x.date>t),sum=l=>l.reduce((s,x)=>s+shT(x),0),ot=did.reduce((s,x)=>s+(+x.ot||0),0),w=shWait();
+  let h=khead(U.sm,'sm',VIEW('sv'))+`<section class="card shb"><div class="s1"><span>${+U.sm.slice(5)}월에 번 돈</span><b>${won(sum(did))}</b></div><div class="s2"><span>일한 날<b>${new Set(did.map(x=>x.date)).size}일</b></span><span>연장<b>${ot?otS(ot):'없음'}</b></span><span>예정<b>${soon.length?soon.length+'번':'없음'}</b></span></div>${w.length?`<div class="s3"><span>입금 전 <b>${w.length}건 · ${won(sum(w))}</b></span><button data-a="shall">모두 입금</button></div>`:''}</section>`;
+  if(U.sv==='cal'){let l=all.filter(x=>x.date===U.sd);
+    return h+kgrid(U.sm,'scal','sday',U.sd,d=>{let l=all.filter(x=>x.date===d);return l.slice(0,2).map(x=>{let c=SHC[x.kind]||SHC.주간;return `<i class="k-ev" style="color:${c[0]};background:${c[1]}">${x.kind==='파트타임'?'파트':x.kind}</i>`}).join('')+(l.length>2?`<i>+${l.length-2}</i>`:'')})
+      +ghs(md(U.sd),l.length?won(sum(l)):'')+(l.length?list(l.map(shLn).join('')):'<p class="calno">이날은 일한 기록이 없어요</p>')}
+  if(!all.length)return h+none('shifts','제목 옆 별 단추로 내 폼을 만들면 한 번 눌러 적을 수 있어요');
+  return h+(soon.length?ghs('예정',`${soon.length}번 · ${won(sum(soon))}`)+list([...soon].reverse().map(shLn).join('')):'')+(did.length?ghs('일한 날',did.length+'번')+list(did.map(shLn).join('')):'')}
+
 let kNum=(n,l,v,o,c)=>`<div class="f"><div class="lb2"><label for="k-${n}">${l}</label><span class="k-n"><input id="k-${n}" name="${n}" inputmode="decimal" autocomplete="off" maxlength="5" value="${esc(v||'')}" placeholder="직접"><u>${n==='inc'?'만원':'분'}</u></span></div><div class="k-nm ${c}">${o.map(i=>`<button type="button" data-a="knum" data-n="${n}" data-v="${i}" aria-pressed="${+v===i}">${i}</button>`).join('')}</div></div>`;
 let INC=[1,2,3,4,5,6,7,8,9,10],OTS=[5,10,15,20,25,30,35,40,45,50,55,60];
 function shForm(k,x,pre){
@@ -5046,17 +5088,25 @@ let pkHas=v=>JF[PK.k].some(x=>nk(x)===nk(v));
 let pkFit=()=>{let v=visualViewport,e=$('.slp');if(e&&v)e.style.setProperty('--kb',Math.max(0,Math.round(innerHeight-v.height-v.offsetTop))+'px')};
 if(window.visualViewport)['resize','scroll'].forEach(n=>visualViewport.addEventListener(n,pkFit));
 let pkNew=q=>tags(q).map(v=>v.replace(/\s+/g,' ').trim()).filter((v,i,a)=>v&&!same(PK.k,v)&&a.findIndex(y=>nk(y)===nk(v))===i);
+let pkSee=v=>{let e=qa('.sll [data-v]').find(b=>nk(b.dataset.v)===nk(v));if(e)e.closest('.slr').scrollIntoView({block:'nearest'})};
 function pkDraw(){
-  let k=PK.k,q=$('#pki').value.trim(),all=[...PK.top,...opts(k)].filter((v,i,a)=>a.findIndex(y=>nk(y)===nk(v))===i),l=q?all.filter(o=>fits(q,o)).sort((x,y)=>nk(y).startsWith(nk(q))-nk(x).startsWith(nk(q))):all,nw=PK.ed?[]:pkNew(q),e=$('.sll');
+  let k=PK.k,q=$('#pki').value.trim(),base=opts(k),gone=o=>!base.some(v=>nk(v)===nk(o)),all=[...base,...JF[k].filter(gone)].sort(koS),l=q?all.filter(o=>fits(q,o)):all,nw=PK.ed?[]:pkNew(q),e=$('.sll');
   let hl=o=>{let i=q?o.toLowerCase().indexOf(q.toLowerCase()):-1;return i<0?esc(o):esc(o.slice(0,i))+'<mark>'+esc(o.slice(i,i+q.length))+'</mark>'+esc(o.slice(i+q.length))};
+  let edR=o=>PK.rn===o?`<form class="slr rn" id="pkrf"><input id="pkr" value="${esc(o)}" maxlength="80" autocomplete="off" enterkeyhint="done" aria-label="${esc(o)} 새 이름"><button class="ok">바꾸기</button><button type="button" data-a="pkrx">취소</button></form>`
+    :`<div class="slr"><span>${hl(o)}</span><button type="button" class="pn" data-a="pkrn" data-v="${esc(o)}" aria-label="${esc(o)} 이름 바꾸기">${SVG(PEN,15)}이름</button>${gone(o)?'':`<button type="button" data-a="pkdel" data-v="${esc(o)}" aria-label="${esc(o)} 목록에서 빼기">빼기</button>`}</div>`;
   e.innerHTML=(nw.length?`<button type="button" class="slr nw" data-a="pkadd"><i>${SVG(PLUS,14)}</i><span>${nw.length>1?`${nw.map(v=>`‘${esc(v)}’`).join(', ')} ${nw.length}개 추가`:`‘${esc(nw[0])}’ 새로 추가`}</span></button>`:'')
-    +l.map(o=>PK.ed?`<div class="slr"><span>${hl(o)}</span><button type="button" data-a="pkdel" data-v="${esc(o)}" aria-label="${esc(o)} 목록에서 빼기">빼기</button></div>`:`<button type="button" class="slr" data-a="pkt" data-v="${esc(o)}" aria-pressed="${pkHas(o)}"><span>${hl(o)}</span><i>${SVG(TICK,14)}</i></button>`).join('')
-    ||'';
+    +l.map(o=>PK.ed?edR(o):`<button type="button" class="slr" data-a="pkt" data-v="${esc(o)}" aria-pressed="${pkHas(o)}"><span>${hl(o)}${gone(o)?'<small>목록에서 뺀 말</small>':''}</span><i>${SVG(TICK,14)}</i></button>`).join('');
   if(!l.length&&!nw.length)e.innerHTML='<p class="sle">아직 목록이 비어 있어요.<br>위 칸에 적고 추가를 누르면 계속 쌓여요.</p>';
-  $('.slq button').hidden=!q;$('.sln').textContent=PK.ed?'빼도 이미 적은 작업은 그대로예요.':PK.say||(PK.m?JF[k].length?`${JF[k].length}개 골랐어요`:'여러 개를 골라도 돼요':'')||`${all.length}개 중에서 골라요. 쉼표로 여러 개를 한 번에 추가할 수 있어요.`;
+  $('.slq button').hidden=!q;$('.sln').textContent=PK.say||(PK.ed?'이름을 바꾸면 이미 적은 공고문도 함께 바뀌어요. 빼기는 목록에서만 빠져요.':PK.m?JF[k].length?`${JF[k].length}개 골랐어요`:'여러 개를 골라도 돼요':`${all.length}개 중에서 골라요. 쉼표로 여러 개를 한 번에 추가할 수 있어요.`);
   $('.slh [data-a=pked]').textContent=PK.ed?'정리 끝':'목록 정리'}
+A.pkrn=e=>{PK.rn=e.v;PK.say='';let y=$('.sll').scrollTop;pkDraw();$('.sll').scrollTop=y;let r=$('#pkr');r.focus({preventScroll:true});r.setSelectionRange(r.value.length,r.value.length)};
+A.pkrx=()=>{PK.rn=PK.say='';let y=$('.sll').scrollTop;pkDraw();$('.sll').scrollTop=y};
+A.opted=e=>{let n=JOK.includes(e.k)?S.jobs.filter(x=>optOf(e.k,x).some(v=>nk(v)===nk(e.v))).length:[...S.shifts,...S.forms].filter(x=>nk(x[e.k])===nk(e.v)).length;
+  sheet(`<h2>${OPT[e.k]} 고치기</h2><form id="opren" data-k="${e.k}" data-v="${esc(e.v)}"><label class="f"><span>이름</span><input id="oprn" value="${esc(e.v)}" maxlength="80" autocomplete="off" enterkeyhint="done"></label><p class="hint" id="opsay" role="status">${n?`이 이름을 쓴 기록 ${n}개도 함께 바뀌어요.`:'아직 이 이름을 쓴 기록은 없어요.'}</p><div class="acts"><button type="button" class="btn gray" data-a="close">취소</button><button class="btn fill">바꾸기</button></div></form><button class="btn big red" style="margin-top:4px" data-a="opout" data-k="${e.k}" data-v="${esc(e.v)}">목록에서 빼기</button>`)};
+A.opout=e=>{close();A.optdel(e)};
+A.jday2=e=>{U.jd=e.d;keepY()};
 A.pk=e=>{
-  pkClose();let a=document.activeElement;if(a&&a.matches('input,textarea'))a.blur();PK={k:e.k,m:!!PKM[e.k],top:[...JF[e.k]],ed:0,say:'',b:document.querySelector(`.slk[data-k="${e.k}"]`)};
+  pkClose();let a=document.activeElement;if(a&&a.matches('input,textarea'))a.blur();PK={k:e.k,m:!!PKM[e.k],ed:0,rn:'',say:'',b:document.querySelector(`.slk[data-k="${e.k}"]`)};
   let w=document.createElement('div');w.id='pk';w.innerHTML=`<div class="slb" data-a="pkx"></div><div class="slp ${PK.m?'multi':''}" role="dialog" aria-modal="true" aria-label="${OPT[e.k]} 고르기"><div class="slh"><b>${OPT[e.k]}</b><button type="button" data-a="pked"></button><button type="button" class="ok" data-a="pkx">완료</button></div><div class="slq">${SVG(LENS,18)}<input id="pki" autocomplete="off" autocorrect="off" enterkeyhint="done" placeholder="찾거나 새로 적어 보세요" aria-label="${OPT[e.k]} 찾거나 새로 적기"><button type="button" data-a="pkc" aria-label="적은 글 지우기">${X}</button></div><p class="sln" role="status"></p><div class="sll"></div></div>`;
   document.body.append(w);pkDraw();if(matchMedia('(hover:hover)').matches)$('#pki').focus({preventScroll:true})};
 function pkClose(){if(!PK)return;let k=PK.k;PK=null;let w=$('#pk');if(w)w.remove();let b=document.querySelector(`.slk[data-k="${k}"]`);if(b){b.closest('.cb').outerHTML=pkField(k);document.querySelector(`.slk[data-k="${k}"]`).focus({preventScroll:true})}}
@@ -5065,19 +5115,19 @@ A.pkx=()=>{let q=PK.ed?'':$('#pki').value.trim(),l=q?pkNew(q):[];
   if(l.length){if(!opts(PK.k).some(o=>fits(q,o)))A.pkadd();else if(PK.warn!==q){PK.warn=q;PK.say=`‘${q}’은(는) 아직 목록에 없어요. 새로 추가하거나 아래에서 골라 주세요.`;return pkDraw()}}
   pkClose()};
 A.pkc=()=>{let i=$('#pki');i.value='';pkDraw();i.focus({preventScroll:true})};
-A.pked=()=>{PK.ed=!PK.ed;PK.say='';pkDraw()};
+A.pked=()=>{PK.ed=!PK.ed;PK.rn=PK.mg=PK.say='';pkDraw()};
 A.pkt=e=>{dirty=true;let k=PK.k,on=pkHas(e.v),rest=JF[k].filter(x=>nk(x)!==nk(e.v));PK.say='';
-  if(PK.m){JF[k]=on?rest:[...JF[k],e.v];let q=$('#pki');if(q.value&&!on){q.value='';if(!PK.top.includes(e.v))PK.top.unshift(e.v)}let y=$('.sll').scrollTop;pkDraw();$('.sll').scrollTop=y;return}
+  if(PK.m){JF[k]=on?rest:[...JF[k],e.v];let q=$('#pki');if(q.value&&!on){q.value=''}let y=$('.sll').scrollTop;pkDraw();$('.sll').scrollTop=y;return}
   JF[k]=on?[]:[e.v];if(on)pkDraw();else pkClose()};
 /* 새로 추가 : 창은 열어 둬서 이어서 계속 적을 수 있어요 */
-A.pkadd=()=>{let i=$('#pki'),k=PK.k,l=pkNew(i.value);if(!l.length)return;optSave(k,l);dirty=true;PK.top.unshift(...l);
+A.pkadd=()=>{let i=$('#pki'),k=PK.k,l=pkNew(i.value);if(!l.length)return;optSave(k,l);dirty=true;
   if(PK.m)JF[k]=[...JF[k],...l];else if(l.length===1)JF[k]=l;
-  i.value='';PK.say=`${l.length>1?l.length+'개를':`‘${l[0]}’`} 목록에 추가했어요. 이어서 더 적어도 돼요.`;pkDraw();$('.sll').scrollTop=0;i.focus({preventScroll:true})};
-A.pkdel=e=>{let k=PK.k;dropOpt(k,e.v);PK.top=PK.top.filter(x=>nk(x)!==nk(e.v));save();let y=$('.sll').scrollTop;pkDraw();$('.sll').scrollTop=y};
+  i.value='';PK.say=`${l.length>1?l.length+'개를':`‘${l[0]}’`} 목록에 추가했어요. 이어서 더 적어도 돼요.`;pkDraw();pkSee(l[0]);i.focus({preventScroll:true})};
+A.pkdel=e=>{let k=PK.k;dropOpt(k,e.v);PK.say='';save();let y=$('.sll').scrollTop;pkDraw();$('.sll').scrollTop=y};
 document.addEventListener('input',e=>{if(e.target.id==='pki'&&PK){PK.say='';pkDraw();$('.sll').scrollTop=0}});
 /* 엔터 : 똑같은 것이 있으면 고르고, 없으면 새로 추가해요 */
 function pkKey(e){
-  if(e.key==='Escape'){pkClose();return true}
+  if(e.key==='Escape'){if(PK.rn)A.pkrx();else pkClose();return true}
   if(e.key==='Tab'){let l=[...document.querySelectorAll('.slp button,.slp input')].filter(b=>!b.hidden),i=l.indexOf(document.activeElement);if(i<0||(e.shiftKey?!i:i===l.length-1)){e.preventDefault();l[e.shiftKey?l.length-1:0].focus()}return true}
   if(e.key!=='Enter'||e.target.id!=='pki')return false;e.preventDefault();if(e.isComposing||e.keyCode===229||PK.ed)return true;
   let q=e.target.value.trim(),s=q&&same(PK.k,q);if(!q)pkClose();else if(s){if(pkHas(s))A.pkc();else A.pkt({v:s})}else A.pkadd();return true}
@@ -5243,7 +5293,7 @@ function pcMenu(r,b,P){
   if(top){top.classList.add('pcu');if(hd){let u=pcEl('pcuh');u.append(hd);b.prepend(u);u.after(top)}else b.prepend(top);hd=null}
   else if(r==='money'&&hd){let u=pcEl('pcuh');u.append(hd);b.prepend(u);hd=null}
   let k=[...b.children].filter(e=>!e.matches('.pcuh,.pcu')),g=null,gl=null,rest=[];
-  k.forEach(e=>{if(e.matches('.qk:not(.q2),.k-two,.tool,.k-tg,.srch,.k-hd,.k-anb')||e.matches('.chips')&&r==='jobs')bar.append(e);else rest.push(e)});
+  k.forEach(e=>{if(e.matches('.qk:not(.q2),.k-two,.tool,.k-tg,.srch,.k-hd,.k-anb')||e.matches('.jtb'))bar.append(e);else if(e.matches('.shb')){e.classList.add('pbx');a.append(e)}else rest.push(e)});
   if(r==='weights'&&hd){let v=hd.querySelector('.k-v2');if(v)bar.append(v);hd.remove()}
   let end=()=>{if(g&&pcCard[r]&&g.children.length<3&&!U.pick&&!(r==='jobs'&&U.job!=='do')){let [t,q]=pcCard[r];g.insertAdjacentHTML('beforeend',`<button class="pcad n${g.children.length}" data-a="new" data-k="${q}">${SVG(PLUS,18)}${t}</button>`)}g=null},
     panel=()=>{if(!gl){gl=pcEl('pcgl');m.append(gl)}return gl};
@@ -5508,15 +5558,16 @@ BTM.addEventListener('change',()=>{if(S){if(!btOn())applyTheme(myTheme());btGo()
 function pane(){
   if(!pcOn())return;let b=$('#app .pcb');if(!b||U.r==='all')return;let r=U.r==='todo'?U.todo:U.r==='rec'?U.rec:U.r==='memo'?U.nt:U.r,sg=b.querySelector(':scope>.seg'),mk=(c,t='div')=>{let e=document.createElement(t);e.className=c;return e};
   if(sg)$('.pcm').append(sg);
-  if(PCM[r]&&!(r==='events'&&U.evv==='cal'||r==='todos'&&U.tdv==='cal'||r==='weights'&&U.wv==='cal'||r==='money'&&U.gb==='list'&&U.gv==='cal'||r==='shifts'&&U.sv==='cal'))return pcMenu(r,b,PCM[r]());
-  let k=[...b.children],m=mk('pcx'),a=mk('pcs','aside'),cal=r==='cal'||r==='events'&&U.evv==='cal'||r==='todos'&&U.tdv==='cal'||r==='weights'&&U.wv==='cal'||r==='money'&&U.gb==='list'&&U.gv==='cal'||r==='shifts'&&U.sv==='cal',w=PCS[r],top=k.find(e=>e.matches('.k-s3'));
+  if(PCM[r]&&!(r==='events'&&U.evv==='cal'||r==='todos'&&U.tdv==='cal'||r==='weights'&&U.wv==='cal'||r==='money'&&U.gb==='list'&&U.gv==='cal'||r==='shifts'&&U.sv==='cal'||r==='jobs'&&jCalOn()))return pcMenu(r,b,PCM[r]());
+  let k=[...b.children],m=mk('pcx'),a=mk('pcs','aside'),cal=r==='cal'||r==='events'&&U.evv==='cal'||r==='todos'&&U.tdv==='cal'||r==='weights'&&U.wv==='cal'||r==='money'&&U.gb==='list'&&U.gv==='cal'||r==='shifts'&&U.sv==='cal'||r==='jobs'&&jCalOn(),w=PCS[r],top=k.find(e=>e.matches('.k-s3'));
   if(r==='money'){w=U.gb==='an'?1:U.gv==='cal'&&U.gb==='list'?['mcat']:U.gb==='list'?['mcal','mcat']:['mcat']}
   if(r==='weights'||r==='periods')w=[];
   if(top&&['money','shifts','weights'].includes(r)){top.classList.add('pcu');let hd=k.find(e=>e.matches('.k-hd'));if(hd){let u=mk('pcuh');u.append(hd);b.prepend(u);u.after(top)}else b.prepend(top)}
+  if(cal&&(r==='shifts'||r==='jobs')){let u=mk('pcuh');u.append(...k.filter(e=>e.matches('.jtb,.k-hd')));b.prepend(u);let q=k.find(e=>e.matches('.shb'));if(q){q.classList.add('pbx');a.append(q)}}
   k=k.filter(e=>e.isConnected&&e.parentNode===b&&!e.matches('.pcuh,.pcu'));
   if(w===2){m.classList.add('tw9');m.append(...k);b.append(m);b.classList.add('wide');return}
   let cut=k.length;
-  if(cal){let i=k.findIndex(e=>e.matches('h2.gh'));if(i>=0)cut=i;let x=mk('card pbx pcy','section');x.append(...k.slice(cut).filter(e=>!e.matches('.card:not(.li)')));a.append(x);k.slice(cut).forEach(e=>{if(e.parentNode===b)a.append(e)});w=r==='cal'?['events']:r==='events'?['todos']:r==='todos'?['prog','habits']:r==='shifts'?[]:w}
+  if(cal){let i=k.findIndex(e=>e.matches('h2.gh'));if(i>=0)cut=i;let x=mk('card pbx pcy','section');x.append(...k.slice(cut).filter(e=>!e.matches('.card:not(.li)')));a.append(x);k.slice(cut).forEach(e=>{if(e.parentNode===b)a.append(e)});w=r==='cal'?['events']:r==='events'?['todos']:r==='todos'?['prog','habits']:r==='shifts'?[]:r==='jobs'?['pay']:w}
   else if(r==='weights'){k.filter(e=>e.matches('.card:not(.li)')).forEach(e=>{e.classList.add('pbx');a.append(e)})}
   else if(r==='periods'){let i=k.findIndex(e=>e.id==='pcal');let c=k.slice(i+1),n=c.findIndex(e=>!e.matches('.card')),f=n<0?c:c.slice(0,n),g=n<0?[]:c.slice(n);f.forEach(e=>{e.classList.add('pbx');a.append(e)});if(g.length){let x=mk('card pbx pcy','section');x.append(...g);a.append(x)}}
   if(r==='weights')a.querySelectorAll('.card:has(>.num)').forEach(e=>e.classList.add('pbx'));m.append(...k.slice(0,cut).filter(e=>e.parentNode===b));m.classList.toggle('one',r!=='today');if(r==='today')m.classList.add('cds');
@@ -5597,7 +5648,7 @@ function up57(){if(S.meta.g57)return false;S.meta.g57=1;if(offL().includes('memo
 /* ===== 풀필먼트와 공고문을 따로 (버전 58) ===== */
 SAY.shifts=()=>{let n=S.shifts.filter(x=>x.date.slice(0,7)===U.sm&&x.date<=now()).length;return [n?`${+U.sm.slice(5)}월에 ${n}번 일했어요`:'일한 날을 한 번에 적어요','hold','shifts']};
 TILE.shifts=()=>{let t=now(),n=S.shifts.filter(x=>x.date.slice(0,7)===t.slice(0,7)&&x.date<=t).length;return n?`${+t.slice(5,7)}월 ${n}번`:'기록 전'};
-V.shifts=()=>head('shifts')+ship();
+V.shifts=()=>headX(head('shifts'),shBtns())+ship();
 /* 날짜 없는 할 일은 오늘 것으로 */
 let dateTodos=()=>{let n=0;S.todos.forEach(x=>{if(!x.done&&!x.date){x.date=now();setBase(x);n++}});return n};
 /* 메모와 아이디어에서 찾기 : 적는 칸 옆 돋보기를 누르면 찾는 칸이 나와요 */
@@ -5776,10 +5827,10 @@ document.addEventListener('keydown',e=>{
   if(ASK&&e.key==='Escape')return askClose();
   if(e.key==='Escape'&&modal())tryClose()});
 let tx=null,ty,tk;
-document.addEventListener('touchstart',e=>{let c=e.target.closest('#cal,#pcal,#kcal,#scal,#wcal,#ecal,#tcal');tx=c?e.touches[0].clientX:null;tk=c&&{pcal:'pm',kcal:'mm',scal:'sm',wcal:'wm',ecal:'evm',tcal:'tdm'}[c.id]||'ym';ty=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchstart',e=>{let c=e.target.closest('#cal,#pcal,#kcal,#scal,#wcal,#ecal,#tcal,#jcal');tx=c?e.touches[0].clientX:null;tk=c&&{pcal:'pm',kcal:'mm',scal:'sm',wcal:'wm',ecal:'evm',tcal:'tdm',jcal:'jwm'}[c.id]||'ym';ty=e.touches[0].clientY},{passive:true});
 document.addEventListener('touchend',e=>{if(tx===null)return;let c=e.changedTouches[0],dx=c.clientX-tx;tx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(c.clientY-ty)*1.5)A.mon({k:tk,v:dx<0?1:-1})},{passive:true});
 let seen=now();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkNew();if(db&&S)adopt().catch(()=>false).then(c=>{if(c)redraw();plan(0)})}if(!document.hidden&&seen!==now()){let made=runFixed();if(made.length)setTimeout(()=>tellFixed(made),400);if(tidyTodos())save();seen=now();U.sel=U.ms=U.sd=U.ws=U.evs=U.tds=seen;U.evm=U.tdm=U.sm=U.ym=U.mm=U.hm=U.wm=U.jm=U.pm=seen.slice(0,7);if(!modal()&&!U.qv)render()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkNew();if(db&&S)adopt().catch(()=>false).then(c=>{if(c)redraw();plan(0)})}if(!document.hidden&&seen!==now()){let made=runFixed();if(made.length)setTimeout(()=>tellFixed(made),400);if(tidyTodos())save();seen=now();U.sel=U.ms=U.sd=U.ws=U.evs=U.tds=U.jd=seen;U.jwm=U.evm=U.tdm=U.sm=U.ym=U.mm=U.hm=U.wm=U.jm=U.pm=seen.slice(0,7);if(!modal()&&!U.qv)render()}});
 WIDE.addEventListener('change',()=>{if($('.drawer'))close();redraw()});
 /* ===== 움직임 (버전 32, 모든 디자인) =====
    기록을 다루는 코드는 그대로 두고, 화면을 그리기 전과 후의 위치를 비교해 짧게 이어 줘요.
@@ -6022,7 +6073,7 @@ addEventListener('pointerdown',e=>{if(!modal())return;trace('누름',trEl(e.targ
   setTimeout(()=>{removeEventListener('pointermove',m,true);if(mv||pressed||tapped!==n||layN!==l||!modal())return;dead=[...dead.filter(q=>at-q<9000),at];if(dead.length>=2)stuck()},900)},true);
 addEventListener('click',alive,true);
 /* 앱 관리에서 기록 복사하기 */
-A.trcopy=async()=>{let t=`하루 v82 ${SK} ${isPhone()?'phone':'pc'} ${icAlone()?'app':'web'}\n${navigator.userAgent}\n`+TR.join('\n');try{await navigator.clipboard.writeText(t);toast('복사했어요. 대화창에 붙여 넣어 주세요')}catch(e){toast('복사하지 못했어요')}};
+A.trcopy=async()=>{let t=`하루 v83 ${SK} ${isPhone()?'phone':'pc'} ${icAlone()?'app':'web'}\n${navigator.userAgent}\n`+TR.join('\n');try{await navigator.clipboard.writeText(t);toast('복사했어요. 대화창에 붙여 넣어 주세요')}catch(e){toast('복사하지 못했어요')}};
 {let v0=V.set;V.set=()=>v0()+`<section class="card"><h2>앱이 멈췄을 때</h2><p class="hint" style="margin:4px 0 12px">멈춘 적이 있다면 눌러서 복사해 주세요. 누른 단추와 시각만 있고, 적은 글은 들어 있지 않아요.</p><button class="btn big gray" data-a="trcopy">멈춤 기록 복사</button></section>`}
 (async()=>{
   try{db=await openDB();let o=await load();if(o)S=Object.assign(blank(),o);migrate(S);mgBase();noteBack()}
