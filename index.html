@@ -2266,6 +2266,14 @@ body.moon{overflow:hidden}body.moon .fab,body.moon #mini,body.mofl .tabs:not(.pk
 .mopc{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(318px,.85fr);gap:16px;padding:0 28px 24px;max-width:1700px;width:100%;margin:0 auto}.mocd{background:var(--pp);border-radius:24px;padding:18px 22px;overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#e6d8ca transparent}.pc{overflow:hidden;background:#f3e9dd}.mocd .mot2{margin-bottom:10px!important}.mocd .monv{margin-bottom:8px}.mocd .moch{flex-wrap:wrap;margin:0 0 6px;padding:0}.mocd .mosl{margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:2px 0}.mocd .mosl button{width:auto}.pc .moaq,.pc .motd{margin-top:4px}.mocd:first-child{padding-bottom:10px}
 @media (hover:hover){.mogr button:not(:disabled):hover,.mog4 button:not([aria-pressed=true]):hover,.morw:hover b{background:var(--gr)}.morw:hover b{background:none;text-decoration:underline;text-underline-offset:3px}}
 @media (prefers-reduced-motion:reduce){.mojr .nw,.mogr .nw>:first-child{animation:none}}
+/* 버전 80 : 글자 칸이 16px보다 작으면 아이폰이 화면을 저절로 확대해서 누르는 자리가 어긋나요 */
+@media (pointer:coarse){input:not([type=radio]):not([type=checkbox]):not([type=range]):not([type=color]):not(#_#_),textarea:not(#_#_),select:not(#_#_){font-size:16px!important}}
+/* 마음 고르기와 묶음 : 옆으로 밀지 않고 한눈에 */
+.mosl{display:flex;flex-direction:column;gap:6px;overflow:visible;margin:0;padding:0}.mosr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:20px;padding:7px 4px 6px}.mosl .mosr button{width:auto;min-width:0;font-size:12.5px;overflow:hidden}
+.moch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;overflow:visible;margin:0 0 4px;padding:0}.moch button,.moch button:has(i){flex-direction:column;justify-content:center;gap:2px;height:62px;padding:0;border-radius:18px;font-size:12.5px;line-height:1.3;white-space:nowrap;letter-spacing:-.02em}
+.mocd .mosl{display:flex;gap:6px}.mocd .moch{display:grid;gap:4px}
+@media (min-width:1500px){.mocd .mosl{display:grid;grid-template-columns:1fr 1fr}}
+.mocd .mosl{gap:5px}.mocd .mosr{padding:2px 4px 3px;border-radius:16px}.mocd:first-child .moaq{margin-top:0}.mocd:first-child .moaq h3{margin-bottom:3px!important}
 </style>
 <style data-skin="plush" media="not all">
 /* 털 인형 (버전 56, 테마는 62). 털 방석은 그림(p-f-색.webp)을 9칸으로 나눠 가장자리에 둘러요 */
@@ -2480,7 +2488,9 @@ let LISTS=['events','jobs','todos','habits','notes','links','money','weights','p
 let blank=()=>{let o={app:'haru',v:1,log:{},meta:{}};LISTS.forEach(k=>o[k]=[]);o.trash=[];return o};
 let S=blank(), db=null;
 function openDB(){return new Promise((ok,no)=>{let r=indexedDB.open('haru',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
-function load(){return new Promise((ok,no)=>{let r=db.transaction('kv').objectStore('kv').get('state');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+/* 앱을 나갔다 오면 아이폰이 저장소 연결을 끊을 때가 있어서, 끊겼으면 다시 열어 읽어요 */
+async function load(){try{return await load0()}catch(e){db=await openDB();return load0()}}
+function load0(){return new Promise((ok,no)=>{let r=db.transaction('kv').objectStore('kv').get('state');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
 function save(){
   if(!db){toast('저장할 수 없는 브라우저예요. Safari 일반 모드에서 열어 주세요');return}
   tidyTodos();
@@ -5342,11 +5352,11 @@ function moCal(s){
   return `<div class="moca" style="--c:${s}px"><div class="modw">${[...W].map(d=>`<span>${d}</span>`).join('')}</div><div class="mogr">${'<i></i>'.repeat(new Date(y,m-1,1).getDay())}${[...Array(n)].map((_,i)=>{let d=MO.ym+'-'+p2(i+1),x=g.get(d);
     return `<button data-a="moday" data-d="${d}" class="${d===t?'td':''}${x&&MO.just===d?' nw':''}" ${d>t?'disabled':''} aria-label="${md(d)}${x?' '+esc(moOf(x.mood,x.cu).n):d>t?'':' 적기'}">${x?moI(x.mood,s,x.cu):`<u></u>`}<em>${i+1}</em></button>`}).join('')}</div></div>`}
 let moAsk=()=>{let t=now(),x=moOn(t);return x?`<button class="motd" data-a="moday" data-d="${t}" style="background:${moOf(x.mood,x.cu).c}">${moI(x.mood,54,x.cu)}<span><small>오늘의 마음</small><b>${esc(moOf(x.mood,x.cu).n)}</b></span>${CHEV}</button>`
-  :`<div class="moaq"><h3>오늘은 어떤 마음이에요?</h3><div class="mosl">${[...Object.keys(MOM),...moMy().map(f=>'u:'+f.id)].map(k=>`<button data-a="moq" data-v="${esc(k)}">${moI(k,pcOn()?44:52)}<span>${esc(moOf(k).n)}</span></button>`).join('')}</div></div>`};
+  :`<div class="moaq"><h3>오늘은 어떤 마음이에요?</h3><div class="mosl">${MOG.map(([n,c],g)=>`<div class="mosr" role="group" aria-label="${n} 마음" style="background:${c}66">${[...Object.keys(MOM),...moMy().map(f=>'u:'+f.id)].filter(k=>moOf(k).g===g).map(k=>`<button data-a="moq" data-v="${esc(k)}">${moI(k,46)}<span>${esc(moOf(k).n)}</span></button>`).join('')}</div>`).join('')}</div></div>`};
 let moNo=t=>`<div class="mono"><img src="${dollSrc('cloud',moNt())}" alt=""><p>${t}</p></div>`;
 let moRow=x=>{let m=moOf(x.mood,x.cu);return `<button class="morw" data-a="moday" data-d="${x.date}">${moI(x.mood,50,x.cu)}<span><small>${+x.date.slice(8)}일 ${W[D(x.date).getDay()]}요일</small><b>${esc(m.n)}</b><em>${esc(x.memo.replace(/\s+/g,' '))}</em></span></button>`};
 let moLst=()=>{let a=moIn(MO.ym),l=MO.g<0?a:a.filter(x=>moOf(x.mood,x.cu).g===MO.g);
-  return `<div class="moch" role="group" aria-label="마음 묶음">${[['전체'],...MOG].map(([n],i)=>`<button data-a="mogp" data-v="${i-1}" aria-pressed="${MO.g===i-1}">${i?moSp(['joy','calm','sad','mad'][i-1],24):''}${n}</button>`).join('')}</div>${l.length?`<div class="molt">${l.map(moRow).join('')}</div>`:moNo(a.length?'이 묶음의 마음은 아직 없어요':'이 달에는 적은 마음이 없어요')}`};
+  return `<div class="moch" role="group" aria-label="마음 묶음">${[['전체'],...MOG].map(([n],i)=>`<button data-a="mogp" data-v="${i-1}" aria-pressed="${MO.g===i-1}">${moSp(['pals','joy','calm','sad','mad'][i],30)}${n}</button>`).join('')}</div>${l.length?`<div class="molt">${l.map(moRow).join('')}</div>`:moNo(a.length?'이 묶음의 마음은 아직 없어요':'이 달에는 적은 마음이 없어요')}`};
 /* 병 속에 쌓기 : 늘 같은 자리에 쌓이게 정해진 난수를 써요 */
 let moPc={};
 function moPile(l,w,h){
@@ -5767,7 +5777,7 @@ let tx=null,ty,tk;
 document.addEventListener('touchstart',e=>{let c=e.target.closest('#cal,#pcal,#kcal,#scal,#wcal,#ecal,#tcal');tx=c?e.touches[0].clientX:null;tk=c&&{pcal:'pm',kcal:'mm',scal:'sm',wcal:'wm',ecal:'evm',tcal:'tdm'}[c.id]||'ym';ty=e.touches[0].clientY},{passive:true});
 document.addEventListener('touchend',e=>{if(tx===null)return;let c=e.changedTouches[0],dx=c.clientX-tx;tx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(c.clientY-ty)*1.5)A.mon({k:tk,v:dx<0?1:-1})},{passive:true});
 let seen=now();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkNew();if(db&&S)adopt().then(c=>{if(c)redraw();plan(0)})}if(!document.hidden&&seen!==now()){let made=runFixed();if(made.length)setTimeout(()=>tellFixed(made),400);if(tidyTodos())save();seen=now();U.sel=U.ms=U.sd=U.ws=U.evs=U.tds=seen;U.evm=U.tdm=U.sm=U.ym=U.mm=U.hm=U.wm=U.jm=U.pm=seen.slice(0,7);if(!modal()&&!U.qv)render()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkNew();if(db&&S)adopt().catch(()=>false).then(c=>{if(c)redraw();plan(0)})}if(!document.hidden&&seen!==now()){let made=runFixed();if(made.length)setTimeout(()=>tellFixed(made),400);if(tidyTodos())save();seen=now();U.sel=U.ms=U.sd=U.ws=U.evs=U.tds=seen;U.evm=U.tdm=U.sm=U.ym=U.mm=U.hm=U.wm=U.jm=U.pm=seen.slice(0,7);if(!modal()&&!U.qv)render()}});
 WIDE.addEventListener('change',()=>{if($('.drawer'))close();redraw()});
 /* ===== 움직임 (버전 32, 모든 디자인) =====
    기록을 다루는 코드는 그대로 두고, 화면을 그리기 전과 후의 위치를 비교해 짧게 이어 줘요.
@@ -5932,6 +5942,86 @@ A.fxset=e=>{S.meta.fx=e.v==='0'?0:e.v;save();let y=scrollY;render();scrollTo(0,y
 {let s,t;try{s=localStorage.getItem('haru-skin');t=localStorage.getItem({friends:'haru-theme11',cloud:'haru-theme',mint:'haru-theme27',isle:'haru-theme42',sea:'haru-theme44',room:'haru-theme45',fur:'haru-theme70',plush:'haru-theme56'}[skinKey(s)]||'haru-theme17')||(DFT[s]||localStorage.getItem('haru-theme'))}catch(e){}dress(s,t)}
 history.scrollRestoration='manual';
 let tellFixed=m=>toast(`고정 내역 ${m.length}건을 가계부에 적었어요`,()=>{U.mm=now().slice(0,7);go('quicks')},'보러 가기');
+/* ===== 버전 80 : 글 쓰다 멈추지 않게 =====
+   아이폰은 글 쓰다 다른 앱에 다녀오거나 키보드가 닫힌 뒤에, 화면에 보이는 단추와 실제로 눌리는 자리가 어긋날 때가 있어요.
+   그래서 돌아올 때마다 자리를 맞추고, 손을 뗐는데 누름이 안 들어오면 대신 눌러 줘요 */
+let vvOff=()=>{let v=window.visualViewport;return !!v&&(v.offsetTop>1||v.offsetLeft>1||Math.abs(v.scale-1)>.01)};
+let fitView=()=>{
+  if(!matchMedia('(pointer:coarse)').matches)return;
+  let a=document.activeElement;if(!a||!a.matches('input,textarea')){let y=scrollY;if(vvOff()){scrollTo(0,y+1);scrollTo(0,y)}}
+  /* 떠 있는 창의 누르는 자리를 다시 계산하게 해요. 글자 칸과 커서는 건드리지 않아요 */
+  let s=$('.sheet,.slp,.mow,.tkw');if(s){s.style.willChange='transform';requestAnimationFrame(()=>requestAnimationFrame(()=>{s.style.willChange=''}))}};
+let fitT=0,fitSoon=()=>{clearTimeout(fitT);fitT=setTimeout(fitView,320)};
+document.addEventListener('focusout',fitSoon);addEventListener('pageshow',fitSoon);addEventListener('orientationchange',fitSoon);
+/* 창을 끌어내리던 중에 앱을 나가면, 창이 내려간 채로 남지 않게 */
+let dragOff=()=>{let p=P;P=null;pressed=false;if(p&&p.g){p.g.style.transition='';p.g.style.transform=''}if(p&&p.dr){p.dr.style.transition='';p.dr.style.transform=''}if(p&&p.w&&p.on)shut(p.w)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){dragOff();composing=false;draftNow()}else fitSoon()});
+addEventListener('pagehide',()=>draftNow());
+/* 누름이 빠졌을 때 대신 눌러 주기 : 창 안의 단추만 */
+let TB=null,tapped=0,tapBox='#layer button,#layer .dim,#ask button,#ask .dpd,#dp button,#dp .dpd,#pk button,.mow button';
+addEventListener('touchstart',e=>{let b=e.touches.length===1&&e.target.closest&&e.target.closest(tapBox),t=e.touches[0];TB=b?{b,x:t.clientX,y:t.clientY,at:Date.now()}:null},{passive:true,capture:true});
+addEventListener('touchmove',e=>{let t=e.touches[0];if(TB&&Math.hypot(t.clientX-TB.x,t.clientY-TB.y)>10)TB=null},{passive:true,capture:true});
+addEventListener('touchcancel',()=>{TB=null},true);
+addEventListener('touchend',()=>{let t=TB;TB=null;if(!t||Date.now()-t.at>600)return;let n=tapped;
+  setTimeout(()=>{if(tapped!==n||!t.b.isConnected||t.b.disabled)return;t.b.click();lateB=t.b;lateAt=Date.now()},420)},{passive:true,capture:true});
+let lateB=null,lateAt=0;
+addEventListener('click',e=>{tapped++;/* 대신 눌러 준 뒤에 늦게 들어온 누름은 한 번 더 세지 않아요 */
+  if(e.isTrusted&&lateB&&Date.now()-lateAt<800&&(lateB===e.target||lateB.contains(e.target)||!lateB.isConnected)){lateB=null;e.preventDefault();e.stopImmediatePropagation()}},true);
+/* ----- 쓰던 글 임시 보관 -----
+   적는 동안 이 기기에만 잠깐 적어 두고, 저장하거나 버리면 지워요. 앱이 꺼졌다 켜지면 이어 쓸 수 있어요 */
+let DRK='haru-draft',drT=0,drMine=false,drOk=()=>cur&&T[cur.k]&&!FORM45[cur.k]&&cur.k!=='jobs'&&$('#form');
+let draftNow=()=>{clearTimeout(drT);if(!drOk()||!dirty||formNow()===form0)return;let v={},f=new FormData($('#form'));T[cur.k].f.forEach(([n,,t])=>{v[n]=t==='days'?f.getAll(n):String(f.get(n)??'')});
+  if(!T[cur.k].f.some(([n,,t])=>['text','area','url'].includes(t)&&v[n].trim()))return draftGone();
+  try{localStorage.setItem(DRK,JSON.stringify({k:cur.k,id:cur.id,kind:cur.kind,v,at:Date.now()}));drMine=true}catch(e){}};
+let draftGone=()=>{clearTimeout(drT);drMine=false;try{localStorage.removeItem(DRK)}catch(e){}};
+document.addEventListener('input',e=>{if(e.target.closest('#form')&&drOk()){clearTimeout(drT);drT=setTimeout(draftNow,400)}});
+{let c0=close;close=()=>{let on=drOk();c0();clearTimeout(drT);if(on&&drMine)draftGone()}}
+let draftAsk=()=>{let d,bk=false;try{bk=!!sessionStorage.getItem('haru-back');sessionStorage.removeItem('haru-back')}catch(e){}try{d=JSON.parse(localStorage.getItem(DRK)||'null')}catch(e){}
+  if(!d||!T[d.k]||modal())return;if(Date.now()-d.at>7*864e5)return draftGone();
+  let go2=()=>{
+    let x=d.id&&find(d.k,d.id);form(d.k,x?{...x,...d.v}:null,x?null:{...d.v,...(d.k==='notes'?{kind:d.kind}:{})});if(d.k==='notes')cur.kind=d.kind;form0='';dirty=true;draftNow()};
+  if(bk){go2();return toast('화면이 막혀서 새로 열었어요. 쓰던 글은 그대로예요')}
+  toast(`쓰던 ${jo(d.k==='notes'?R[page('notes',{kind:d.kind})].n:T[d.k].n,'이','가')} 남아 있어요`,go2,'이어 쓰기');
+  clearTimeout(tt);tt=setTimeout(()=>$('#toast').innerHTML='',12000)};
+/* ===== 버전 81 : 입력만 되고 단추가 다 막힐 때 스스로 풀기 =====
+   단추 누름이 앱까지 안 오면 앱은 막힌 줄도 몰라요. 그래서 세 가지를 해요.
+   1. 앱을 나갈 때 커서를 거두고, 돌아오면 창을 화면에 새로 얹어요
+   2. 창을 여러 번 눌렀는데 아무 일도 안 일어나면 창을 새로 얹고, 그래도 안 되면 쓰던 글을 보관하고 앱을 새로 열어 그 글로 돌아와요
+   3. 언제 무엇이 눌렸는지 짧게 적어 둬요. 글 내용은 적지 않아요 */
+let TRK='haru-trace',TR=[],trT=0;try{TR=JSON.parse(localStorage.getItem(TRK)||'[]')}catch(e){}
+let trOut=()=>{clearTimeout(trT);trT=0;try{localStorage.setItem(TRK,JSON.stringify(TR))}catch(e){}};
+let trace=(n,x='')=>{TR.push([new Date().toTimeString().slice(0,8),n,x].join(' ').trim());if(TR.length>160)TR.splice(0,TR.length-160);if(!trT)trT=setTimeout(trOut,1500)};
+let trEl=t=>{if(!t||!t.closest)return '화면';let b=t.closest('button,input,textarea,select,.dim,.dpd');return b?(b.dataset&&b.dataset.a)||b.name||b.className||b.tagName:t.id||t.className||t.tagName};
+let trVV=()=>{let v=window.visualViewport;return `y${Math.round(scrollY)}`+(v?` v${Math.round(v.offsetTop)}/${Math.round(v.height)}/${v.scale.toFixed(2)} h${innerHeight}`:'')};
+addEventListener('error',e=>trace('오류',String(e.message).slice(0,140)+' '+e.lineno));addEventListener('unhandledrejection',e=>trace('오류2',String(e.reason&&e.reason.message||e.reason).slice(0,140)));
+['touchcancel','pointercancel'].forEach(n=>addEventListener(n,()=>trace(n),true));
+/* 창을 화면에 새로 얹기 : 적던 글, 고른 것, 스크롤은 그대로예요 */
+let relay=()=>{let l=$('#layer'),s=$('.sheet');if(!s)return;let a=document.activeElement,t=a&&l.contains(a)&&a.matches('input,textarea')?a:null,p=t&&t.selectionStart,y=[...l.querySelectorAll('*')].filter(n=>n.scrollTop).map(n=>[n,n.scrollTop]);
+  s.style.animation='none';let d=l.querySelector('.dim');if(d)d.style.animation='none';let n=l.nextSibling;l.remove();void document.body.offsetHeight;document.body.insertBefore(l,n);y.forEach(([n,v])=>n.scrollTop=v);
+  let c=scrollY;scrollTo(0,c+1);scrollTo(0,c);if(t&&!document.hidden){t.focus({preventScroll:true});try{t.setSelectionRange(p,p)}catch(e){}}};
+let awayAt=0;
+document.addEventListener('visibilitychange',()=>{trace(document.hidden?'나감':'돌아옴',(modal()?'창 ':'')+trVV());
+  if(document.hidden){awayAt=Date.now();let a=document.activeElement;if(matchMedia('(pointer:coarse)').matches&&a&&a.matches('.sheet input,.sheet textarea'))a.blur();trOut();return}
+  if(modal()&&!DP&&!PK&&!ASK)setTimeout(()=>{if($('.sheet')&&!DP&&!PK&&!ASK)relay()},60)});
+/* 눌렀는데 아무 일도 없는 횟수. 손가락과 마우스 모두 봐요 */
+let miss=[],dead=[],deadN=0,alive=()=>{dead=[];deadN=0},layN=0;
+new MutationObserver(()=>{layN++}).observe($('#layer'),{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','aria-pressed','aria-checked']});
+addEventListener('click',e=>{if(modal())trace('클릭',trEl(e.target))},true);
+/* 글은 써지면서 단추만 막히는 일이라, 글을 적어도 막힌 횟수는 지우지 않아요 */document.addEventListener('input',()=>{miss=[]});document.addEventListener('change',e=>{if(e.target.matches('select,[type=radio],[type=checkbox]'))alive()});document.addEventListener('scroll',()=>{dead=[]},true);
+let stuck=()=>{deadN++;trace('막힘',deadN+' '+trVV());dead=[];
+  if(deadN<2){relay();return}
+  deadN=0;trOut();if(!drOk())return relay();draftNow();if(!drMine)return relay();
+  let n=0;try{n=+sessionStorage.getItem('haru-fix')||0}catch(e){}if(Date.now()-n<6e4)return relay();
+  try{sessionStorage.setItem('haru-fix',Date.now());sessionStorage.setItem('haru-back','1')}catch(e){return relay()}location.reload()};
+addEventListener('pointerdown',e=>{if(!modal())return;trace('누름',trEl(e.target)+` ${Math.round(e.clientX)},${Math.round(e.clientY)}`);
+  let t=e.target,b=t.closest&&t.closest('button:not(:disabled),.dim,.dpd'),n=tapped,l=layN,at=Date.now(),x=e.clientX,y=e.clientY,mv=false;if(!b&&e.pointerType==='touch'){/* 보이는 단추와 눌리는 자리가 어긋나면 엉뚱한 곳만 눌려요 */miss=[...miss.filter(q=>at-q<4000),at];if(miss.length>=4){miss=[];trace('헛누름',trVV());setTimeout(relay,200)}}
+  if(!b||e.button)return;
+  let m=q=>{if(Math.hypot(q.clientX-x,q.clientY-y)>10)mv=true};addEventListener('pointermove',m,true);
+  setTimeout(()=>{removeEventListener('pointermove',m,true);if(mv||pressed||tapped!==n||layN!==l||!modal())return;dead=[...dead.filter(q=>at-q<9000),at];if(dead.length>=2)stuck()},900)},true);
+addEventListener('click',alive,true);
+/* 앱 관리에서 기록 복사하기 */
+A.trcopy=async()=>{let t=`하루 v81 ${SK} ${isPhone()?'phone':'pc'} ${icAlone()?'app':'web'}\n${navigator.userAgent}\n`+TR.join('\n');try{await navigator.clipboard.writeText(t);toast('복사했어요. 대화창에 붙여 넣어 주세요')}catch(e){toast('복사하지 못했어요')}};
+{let v0=V.set;V.set=()=>v0()+`<section class="card"><h2>앱이 멈췄을 때</h2><p class="hint" style="margin:4px 0 12px">멈춘 적이 있다면 눌러서 복사해 주세요. 누른 단추와 시각만 있고, 적은 글은 들어 있지 않아요.</p><button class="btn big gray" data-a="trcopy">멈춤 기록 복사</button></section>`}
 (async()=>{
   try{db=await openDB();let o=await load();if(o)S=Object.assign(blank(),o);migrate(S);mgBase();noteBack()}
   catch(e){db=null;setTimeout(()=>toast('이 브라우저에서는 기록이 저장되지 않아요'),300)}
@@ -5948,7 +6038,7 @@ let tellFixed=m=>toast(`고정 내역 ${m.length}건을 가계부에 적었어�
   /* 색을 새로 고치면서, 민트 그대로 쓰던 기기는 한 번만 라벤더로 시작해요 */
   if(db&&!S.meta.g35){S.meta.g35=1;if(!S.meta.theme27||S.meta.theme27==='mint'){S.meta.theme27='grape'}save()}
   wear();render();if(got&&db)takeText(got);else if(made.length)tellFixed(made);else setTimeout(tip,1200);
-  plan(50);setTimeout(checkNew,1500);try{if(sessionStorage.getItem('haru-new')){sessionStorage.removeItem('haru-new');toast('새 버전으로 바꿨어요')}}catch(e){}
+  plan(50);setTimeout(checkNew,1500);if(db&&!got){let b=0;try{b=sessionStorage.getItem('haru-back')}catch(e){}setTimeout(draftAsk,b?50:1600)};try{if(sessionStorage.getItem('haru-new')){sessionStorage.removeItem('haru-new');toast('새 버전으로 바꿨어요')}}catch(e){}
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
