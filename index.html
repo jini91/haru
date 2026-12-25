@@ -4113,14 +4113,12 @@ function jobForm(x,pre){
   ${pkField('memo')}
   <label class="f"><span>비고</span><textarea name="note" placeholder="자유롭게 적어 두세요">${esc(v.note||'')}</textarea></label>
   <div class="cb" role="group" aria-label="진행 상태"><span class="lb">진행 상태</span><div class="opts">${STEP.map(s=>`<label><input type="radio" name="status" value="${s}" ${(v.status||'대기')===s?'checked':''}><span>${s}</span></label>`).join('')}</div></div>
-  ${v.paid?`${dateF('paid','입금된 날',v.paid,1)}`:''}
   <p class="err" id="err" role="alert" hidden></p><div class="acts stick"><button type="button" class="btn gray" data-a="close">취소</button><button class="btn fill">저장</button></div></form>${nw?'':'<button class="btn big red" style="margin-top:4px" data-a="del">삭제</button>'}`);
   cur={k:'jobs',id:nw?null:x.id};}
 function submitJob(fm){
   let id=cur.id&&find('jobs',cur.id)?cur.id:null,g=k=>JF[k].join(', '),fd=new FormData(fm),end=$('#jend').value||plus(now(),1);
   let v={client:g('client'),org:g('org'),title:g('title'),memo:g('memo'),note:String(fd.get('note')||'').trim(),amount:$('#jam').value.replace(/[^\d]/g,'')||'0',end,status:fd.get('status')||'대기'};
   if(!v.client&&!v.org&&!v.title){let e=$('#err');e.textContent='요청자, 재단, 진행 항목 중 하나는 골라 주세요';e.hidden=false;return}
-  if(id&&fd.has('paid'))v.paid=fd.get('paid');
   ['client','org','title','memo'].forEach(k=>JF[k].forEach(t=>keepOpt(k,t)));
   if(!id){close();return addJob(v)}
   let x=find('jobs',id),mv=x.end!==end,y=scrollY;v.date=x.date&&x.date<x.end&&x.end===end?x.date:end;Object.assign(x,v);save();close();render();if(mv){scrollTo(0,y);follow(id)}toast('수정했어요')}
@@ -4184,12 +4182,12 @@ let jEv=x=>{let c=x.paid?['#0a6a4a','#c5f0df']:{'대기':['#4c4e59','#e6e8ef'],'
 let jCal=(l,ym,sel)=>{let at=d=>l.filter(x=>x.end===d),m=Math.max(1,...l.map(x=>Math.min(3,at(x.end).length)));
   return kgrid(ym,'jcal','jday2',sel,d=>{let a=at(d),k=a.length>3?2:3;return a.slice(0,k).map(jEv).join('')+(a.length>k?`<i>+${a.length-k}</i>`:'')}).replace('card k-cal"',`card k-cal evc" style="--n:${m}"`)};
 function jYear(p){
-  let ys=U.jm.slice(0,4),n=+U.jm.slice(5),M=[...Array(12)].map((_,i)=>p.filter(x=>x.paid.slice(0,7)===ys+'-'+p2(i+1))),by=M.map(sumOf),mx=Math.max(1,...by),t=now().slice(0,7),m=M[n-1];
+  let ys=U.jm.slice(0,4),n=+U.jm.slice(5),M=[...Array(12)].map((_,i)=>p.filter(x=>x.end.slice(0,7)===ys+'-'+p2(i+1))),by=M.map(sumOf),mx=Math.max(1,...by),t=now().slice(0,7),m=M[n-1];
   return `<section class="card ycd"><div class="yhd"><button class="ib" data-a="jy" data-v="-1" aria-label="이전 해">${PREV}</button><button class="yb0" data-a="jy" data-v="0" aria-label="${ys}년, 누르면 이번 달로">${ys}년</button><button class="ib" data-a="jy" data-v="1" aria-label="다음 해">${NEXT}</button><span>모두 <em>${won(by.reduce((a,b)=>a+b,0))}</em></span></div>
   <div class="yls" role="group" aria-label="달 고르기">${by.map((w,i)=>{let ym=ys+'-'+p2(i+1);return `<button data-a="jm" data-v="${ym}" aria-pressed="${n===i+1}" class="${w?'':'no'}" aria-label="${i+1}월 ${won(w)}"><b>${i+1}월</b><span><i style="width:${w?Math.max(4,w/mx*100):0}%"></i></span><em>${w?won(w):ym>t?'':'0원'}</em></button>`}).join('')}</div></section>`
-    +(m.length?ghs(n+'월에 입금된 작업',`${m.length}건 · ${won(sumOf(m))}`)+list(m.map(paidRow).join('')):empty(`${n}월에 입금된 작업이 없어요`,'money'))}
+    +(m.length?ghs(n+'월에 한 작업',`${m.length}건 · ${won(sumOf(m))}`)+list(m.map(paidRow).join('')):empty(`${n}월에는 입금된 작업이 없어요`,'money'))}
 V.jobs=()=>{
-  let t=now(),u=unpaid(),p=S.jobs.filter(x=>x.paid).sort((a,b)=>a.paid<b.paid?1:a.paid>b.paid?-1:b.at-a.at),h=headX(head('jobs'),`<button class="rb fl" data-a="new" data-k="jobs" aria-label="새 작업 추가" title="새 작업 추가">${SVG(PLUS,19)}</button>`);
+  let t=now(),u=unpaid(),p=S.jobs.filter(x=>x.paid).sort((a,b)=>a.end<b.end?1:a.end>b.end?-1:b.at-a.at),h=headX(head('jobs'),`<button class="rb fl" data-a="new" data-k="jobs" aria-label="새 작업 추가" title="새 작업 추가">${SVG(PLUS,19)}</button>`);
   h+=`<div class="jtb"><div class="chips">${[['do',`할 작업 ${u.length||''}`],['done','완료'],['sum','월별 입금']].map(([v,n])=>`<button data-a="seg" data-k="job" data-v="${v}" aria-pressed="${U.job===v}">${n}</button>`).join('')}</div>${U.job==='sum'||U.pick?'':VIEW('jv')}</div>`;
   if(U.job==='sum')return h+jYear(p);
   /* 달력 : 할 작업에서는 그 달의 작업을 모두, 완료에서는 입금된 것만 작업일에 놓아요 */
@@ -4202,10 +4200,10 @@ V.jobs=()=>{
     if(old.length)h+=ghs('작업일이 지난 작업',`${old.length}건 · ${won(sumOf(old))}`,selBtn(!up.length))+old.map(jobCard).join('');
     return h}
   if(!p.length)return h+empty('입금 스위치를 켜면 여기로 모여요','money');
-  let g='',b='',first=1;p.forEach(x=>{let m=x.paid.slice(0,7);if(m!==g){if(b)h+=list(b);b='';g=m;let l=p.filter(y=>y.paid.slice(0,7)===m);h+=ghs((m.slice(0,4)===t.slice(0,4)?'':m.slice(0,4)+'년 ')+ +m.slice(5)+'월',`${l.length}건 · ${won(sumOf(l))}`,selBtn(first));first=0}b+=paidRow(x)});
+  let g='',b='',first=1;p.forEach(x=>{let m=x.end.slice(0,7);if(m!==g){if(b)h+=list(b);b='';g=m;let l=p.filter(y=>y.end.slice(0,7)===m);h+=ghs((m.slice(0,4)===t.slice(0,4)?'':m.slice(0,4)+'년 ')+ +m.slice(5)+'월',`${l.length}건 · ${won(sumOf(l))}`,selBtn(first));first=0}b+=paidRow(x)});
   return h+list(b)};
-let paidRow=x=>row('jobs',{id:x.id,title:jobName(x)},mdot([x.org,x.client].filter(v=>v&&v!==jobName(x)).concat((x.note||'').split('\n')[0]).map(esc)),dt(x.paid),`<span class="amt">${won(x.amount)}</span>`);
-V.jobset=()=>hero('부업 설정','고를 말을 정리해요','hold','jobs')+`<section class="card"><h2>공고문 기본 금액</h2><p class="hint" style="margin-bottom:8px">새 작업을 추가할 때 처음 적혀 있는 금액이에요.</p><div class="am"><button data-a="feeadd" data-v="-10000">−1만</button><input id="fee" inputmode="numeric" data-money value="${fee().toLocaleString('ko-KR')}" aria-label="기본 금액"><button data-a="feeadd" data-v="10000">+1만</button></div><button class="swt" role="switch" aria-checked="${!!S.meta.payLog}" data-a="paylog" style="margin-top:8px">${icon('money',30)}<b>번 돈을 가계부에도 적기<span class="s2">입금을 켠 날의 수입으로 들어가요</span></b><i></i></button></section>`
+let paidRow=x=>row('jobs',{id:x.id,title:jobName(x)},mdot([x.org,x.client].filter(v=>v&&v!==jobName(x)).concat((x.note||'').split('\n')[0]).map(esc)),dt(x.end),`<span class="amt">${won(x.amount)}</span>`);
+V.jobset=()=>hero('부업 설정','고를 말을 정리해요','hold','jobs')+`<section class="card"><h2>공고문 기본 금액</h2><p class="hint" style="margin-bottom:8px">새 작업을 추가할 때 처음 적혀 있는 금액이에요.</p><div class="am"><button data-a="feeadd" data-v="-10000">−1만</button><input id="fee" inputmode="numeric" data-money value="${fee().toLocaleString('ko-KR')}" aria-label="기본 금액"><button data-a="feeadd" data-v="10000">+1만</button></div><button class="swt" role="switch" aria-checked="${!!S.meta.payLog}" data-a="paylog" style="margin-top:8px">${icon('money',30)}<b>번 돈을 가계부에도 적기<span class="s2">입금을 켜면 일한 날짜의 수입으로 들어가요</span></b><i></i></button></section>`
   +[...JOK,...SHO].map(k=>`<section class="card cts"><h2>${OPT[k]}</h2><p class="hint">누르면 이름을 바꾸거나 목록에서 뺄 수 있어요.</p><div class="chips">${opts(k).map(v=>`<button data-a="opted" data-k="${k}" data-v="${esc(v)}" aria-label="${esc(v)} 고치기" aria-haspopup="dialog">${esc(v)}</button>`).join('')||'<span class="hint">아직 없어요</span>'}</div><form class="qin" data-opt="${k}"><input id="oi-${k}" maxlength="80" autocomplete="off" placeholder="쉼표로 여러 개를 한 번에" aria-label="${OPT[k]} 추가"><button class="qb">추가</button></form></section>`).join('');
 /* ===== 물 준 날 : 습관의 '식물 물주기'가 이 기록을 써요 ===== */
 let wlog=()=>S.log.water=S.log.water||{};
@@ -5015,7 +5013,9 @@ let otS=n=>{n=+n||0;return n>=60?`${Math.floor(n/60)}시간${n%60?` ${n%60}분`:
 let shSub=(x,d)=>mdot([d?+x.date.slice(8)+'일':'',[x.duty,x.floor].filter(Boolean).map(esc).join(' '),+x.inc?`인센 ${+x.inc}만`:'',+x.ot?`연장 ${otS(x.ot)}`:'',x.note?esc(x.note.split('\n')[0]):'']);
 let shRow=(x,d)=>row('shifts',{id:x.id,title:x.title},shSub(x,d)||(x.date>now()?'예정':''),shPill(x),shPay(x));
 /* ===== 풀필먼트 화면 (버전 83) : 단추는 제목 옆으로, 숫자와 입금 전은 카드 하나로 ===== */
-let shBtns=()=>`<button class="rb" data-a="spop" data-d="${U.sv!=='list'?U.sd:''}" aria-label="내 폼" title="내 폼">${SVG(STARP,19)}</button><button class="rb fl" data-a="new" data-k="shifts" aria-label="직접 적기" title="직접 적기">${SVG(PEN,18)}</button>`;
+let shEnd=()=>U.sm<shiftM(now().slice(0,7),-5)?U.sm:'';
+let shDay=()=>U.sv==='list'&&U.sm===now().slice(0,7)?now():U.sd.slice(0,7)===U.sm?U.sd:U.sm+'-01';
+let shBtns=()=>`<button class="rb" data-a="spop" data-d="${shDay()}" aria-label="내 폼" title="내 폼">${SVG(STARP,19)}</button><button class="rb fl" data-a="new" data-k="shifts" aria-label="직접 적기" title="직접 적기">${SVG(PEN,18)}</button>`;
 let shLn=x=>{let s=shSub({...x,note:''});if(!String(x.title).includes(x.kind))s=mdot([x.kind,s]);
   return sw('shifts',x.id,`<div class="row jl2"><span class="dyb ${x.date===now()?'td':''}"><b>${+x.date.slice(8)}</b>${W[D(x.date).getDay()]}</span><button class="tx" data-a="edit" data-k="shifts" data-id="${esc(x.id)}"><b>${esc(x.title)}</b>${s?`<span class="s">${s}</span>`:''}${x.note?`<span class="s">${esc(x.note.split('\n')[0])}</span>`:''}</button><span class="jr"><span class="amt">${won(shT(x))}</span><button class="pay ty" role="switch" aria-checked="${!!x.paid}" data-a="shpaid" data-id="${esc(x.id)}" aria-label="${esc(x.title)} 입금">입금<i></i></button></span></div>`)};
 function ship(){
@@ -5030,10 +5030,10 @@ function ship(){
 let kNum=(n,l,v,o,c)=>`<div class="f"><div class="lb2"><label for="k-${n}">${l}</label><span class="k-n"><input id="k-${n}" name="${n}" inputmode="decimal" autocomplete="off" maxlength="5" value="${esc(v||'')}" placeholder="직접"><u>${n==='inc'?'만원':'분'}</u></span></div><div class="k-nm ${c}">${o.map(i=>`<button type="button" data-a="knum" data-n="${n}" data-v="${i}" aria-pressed="${+v===i}">${i}</button>`).join('')}</div></div>`;
 let INC=[1,2,3,4,5,6,7,8,9,10],OTS=[5,10,15,20,25,30,35,40,45,50,55,60];
 function shForm(k,x,pre){
-  let nw=!x,v={title:'',kind:'주간',amount:'',place:'',duty:'',floor:'',inc:'',ot:'',note:'',date:U.r==='cal'?U.sel:U.r==='shifts'&&U.sv!=='list'?U.sd:now(),...pre,...x},auto=shAuto(v.place,v.kind);if(!v.title)v.title=auto;KF={auto:v.title===auto};SHO.forEach(q=>JF[q]=v[q]?[v[q]]:[]);
+  let nw=!x,v={title:'',kind:'주간',amount:'',place:'',duty:'',floor:'',inc:'',ot:'',note:'',date:U.r==='cal'?U.sel:U.r==='shifts'?shDay():now(),...pre,...x},auto=shAuto(v.place,v.kind);if(!v.title)v.title=auto;KF={auto:v.title===auto};SHO.forEach(q=>JF[q]=v[q]?[v[q]]:[]);
   sheet(`<div class="hd97"><h2>${k==='forms'?(nw?'새 폼 만들기':'폼 고치기'):nw?'풀필먼트 적기':'풀필먼트 고치기'}</h2>${k==='shifts'&&nw&&S.forms.length&&!KB?`<button type="button" class="ld97" data-a="sload" aria-label="내 폼에서 불러오기" title="내 폼에서 불러오기">${SVG(STARP,21)}</button>`:''}</div><form id="form" class="k-f" novalidate>
   <div class="f"><span><label for="sht">제목</label></span><div class="k-won"><input id="sht" name="title" autocomplete="off" maxlength="60" value="${esc(v.title)}"><u class="k-au" id="shau" ${KF.auto?'':'hidden'}>자동</u></div></div>
-  ${k==='shifts'?`<div class="f"><span>날짜</span>${kDay(v.date,[0,1])}</div>`:''}${k==='shifts'&&v.paid?dateF('paid','입금된 날',v.paid,1):''}<div class="f"><span>근무</span>${kRad('kind',SHK,v.kind,'k-seg')}</div>${kAmt('금액','amount',v.amount,'')}
+  ${k==='shifts'?`<div class="f"><span>날짜</span>${kDay(v.date,[0,1])}</div>`:''}<div class="f"><span>근무</span>${kRad('kind',SHK,v.kind,'k-seg')}</div>${kAmt('금액','amount',v.amount,'')}
   ${pkField('place')}<div class="two97">${pkField('duty')}${pkField('floor')}</div>
   ${k==='shifts'?`<div class="two97">${npF('inc',v.inc)}${npF('ot',v.ot)}</div>`:''}
   <label class="f"><span>비고</span><textarea name="note" placeholder="길게 적어도 돼요">${esc(v.note)}</textarea></label>${k==='shifts'&&!KB?kSw('keep','이 내용을 폼으로 저장','다음부터 한 번에 채워져요'):''}
@@ -5692,16 +5692,16 @@ let PCS={todos:['prog','cal','habits'],events:['cal','todos'],habits:['todos','c
    입력칸과 고르는 버튼은 맨 위 한 줄(.pbar)에 모으고, 목록은 여러 칸으로 나누고, 남는 자리에는 이어지는 카드를 놓아요 */
 let PCV={events:'event',jobs:'job',todos:'todo',shifts:'ship',hol:'hol'};
 let pcVar=(k,n)=>{let c=PCV[k];return k==='hol'?n==='s'?'#fdebed':'var(--hol)':n==='s'?`var(--${c}-s,var(--${c}-bg))`:`var(--${c}-o,var(--${c}))`};
-let pcMade=(l,f)=>{let t=now().slice(0,7),m=[...Array(6)].map((_,i)=>shiftM(t,i-5)),v=m.map(y=>l(y)),x=Math.max(1,...v);return v.some(n=>n)?`<div class="pcbr">${v.map((n,i)=>`<span ${i===5?'class="on"':''} title="${+m[i].slice(5)}월 ${won(n)}"><b>${n?short(n):''}</b><i style="height:${Math.max(n?5:3,n/x*78)}px"></i>${+m[i].slice(5)}월</span>`).join('')}</div>`:pcMn(f)};
-let paidIn=ym=>sumOf(S.jobs.filter(x=>x.paid&&x.paid.slice(0,7)===ym));
+let pcMade=(l,f,e)=>{let t=e||now().slice(0,7),m=[...Array(6)].map((_,i)=>shiftM(t,i-5)),v=m.map(y=>l(y)),x=Math.max(1,...v);return v.some(n=>n)?`<div class="pcbr">${v.map((n,i)=>`<span ${i===5?'class="on"':''} title="${+m[i].slice(5)}월 ${won(n)}"><b>${n?short(n):''}</b><i style="height:${Math.max(n?5:3,n/x*78)}px"></i>${+m[i].slice(5)}월</span>`).join('')}</div>`:pcMn(f)};
+let paidIn=ym=>sumOf(S.jobs.filter(x=>x.paid&&x.end.slice(0,7)===ym));
 Object.assign(PCW,{
   week:()=>{let t=now(),e=plus(t,6),B=bars(t,e,1).filter(b=>PCV[b.k]&&!off(b.k)&&!(b.k==='jobs'&&b.g));for(let d=t;d<=e;d=plus(d,1))if(HOL[d])B.unshift({k:'hol',id:'',s:d,e:d,t:HOL[d]});
     return `<section class="card pbx pcwk"><h2>앞으로 7일</h2><div>${[...Array(7)].map((_,i)=>{let d=plus(t,i),l=B.filter(b=>b.k==='jobs'?b.e===d:b.s<=d&&b.e>=d);return `<div class="${i?'':'td'}"><button class="pcwd ${D(d).getDay()===0||HOL[d]?'r':''}" data-a="pcday" data-d="${d}" aria-label="${md(d)} 달력에서 보기">${i?W[D(d).getDay()]:'오늘'}<b>${+d.slice(8)}</b></button>${l.slice(0,3).map(b=>`<${b.id?`button data-a="edit" data-k="${b.k}" data-id="${esc(b.id)}"`:'span'} class="pcwe" style="background:${pcVar(b.k,'s')};color:${pcVar(b.k,'o')}">${b.time?`<small>${tm(b.time)}</small>`:''}${esc(b.t)}</${b.id?'button':'span'}>`).join('')}${l.length>3?`<button class="pcwm" data-a="pcday" data-d="${d}">${l.length-3}개 더</button>`:''}</div>`}).join('')}</div></section>`},
   heat:()=>{let t=now(),ym=t.slice(0,7),n=new Date(+ym.slice(0,4),+ym.slice(5),0).getDate(),D1=[...Array(n)].map((_,i)=>ym+'-'+p2(i+1));if(!S.habits.length)return '';
     return pcBox('pcht','이번 달 한눈에','',`<div class="pcho" style="--n:${n}"><b></b><div>${D1.map((d,i)=>`<small>${i===0||(i+1)%5===0?i+1:''}</small>`).join('')}</div><em></em></div>`+S.habits.map(h=>`<div class="pcho" style="--n:${n}"><b>${esc(h.title)}</b><div>${D1.map(d=>{let o=habitDone(h,d);return `<button data-a="habit" data-id="${esc(h.id)}" data-d="${d}" ${d>t?'disabled':''} class="${o?'on':''}${d===t?' td':''}" aria-pressed="${o}" aria-label="${esc(h.title)} ${md(d)}"></button>`}).join('')}</div><em>${D1.filter(d=>habitDone(h,d)).length}번</em></div>`).join(''),+ym.slice(5)+'월')},
-  jdone:()=>{let l=S.jobs.filter(x=>x.paid).sort((a,b)=>a.paid<b.paid?1:-1).slice(0,4);return l.length?`<section class="card pbx pcjd"><h2>최근에 끝낸 작업<button data-a="seg" data-k="job" data-v="done">모두 보기</button></h2>${l.map(paidRow).join('')}</section>`:''},
+  jdone:()=>{let l=S.jobs.filter(x=>x.paid).sort((a,b)=>a.end<b.end?1:-1).slice(0,4);return l.length?`<section class="card pbx pcjd"><h2>최근에 끝낸 작업<button data-a="seg" data-k="job" data-v="done">모두 보기</button></h2>${l.map(paidRow).join('')}</section>`:''},
   jbar:()=>pcBox('','달마다 번 돈','',pcMade(paidIn,'입금된 작업이 생기면 여기에 모여요'),'최근 6개월'),
-  sbar:()=>pcBox('','달마다 번 돈','',pcMade(ym=>S.shifts.filter(x=>x.date.slice(0,7)===ym&&x.date<=now()).reduce((a,x)=>a+shT(x),0),'일한 날을 적으면 여기에 모여요'),'최근 6개월'),
+  sbar:()=>pcBox('','달마다 번 돈','',pcMade(ym=>S.shifts.filter(x=>x.date.slice(0,7)===ym&&x.date<=now()).reduce((a,x)=>a+shT(x),0),'일한 날을 적으면 여기에 모여요',shEnd()),shEnd()?ymN(U.sm)+'까지 6개월':'최근 6개월'),
   mbar:()=>pcBox('','달마다 쓴 돈','',pcMade(spent,'쓴 돈을 적으면 여기에 모여요'),'최근 6개월'),
   wstat:()=>{let l=S.works.filter(x=>x.state==='done'),s=l.filter(x=>+x.star),c=WKIND.map(k=>[k,l.filter(x=>x.kind===k).length]).filter(x=>x[1]);return pcBox('','지금까지 본 작품','',`<b class="pcbn">${l.length}개</b>${c.map(([k,n])=>`<div class="pcl0">${k}<span>${n}개</span></div>`).join('')}${s.length?`<div class="pcl0">평균 별점<span>★ ${(s.reduce((a,x)=>a+ +x.star,0)/s.length).toFixed(1)}</span></div>`:''}`)},
   wlist:()=>[['now','보는 중','보고 있는 작품을 적어 두면 여기에 보여요'],['want','볼 거예요','다음에 볼 작품을 적어 두면 여기에 보여요']].map(([k,t,e])=>{let l=S.works.filter(x=>x.state===k).slice(0,3);return pcBox('',t,'',l.length?l.map(x=>`<button class="pcwi" data-a="edit" data-k="works" data-id="${esc(x.id)}">${cover(x)}<span><b>${esc(x.title)}</b><small>${mdot([esc(x.kind),esc(x.by||'')])}</small></span></button>`).join(''):pcMn(e),l.length?l.length+'개':'')}).join(''),
@@ -6114,7 +6114,7 @@ function showNew(k,x){let cv=CV[k];if(cv&&x.date&&U[cv[0]]==='cal'){U[cv[2]]=x.d
 /* 찾기에서 보여 줄 날짜 : 반복 일정은 다음 번 */
 let dateOf=(k,x)=>k==='events'?nextOcc(x,1):k==='jobs'?x.end:x.date;
 /* ===== 번 돈을 가계부에 (버전 60) =====
-   풀필먼트도 공고문도 입금된 날의 수입으로 적어요. lg 는 가계부에 넣은 내용이라, 바뀐 것만 고쳐 적고
+   입금을 켠 것만, 풀필먼트는 일한 날, 공고문은 작업일의 수입으로 적어요. lg 는 가계부에 넣은 내용이라, 바뀐 것만 고쳐 적고
    가계부에서 직접 고치거나 지운 것은 다시 건드리지 않아요 */
 let payCat=()=>[S.meta.pcat,'부업','외주','월급','기타'].find(c=>catsA().includes(c))||cats()[0];
 function ledger(){
@@ -6127,14 +6127,14 @@ function ledger(){
     let m=by[k].get(x.id),sig=[amt,date,title].join('|');
     if(!(amt>0)||!date||date>t){if(m&&(x.lg||k==='sid'||!date))cut(m);if(x.lg){delete x.lg;n++}return}
     if(x.lg===sig)return;
-    if(x.lg){if(m){m.amount=String(amt);m.date=date;m.title=title}}
+    if(x.lg){if(m){m.amount=String(amt);if(!m.hand&&m.date===x.lg.split('|')[1])m.date=date;m.title=title}}
     else if(!m){if(!on)return;
       /* 직접 적어 둔 같은 날 같은 금액의 수입이 있으면 새로 적지 않고 그것과 이어요 */
-      let d=S.money.find(y=>y.kind==='in'&&!y.sid&&!y.jid&&!y.fid&&y.date===date&&+y.amount===amt&&!used.has(y));
+      let d=S.money.find(y=>y.kind==='in'&&!y.sid&&!y.jid&&!y.fid&&(y.date===date||y.date===x.paid)&&+y.amount===amt&&!used.has(y));
       if(d){d[k]=x.id;d.hand=1;used.add(d)}else{let id=(k==='sid'?'sh-':'jb-')+x.id;S.trash=S.trash.filter(e=>!(e.k==='money'&&e.x.id===id));S.money.push({id,at:Date.now(),kind:'in',amount:String(amt),date,cat:payCat(),title,[k]:x.id})}}
     x.lg=sig;n++};
-  S.shifts.forEach(x=>put('sid',x,shT(x),x.paid||'',x.title||'풀필먼트'));
-  S.jobs.forEach(x=>put('jid',x,+x.amount||0,x.paid||'',jobName(x)));
+  S.shifts.forEach(x=>put('sid',x,shT(x),x.paid&&x.date>t?x.paid:x.paid?x.date:'',x.title||'풀필먼트'));
+  S.jobs.forEach(x=>put('jid',x,+x.amount||0,x.paid&&x.end>t?x.paid:x.paid?x.end:'',jobName(x)));
   /* 풀필먼트나 공고문 기록을 지우면 가계부에서도 빠지고, 되살리면 다시 들어와요 */
   let ids=new Set(S.shifts.map(x=>x.id));S.money.filter(m=>m.sid&&!ids.has(m.sid)).forEach(cut);
   S.trash.forEach(e=>{if((e.k==='jobs'||e.k==='shifts')&&e.x.lg){let m=S.money.find(m=>m[e.k==='jobs'?'jid':'sid']===e.x.id);if(m)cut(m);delete e.x.lg;n++}});
@@ -6142,11 +6142,11 @@ function ledger(){
 function up60(){if(S.meta.g60)return false;S.meta.g60=1;S.meta.payLog=true;return true}
 /* ===== 풀필먼트 입금 (버전 61) ===== */
 let shPay=x=>`<span class="shp"><span class="amt">${won(shT(x))}</span><button class="pay" role="switch" aria-checked="${!!x.paid}" data-a="shpaid" data-id="${esc(x.id)}" aria-label="${esc(x.title)} 입금">입금<i></i></button></span>`;
-A.shpaid=e=>{let x=find('shifts',e.id);if(!x)return;let old=x.paid||'';x.paid=old?'':now();save();keepY();if(x.paid)hop();toast(x.paid?`${won(shT(x))} 입금!${S.meta.payLog===false?'':' 가계부에도 적었어요'}`:'입금 전으로 되돌렸어요',()=>{x.paid=old;save();keepY()})};
+A.shpaid=e=>{let x=find('shifts',e.id);if(!x)return;let old=x.paid||'';x.paid=old?'':now();save();keepY();if(x.paid)hop();toast(x.paid?`${won(shT(x))} 입금!${S.meta.payLog===false?'':` 가계부 ${md(x.date)}에 적었어요`}`:'입금 전으로 되돌렸어요',()=>{x.paid=old;save();keepY()})};
 /* 이 달에 일했는데 아직 못 받은 것 */
 let shWait=()=>S.shifts.filter(x=>x.date.slice(0,7)===U.sm&&x.date<=now()&&!x.paid);
 let shWaitBar=()=>{let l=shWait();return l.length?`<div class="shw"><span>입금 전 <b>${l.length}건 · ${won(l.reduce((s,x)=>s+shT(x),0))}</b></span><button class="btn gray" data-a="shall">모두 입금</button></div>`:''};
-A.shall=()=>{let l=shWait();if(!l.length)return;l.forEach(x=>x.paid=now());save();keepY();hop();toast(`${l.length}건을 오늘 입금으로 적었어요`,()=>{l.forEach(x=>x.paid='');save();keepY()})};
+A.shall=()=>{let l=shWait();if(!l.length)return;l.forEach(x=>x.paid=now());save();keepY();hop();toast(`${l.length}건을 입금으로 바꿨어요. 돈은 일한 날짜로 들어가요`,()=>{l.forEach(x=>x.paid='');save();keepY()})};
 /* 버전 60에서 직접 적은 수입과 이어진 풀필먼트는 이미 받은 것으로 봐요 */
 function up61(){let n=0;S.money.forEach(m=>{if(!m.sid||m.hand||/^sh-/.test(m.id))return;m.hand=1;n++;let x=find('shifts',m.sid);if(x&&!x.paid)x.paid=m.date});return n}
 /* ===== 버전 62 : 작품이 나온 날, 정렬, 링크 한 줄, 새 창 ===== */
@@ -6500,7 +6500,7 @@ addEventListener('pointerdown',e=>{if(!modal())return;trace('누름',trEl(e.targ
   setTimeout(()=>{removeEventListener('pointermove',m,true);if(mv||pressed||tapped!==n||layN!==l||!modal())return;dead=[...dead.filter(q=>at-q<9000),at];if(dead.length>=2)stuck()},900)},true);
 addEventListener('click',alive,true);
 /* 앱 관리에서 기록 복사하기 */
-A.trcopy=async()=>{let t=`하루 v97 ${SK} ${isPhone()?'phone':'pc'} ${icAlone()?'app':'web'}\n${navigator.userAgent}\n`+TR.join('\n');try{await navigator.clipboard.writeText(t);toast('복사했어요. 대화창에 붙여 넣어 주세요')}catch(e){toast('복사하지 못했어요')}};
+A.trcopy=async()=>{let t=`하루 v98 ${SK} ${isPhone()?'phone':'pc'} ${icAlone()?'app':'web'}\n${navigator.userAgent}\n`+TR.join('\n');try{await navigator.clipboard.writeText(t);toast('복사했어요. 대화창에 붙여 넣어 주세요')}catch(e){toast('복사하지 못했어요')}};
 /* ===== 버전 84 : 빠른 추가를 한곳에, 달력 정리 ===== */
 let CLIP='<rect x="5.500" y="5" width="13" height="15.500" rx="3"/><path d="M9 5.200a3 2.200 0 0 1 6 0M12 10v6M9.300 13.400L12 16l2.700-2.600"/>',FLT='<path d="M4 7.500h8.500M17.500 7.500H20M4 16.500h2.500M11.500 16.500H20"/><circle cx="15" cy="7.500" r="2.500"/><circle cx="9" cy="16.500" r="2.500"/>';
 /* 제목 옆 동그란 추가 단추. 달력으로 보고 있으면 고른 날짜로 적어요 */
@@ -6901,7 +6901,7 @@ let j8=c=>{let p=c.querySelector('.pay'),t=c.querySelector('.t'),a=c.querySelect
   p.classList.add('st8');p.innerHTML=on?SVG(TICK,26):'입금';p.setAttribute('aria-label',on?'입금됐어요. 누르면 취소':'입금');c.append(p)};
 let jb8=b=>{let n=pcEl('n8 jb8'),m=pcEl('m8'),g=null;[...b.children].filter(e=>!e.matches('.note,.seg')).forEach(e=>{if(e.matches('.sw.box')){if(!g){g=pcEl('g8');m.append(g)}g.append(e)}else{g=null;m.append(e)}});
   g=m.querySelector('.g8');if(g&&!U.pick&&g.children.length%2)g.insertAdjacentHTML('beforeend',`<button class="ad8" data-a="add8">${SVG(PLUS,18)}새 작업 추가</button>`);
-  if(!U.pick){let l=S.jobs.filter(x=>x.paid).sort((a,b)=>a.paid<b.paid?1:-1).slice(0,4);if(l.length)m.insertAdjacentHTML('beforeend',`<h2 class="gh">최근에 끝낸 작업<button data-a="seg" data-k="job" data-v="done">모두 보기</button></h2><div class="g8">${l.map(jobCard).join('')}</div>`);pcPut(m,['week'])}
+  if(!U.pick){let l=S.jobs.filter(x=>x.paid).sort((a,b)=>a.end<b.end?1:-1).slice(0,4);if(l.length)m.insertAdjacentHTML('beforeend',`<h2 class="gh">최근에 끝낸 작업<button data-a="seg" data-k="job" data-v="done">모두 보기</button></h2><div class="g8">${l.map(jobCard).join('')}</div>`);pcPut(m,['week'])}
   qa('.card.jb',m).forEach(j8);let v=b.parentNode.querySelector('.jv8'),h=m.querySelector('.gh');n.append(m);let u=unpaid(),o=owed(),a=pcEl('pcs a8','aside');
   a.innerHTML=`<section class="card pbx py8"><div><p>받을 돈</p><strong>${won(sumOf(u))}</strong><small>남은 작업 ${u.length-o.length}건 · 입금 대기 ${o.length}건</small></div>${pcI('money',62)}</section>`+PCW.jbar()+pcCal();n.append(a);b.append(n)};
 /* ----- 본 작품 : 포스터 여섯 개씩 ----- */
@@ -7059,8 +7059,8 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||e.key
 /* ----- 달력 날짜를 누르면 : 빈 날은 바로 새로 적기, 적힌 날은 상세 창을 보여 주고 거기서 수정 (휴대폰, PC 모두) ----- */
 let DSC={events:x=>[['시간',tm(x.time)||'하루 종일'],['장소',x.place],['날짜',x.end&&x.end>x.date?`${md(x.date)} ~ ${md(x.end)}`:''],['반복',REP[x.repeat]],['메모',x.memo]],
   todos:x=>[['시간',tm(x.time)||'시간 없음'],['반복',REP[x.repeat]],['상태',x.done?'다 했어요':ug6(x)?'긴급':''],['메모',x.memo]],
-  jobs:x=>[['재단',x.org],['요청자',x.client],['금액',won(+x.amount||0)],['상태',x.paid?`${md(x.paid)} 입금`:x.status||'대기'],['비고',x.note]],
-  shifts:x=>[['근무',x.kind],['장소',[x.place,x.duty,x.floor].filter(Boolean).join(' ')],...(+x.inc?[['금액',won(+x.amount||0)],['인센티브',won(shT(x)-(+x.amount||0))],['합계',won(shT(x))]]:[['금액',won(shT(x))]]),['연장',+x.ot?otS(x.ot):''],['입금',x.paid?`${md(x.paid)} 입금`:'아직이에요'],['비고',x.note]],
+  jobs:x=>[['재단',x.org],['요청자',x.client],['금액',won(+x.amount||0)],['상태',x.paid?'완료, 입금됨':x.status||'대기'],['비고',x.note]],
+  shifts:x=>[['근무',x.kind],['장소',[x.place,x.duty,x.floor].filter(Boolean).join(' ')],...(+x.inc?[['금액',won(+x.amount||0)],['인센티브',won(shT(x)-(+x.amount||0))],['합계',won(shT(x))]]:[['금액',won(shT(x))]]),['연장',+x.ot?otS(x.ot):''],['입금',x.paid?'받았어요':'아직이에요'],['비고',x.note]],
   weights:x=>{let l=[...S.weights].sort((a,b)=>a.date<b.date?-1:1),p=l[l.indexOf(x)-1];return [['지난번보다',p?kgD(kgGap(x,p))+'kg':'첫 기록이에요'],['메모',x.memo]]},
   money:x=>[['구분',{out:'지출',in:'수입',mv:'이체'}[x.kind]||'지출'],['카테고리',x.cat],['금액',won(+x.amount||0)],['메모',x.memo]],
   periods:x=>[['기간',x.end?`${md(x.date)} ~ ${md(x.end)}`:'끝난 날은 아직 안 적었어요'],['메모',x.memo]]};
@@ -7084,7 +7084,7 @@ let NO9=new Set(),nfit=()=>qa('.jn2').forEach(b=>{let s=b.firstElementChild;b.cl
 noteShow=x=>x.note?`<button class="jn2 ${NO9.has(x.id)?'op9':''}" data-a="jnote" data-id="${esc(x.id)}" aria-expanded="${NO9.has(x.id)}" aria-label="비고: ${esc(x.note)}"><span>${esc(x.note)}</span><i>${CHEV}</i></button>`:'';
 {let j0=A.jnote;A.jnote=e=>{let b=qa('.jn2').find(b=>b.dataset.id===e.id);if(!b||!b.classList.contains('xj9'))return j0(e);let o=!NO9.has(e.id);o?NO9.add(e.id):NO9.delete(e.id);nset(b,o)};
 let r0=render;render=function(){r0();nfit()};addEventListener('resize',nfit)}
-paidRow=x=>row('jobs',{id:x.id,title:jobName(x)},`<span class="pn9">${mdot([x.org,x.client].filter(v=>v&&v!==jobName(x)).concat((x.note||'').split('\n')[0]).map(esc))}</span>`,dt(x.paid),`<span class="amt">${won(x.amount)}</span>`);
+paidRow=x=>row('jobs',{id:x.id,title:jobName(x)},`<span class="pn9">${mdot([x.org,x.client].filter(v=>v&&v!==jobName(x)).concat((x.note||'').split('\n')[0]).map(esc))}</span>`,dt(x.end),`<span class="amt">${won(x.amount)}</span>`);
 /* PC 풀필먼트 : 달력, 도장, 리스트를 한 페이지에. 휴대폰은 예전처럼 단추로 바꿔 봐요 */
 {let v0=VIEW;VIEW=(k,more)=>pcOn()&&k==='sv'?'':v0(k,more);let f0=V.shifts;V.shifts=(...a)=>{if(pcOn())U.sv='list';return f0(...a)}}
 let shPage=()=>{let o=$('#app .oc9.o-shifts');if(!o||$('#app .sl9'))return;let l=S.shifts.filter(x=>x.date.slice(0,7)===U.sm).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:b.at-a.at),w=document.createElement('div'),g=o.nextElementSibling;w.className='sl9';w.innerHTML=shStamp(l);w.firstElementChild.classList.add('pbx');o.after(w);if(g)w.append(g)};
