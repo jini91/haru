@@ -2740,6 +2740,25 @@ html:not(.dsk) #app .td9 .row b{font-size:14.5px!important;font-weight:600}html:
 
 .tdy9{flex:none;height:30px;min-height:0;padding:0 12px;border-radius:15px;background:var(--fill,#f2f3f6);color:var(--ink);font-size:12.5px;font-weight:600;white-space:nowrap}.k-hd .tdy9{margin-left:4px}.pcv .tdy9{height:26px;padding:0 10px;margin-right:4px;font-size:12px}.monv .tdy9{background:rgba(120,90,50,.1)}.pcv{align-items:center}
 @media (min-width:1100px) and (max-width:1259px),(max-width:1099px) and (min-width:700px) and (min-height:480px){.dsk #app .n8.ed3{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;gap:14px;align-items:start}.dsk #app .ed3>.m8{display:contents}.dsk #app#app .ed3>.pcs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;grid-column:1;grid-row:2;align-content:start}.dsk #app .ed3 .ls8{grid-column:1;grid-row:1}.dsk #app .ed3 .ed8{grid-column:2;grid-row:1/span 2}}
+/* ===== 버전 89.3 : PC 메뉴마다 가장 중요한 카드 하나에만 연한 포인트 색 ===== */
+html.dsk{--k9:color-mix(in srgb,var(--a8) 13%,#fff)}
+.dsk #app#app .key9{background:var(--k9)!important;box-shadow:none!important}
+.dsk #app#app .key9 :is(.sw,.sw>*,.li,.row){background:none!important}
+.dsk #app#app .key9 :is(.s2,.wi9,.da9 button){background:#fff!important}.dsk #app#app .key9 :is(.wi9,.da9 button):hover{background:color-mix(in srgb,#fff 60%,var(--k9))!important}
+.dsk #app#app .key9 .dn9{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--a8) 28%,#fff)}
+.dsk #app#app .key9 .pcpb{background:#fff}
+.ym9{display:inline-flex;align-items:center;gap:3px;min-height:0;margin:-4px -6px;padding:4px 6px;border-radius:10px;background:none;color:inherit;font:inherit;letter-spacing:inherit;white-space:nowrap}.ym9:hover{background:var(--g8)}.ym9 svg{width:15px;height:15px;transform:rotate(90deg);opacity:.55;flex:none}
+#ymp{position:fixed;z-index:90;display:grid;grid-template-columns:92px 216px;gap:10px;padding:12px;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 12px 36px rgba(30,40,80,.2)}
+#ymp button{min-height:36px;border-radius:12px;background:none;color:var(--ink);font-size:13.5px;font-weight:600}#ymp button:hover{background:var(--g8)}#ymp button[aria-pressed=true]{background:var(--a8);color:#fff}#ymp button:disabled{opacity:.3}#ymp .mm9 .td:not([aria-pressed=true]){color:var(--a8)}
+.yy9{position:relative;display:flex;flex-direction:column;gap:2px;height:196px;overflow-y:auto;padding-right:6px;border-right:1px solid var(--ln8)}.yy9 button{flex:none}.mm9{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.mm9 button{height:44px}
+.dsk #app#app .key9 h2 em{color:color-mix(in srgb,var(--a8) 78%,#000)}.dsk #app#app .mt8.key9 strong{color:color-mix(in srgb,var(--a8) 78%,#000)}
+
+.wg9 svg{display:block;width:100%;max-width:460px;margin:8px auto 0;overflow:visible}.wg9 .wd8{margin:2px 0 0;padding:0;font-size:13px;line-height:1.5;color:var(--sub)}
+.dsk .wg9 circle,.dsk .wg9 path{fill:var(--a8)}.dsk .wg9 polyline{stroke:var(--a8)}
+
+.ds9{display:grid;gap:10px;margin:4px 0 14px}.ds9 section{padding:14px 16px;border-radius:18px;background:var(--fill,#f4f4f6)}.ds9 h3{display:flex;align-items:center;gap:10px;margin:0;padding:0;font-size:16px;line-height:1.4;color:var(--ink)}.ds9 h3 b{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}.ds9 h3>:first-child{flex:none}
+.ds9 dl{display:grid;gap:5px;margin:10px 0 0}.ds9 dl:empty{display:none}.ds9 dl div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;font-size:14px;line-height:1.5}.ds9 dt{color:var(--sub)}.ds9 dd{margin:0;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.de9{flex:none;min-height:38px;padding:0 16px;border-radius:19px;background:var(--paper,#fff);color:var(--ink);font-size:14px;font-weight:600}
 </style>
 <script>
 /* 마지막에 고른 디자인으로 바로 열기 */
@@ -3784,8 +3803,7 @@ V.memo=notePage('memo');V.idea=notePage('idea');
 let kgD=n=>(n>0?'+':n<0?'−':'')+Math.abs(n),kgGap=(a,b)=>Math.round((a.kg-b.kg)*10)/10;
 V.weights=()=>{
   let l=[...S.weights].sort((a,b)=>a.date<b.date?-1:1),cal=U.wv==='cal',h=headX(head('weights'),ttl('weights')),g='';
-  if(l.length){let r=l.slice(-30),z=l[l.length-1],v=r.map(x=>+x.kg),lo=Math.min(...v)-.5,hi=Math.max(...v)+.5,t0=r[0].date,sp=Math.max(1,diff(t0,z.date)),pt=r.map((x,i)=>[r.length<2?150:8+diff(t0,x.date)/sp*284,8+(hi-v[i])/(hi-lo)*94]);
-  g=`<section class="card"><span style="color:var(--sub)">${md(z.date)}</span><div class="num">${+z.kg}kg</div><svg viewBox="0 0 300 110" style="display:block;width:100%;margin-top:10px" role="img" aria-label="최근 체중 ${v[0]}kg에서 ${v[v.length-1]}kg"><polyline points="${pt.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${K.line[0]}" stroke-width="${K.line[1]}" stroke-linejoin="round" stroke-linecap="round"/>${pt.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i===pt.length-1?5:2.5}" fill="${K.line[2]}"/>`).join('')}</svg><div style="display:flex;justify-content:space-between;font-size:var(--s14);color:var(--sub)"><span>${md(t0)}</span><span>${Math.min(...v)} ~ ${Math.max(...v)}kg</span></div></section>`}
+  if(l.length)g=wGr(l);
   let line=(x,b)=>row('weights',{id:x.id,title:+x.kg+'kg'},md(x.date),'',b?`<span style="color:var(--sub)">${kgD(kgGap(x,b))}</span>`:'');
   if(cal){let by={},n=l.filter(x=>x.date.slice(0,7)===U.wm),d=U.ws;l.forEach((x,i)=>by[x.date]=[x,l[i-1]]);let e=by[d];
     h+=khead(U.wm,'wm',VIEW('wv'))+(n.length?sum3([['기록한 날',n.length+'일'],['평균',Math.round(n.reduce((a,x)=>a+ +x.kg,0)/n.length*10)/10+'kg'],['이 달 변화',n.length>1?kgD(kgGap(n[n.length-1],n[0]))+'kg':'–']]):'');
@@ -3810,7 +3828,7 @@ function periodCal(){
   let o=waitEnd(),bt=(v,l)=>`<button class="btn" data-a="pset" data-id="${esc(sel.id)}" data-v="${v}">${l}</button>`;
   let foot=sel?`<div class="pcf"><p><b>${dm(U.ps)}</b><br>${sel.end?`${dm(sel.date)} ~ ${sel.end.slice(0,7)===sel.date.slice(0,7)?+sel.end.slice(8)+'일':dm(sel.end)} (${diff(sel.date,sel.end)+1}일간)`:'끝난 날은 아직 안 적었어요'}${perGap(sel)?`<br>이전 시작일에서 ${perGap(sel)}일 만이에요`:''}</p><div>${U.ps!==sel.date?bt('date','이날 시작'):''}${U.ps!==sel.end?bt('end','이날 끝'):''}${bt('del','지우기')}</div></div>`
     :`<div class="pcf"><p>${o?`<b>${dm(o.date)}</b>에 시작했어요.<br>끝난 날을 눌러 주세요.`:'시작한 날을 누르면 바로 적혀요.<br>그다음 끝난 날을 눌러 주세요.'}</p></div>`;
-  return `<section class="card wc pcw" id="pcal"><div class="mhead" style="margin:0 -8px 4px 0;padding:0"><h2>${y===new Date().getFullYear()?'':y+'년 '}${m}월</h2><div><button class="ib" data-a="mon" data-k="pm" data-v="-1" aria-label="이전 달">${PREV}</button><button class="btn gray" data-a="mon" data-k="pm" data-v="0">오늘</button><button class="ib" data-a="mon" data-k="pm" data-v="1" aria-label="다음 달">${NEXT}</button></div></div><div class="pcd">${[...W].map(w=>`<span>${w}</span>`).join('')}</div><div class="pcg">${b}</div><div class="pcl"><span><i></i>기록한 날</span><span><i class="g"></i>예상한 날</span></div>${foot}</section>`}
+  return `<section class="card wc pcw" id="pcal"><div class="mhead" style="margin:0 -8px 4px 0;padding:0"><h2>${ymB((y===new Date().getFullYear()?'':y+'년 ')+m+'월','pm')}</h2><div><button class="ib" data-a="mon" data-k="pm" data-v="-1" aria-label="이전 달">${PREV}</button><button class="btn gray" data-a="mon" data-k="pm" data-v="0">오늘</button><button class="ib" data-a="mon" data-k="pm" data-v="1" aria-label="다음 달">${NEXT}</button></div></div><div class="pcd">${[...W].map(w=>`<span>${w}</span>`).join('')}</div><div class="pcg">${b}</div><div class="pcl"><span><i></i>기록한 날</span><span><i class="g"></i>예상한 날</span></div>${foot}</section>`}
 V.periods=()=>{
   let c=cycle(),t=now(),open=c&&!c.last.end&&diff(c.last.date,t)>=0&&diff(c.last.date,t)<15,today=S.periods.some(x=>x.date===t);
   let h=headX(head('periods'),ttl('periods'))+`<div class="qk q2">${open?'<button class="btn fill" data-a="pend">오늘 끝났어요</button>':`<button class="btn fill" data-a="pstart" ${today?'disabled style="opacity:.4"':''}>오늘 시작했어요</button>`}</div>`;h+=periodCal();if(!c)return h;
@@ -4667,7 +4685,7 @@ let short=v=>v>=1e6?(Math.round(v/1e3)/10).toLocaleString('ko-KR')+'만':v.toLoc
 /* ----- 화면 조각 ----- */
 let two=(a,n,c,k,d='')=>`<div class="k-two"><button class="btn fill" data-a="${a}" data-d="${d}">${SVG(STARP,18)}${n}${c?`<u>${c}</u>`:''}</button><button class="btn" data-a="new" data-k="${k}">${SVG(PEN,17)}직접 적기</button></div>`;
 let tgl=(k,o)=>`<div class="k-tg" role="group">${o.map(([v,n,i])=>`<button data-a="seg" data-k="${k}" data-v="${v}" aria-pressed="${U[k]===v}">${i?SVG(i,16):''}${n}</button>`).join('')}</div>`;
-let khead=(ym,k,t)=>`<div class="k-hd"><button class="ib" data-a="mon" data-k="${k}" data-v="-1" aria-label="이전 달">${PREV}</button><button class="k-ym" data-a="mon" data-k="${k}" data-v="0" aria-label="${ymN(ym)}, 누르면 이번 달로">${ymN(ym)}</button><button class="ib" data-a="mon" data-k="${k}" data-v="1" aria-label="다음 달">${NEXT}</button><button class="tdy9" data-a="tdy9" data-k="${k}">오늘</button><i></i>${t}</div>`;
+let khead=(ym,k,t)=>`<div class="k-hd"><button class="ib" data-a="mon" data-k="${k}" data-v="-1" aria-label="이전 달">${PREV}</button>${pcOn()?`<span class="k-ym">${ymB(ymN(ym),k)}</span>`:`<button class="k-ym" data-a="mon" data-k="${k}" data-v="0" aria-label="${ymN(ym)}, 누르면 이번 달로">${ymN(ym)}</button>`}<button class="ib" data-a="mon" data-k="${k}" data-v="1" aria-label="다음 달">${NEXT}</button><button class="tdy9" data-a="tdy9" data-k="${k}">오늘</button><i></i>${t}</div>`;
 let VIEW=(k,more=[])=>`<div class="k-v2" role="group" aria-label="보는 방법">${[['list','리스트',LISTI],['cal','달력',R.cal.p],...more].map(([v,n,i])=>`<button data-a="seg" data-k="${k}" data-v="${v}" aria-pressed="${U[k]===v}" aria-label="${n}로 보기" title="${n}">${SVG(i,20)}</button>`).join('')}</div>`;
 let sum3=l=>`<section class="card sum k-s3">${l.map(([n,v,c])=>`<span>${n}<b class="${c||''}">${v}</b></span>`).join('')}</section>`;
 let addBtn=(t,a)=>`<button class="btn big k-add" ${a}>${SVG(PLUS,18)}${t}</button>`;
@@ -5484,7 +5502,7 @@ let pcHero=(title,say,mood,prop,more)=>pcTop(`<h1>${title}</h1>`,U.r==='cal'?'':
 let pcBox=(c,t,r,b,n='')=>`<section class="card pbx ${c}"><h2>${t}${r?`<button data-a="go" data-r="${r}">${n||'모두 보기'}</button>`:n?`<small>${n}</small>`:''}</h2>${b}</section>`;
 let pcMn=t=>`<p class="pcn">${t}</p>`;
 let pcCal=()=>{let ym=U.pcy||now().slice(0,7),n=new Date(+ym.slice(0,4),+ym.slice(5),0).getDate(),B=bars(ym+'-01',ym+'-'+p2(n),1).filter(b=>['events','jobs','todos','shifts'].includes(b.k)&&!off(b.k)&&own9(b.k)),C={events:'event',jobs:'job',todos:'todo',shifts:'ship'},N={events:'일정',jobs:'공고문',todos:'할 일',shifts:'풀필먼트'},ks=Object.keys(C).filter(k=>!off(k)&&own9(k)&&(k!=='shifts'||B.some(b=>b.k===k)));
-  return `<section class="card pbx pcc"><h2>${ymN(ym)}<span class="pcv"><button class="tdy9" data-a="tdy9" data-k="pcy">오늘</button><button class="ib" data-a="pcmon" data-v="-1" aria-label="이전 달">${PREV}</button><button class="ib" data-a="pcmon" data-v="1" aria-label="다음 달">${NEXT}</button></span></h2>${kgrid(ym,'pcal2','pcday',U.r==='cal'?U.sel:r8()==='todos'?U.tds:'',d=>`<span class="pcd0">${ks.filter(k=>B.some(b=>b.k===k&&b.s<=d&&b.e>=d)).map(k=>`<u style="background:var(--${C[k]})"></u>`).join('')}</span>`).replace('card k-cal','k-cal')}<div class="plg">${ks.map(k=>`<span><u style="background:var(--${C[k]})"></u>${N[k]}</span>`).join('')}</div></section>`};
+  return `<section class="card pbx pcc"><h2>${ymB(ymN(ym),'pcy')}<span class="pcv"><button class="tdy9" data-a="tdy9" data-k="pcy">오늘</button><button class="ib" data-a="pcmon" data-v="-1" aria-label="이전 달">${PREV}</button><button class="ib" data-a="pcmon" data-v="1" aria-label="다음 달">${NEXT}</button></span></h2>${kgrid(ym,'pcal2','pcday',U.r==='cal'?U.sel:r8()==='todos'?U.tds:'',d=>`<span class="pcd0">${ks.filter(k=>B.some(b=>b.k===k&&b.s<=d&&b.e>=d)).map(k=>`<u style="background:var(--${C[k]})"></u>`).join('')}</span>`).replace('card k-cal','k-cal')}<div class="plg">${ks.map(k=>`<span><u style="background:var(--${C[k]})"></u>${N[k]}</span>`).join('')}</div></section>`};
 A.pcmon=e=>{U.pcy=shiftM(U.pcy||now().slice(0,7),+e.v);keepY()};A.pcday=e=>{U.sel=e.d;U.ym=e.d.slice(0,7);go('cal')};
 A.pcmd=e=>{U.gb='list';U.gv='cal';U.ms=e.d;keepY()};
 let pcCat=(ym,n)=>{let m=new Map();inYm(ym).filter(x=>x.kind!=='in'&&x.kind!=='mv').forEach(x=>m.set(x.cat||'기타',(m.get(x.cat||'기타')||0)+(+x.amount||0)));let l=[...m].sort((a,b)=>b[1]-a[1]),c=k=>mix(hue(k),'#ffffff',.48);
@@ -5656,7 +5674,7 @@ function moTx(f){
 let MOR=[['좋은 하루였네요. 나도 기뻐요!','이 마음, 오래 간직해요','또 이런 날이 오면 좋겠어요','웃는 얼굴이 보이는 것 같아요'],['잔잔한 날도 참 좋아요','오늘도 잘 지냈어요','그런 날도 있는 거죠','천천히 흘러가도 괜찮아요'],['오늘 많이 애썼어요. 푹 쉬어요','말해 줘서 고마워요. 꼭 안아 줄게요','울어도 괜찮아요. 옆에 있을게요','내일은 조금 더 가벼울 거예요'],['그럴 만했어요. 마음 편히 가져요','크게 숨 한번 쉬어 볼까요?','여기에 다 털어놓아도 돼요','적어 두면 조금 작아질 거예요']];
 let moSay=x=>MOR[moOf(x.mood,x.cu).g][tkHs(x.date)%4];
 /* ----- 달력 · 리스트 · 마음 병 ----- */
-let moNav=()=>`<div class="monv"><button class="moib" data-a="momon" data-v="-1" aria-label="이전 달">${PREV}</button><h2>${ymN(MO.ym)}</h2><button class="tdy9" data-a="tdy9" data-k="mo">오늘</button><button class="moib" data-a="momon" data-v="1" aria-label="다음 달" ${MO.ym>=now().slice(0,7)?'disabled':''}>${NEXT}</button></div>`;
+let moNav=()=>`<div class="monv"><button class="moib" data-a="momon" data-v="-1" aria-label="이전 달">${PREV}</button><h2>${ymB(ymN(MO.ym),'mo')}</h2><button class="tdy9" data-a="tdy9" data-k="mo">오늘</button><button class="moib" data-a="momon" data-v="1" aria-label="다음 달" ${MO.ym>=now().slice(0,7)?'disabled':''}>${NEXT}</button></div>`;
 let moSeg=()=>`<div class="mosg" role="group" aria-label="보는 방법">${[['cal','달력'],['list','리스트'],['jar','마음 병']].map(([k,n])=>`<button data-a="mov" data-v="${k}" aria-pressed="${MO.v===k}">${n}</button>`).join('')}</div>`;
 function moCal(s){
   let [y,m]=MO.ym.split('-').map(Number),n=new Date(y,m,0).getDate(),t=now(),g=new Map(moIn(MO.ym).map(x=>[x.date,x]));
@@ -6147,7 +6165,7 @@ function arrive(f){
   let i=$('.sayb .ico');if(sp.length);else if(!i&&HI())an(HI(),H[1],{duration:520,easing:'ease-in-out',delay:120});else if(i&&i&&f===i.dataset.i)sign(i,140);else an(i,[{transform:'scale(.6)',opacity:0},{transform:'none',opacity:1}],{duration:340,easing:SP});
   an($('.tabs [aria-current] :is(svg:last-of-type,.big)'),[{transform:'scale(.6)'},{transform:'none'}],{duration:340,easing:SP});
   qa('.cat p i').forEach((e,k)=>an(e,[{transform:'scaleX(0)',transformOrigin:'0 50%'},{transform:'none',transformOrigin:'0 50%'}],{delay:120+k*50,duration:520}));
-  qa('.card polyline').forEach(e=>{let n=e.getTotalLength();e.animate([{strokeDasharray:n,strokeDashoffset:n},{strokeDasharray:n,strokeDashoffset:0}],{duration:620,delay:120,easing:EZ,fill:'backwards'})})}
+  qa('.card:not(.wg9) polyline').forEach(e=>{let n=e.getTotalLength();e.animate([{strokeDasharray:n,strokeDashoffset:n},{strokeDasharray:n,strokeDashoffset:0}],{duration:620,delay:120,easing:EZ,fill:'backwards'})})}
 function play(o){
   document.documentElement.classList.toggle('fun',FUN());document.documentElement.classList.toggle('pop',POP());if(!FUN())return;onScroll();let A0=act,F0=from;act=null;from='';if(!o){if(U.r==='all'&&POP())opening();return}
   let n=snap(),tb=$('.tabs [aria-current]');pan();
@@ -6332,7 +6350,7 @@ addEventListener('pointerdown',e=>{if(!modal())return;trace('누름',trEl(e.targ
   setTimeout(()=>{removeEventListener('pointermove',m,true);if(mv||pressed||tapped!==n||layN!==l||!modal())return;dead=[...dead.filter(q=>at-q<9000),at];if(dead.length>=2)stuck()},900)},true);
 addEventListener('click',alive,true);
 /* 앱 관리에서 기록 복사하기 */
-A.trcopy=async()=>{let t=`하루 v89.2 ${SK} ${isPhone()?'phone':'pc'} ${icAlone()?'app':'web'}\n${navigator.userAgent}\n`+TR.join('\n');try{await navigator.clipboard.writeText(t);toast('복사했어요. 대화창에 붙여 넣어 주세요')}catch(e){toast('복사하지 못했어요')}};
+A.trcopy=async()=>{let t=`하루 v89.3 ${SK} ${isPhone()?'phone':'pc'} ${icAlone()?'app':'web'}\n${navigator.userAgent}\n`+TR.join('\n');try{await navigator.clipboard.writeText(t);toast('복사했어요. 대화창에 붙여 넣어 주세요')}catch(e){toast('복사하지 못했어요')}};
 /* ===== 버전 84 : 빠른 추가를 한곳에, 달력 정리 ===== */
 let CLIP='<rect x="5.500" y="5" width="13" height="15.500" rx="3"/><path d="M9 5.200a3 2.200 0 0 1 6 0M12 10v6M9.300 13.400L12 16l2.700-2.600"/>',FLT='<path d="M4 7.500h8.500M17.500 7.500H20M4 16.500h2.500M11.500 16.500H20"/><circle cx="15" cy="7.500" r="2.500"/><circle cx="9" cy="16.500" r="2.500"/>';
 /* 제목 옆 동그란 추가 단추. 달력으로 보고 있으면 고른 날짜로 적어요 */
@@ -6650,7 +6668,7 @@ let EV8={events:'ex',todos:'et',jobs:'ej',shifts:'ej',periods:'ep',hol:'eh'};
 {let v0=V.cal;V.cal=()=>{if(!pcOn())return v0();
   let [y,m]=U.ym.split('-').map(Number),f=new Date(y,m-1,1),s=plus(iso(f),-f.getDay()),wk=Math.ceil((f.getDay()+new Date(y,m,0).getDate())/7),all=bars(s,plus(s,wk*7-1)),t=now(),ln=Math.max(2,Math.min(7,Math.floor((((innerWidth<960?592:innerHeight-(innerWidth<1100?182:210)))/wk-36)/21)));
   let L=bars(U.sel,U.sel).filter(b=>b.k!=='hol'),c=k=>L.filter(b=>b.k===k).length,sb=[['events','일정','개'],['todos','할 일','개'],['jobs','공고문','건'],['shifts','풀필먼트','건']].filter(([k])=>c(k)).map(([k,n,u])=>`${n} ${c(k)}${u}`).join(', ');
-  let h=pcTop(`<h1>${y}년 ${m}월</h1>`,`${U.sel===t?'오늘은':dm(U.sel)+'에는'} ${sb||'적어 둔 것이 없어요'}`,`<div class="mnav"><button class="ib" data-a="mon" data-k="ym" data-v="-1" aria-label="이전 달">${PREV}</button><button class="btn" data-a="mon" data-k="ym" data-v="0">오늘</button><button class="ib" data-a="mon" data-k="ym" data-v="1" aria-label="다음 달">${NEXT}</button></div><button class="ib fb8" data-a="cfl" aria-haspopup="dialog" aria-label="달력에 보일 것 고르기" title="달력에 보일 것 고르기">${SVG(FLT,18)}${cflOff()?'<u></u>':''}</button>`);
+  let h=pcTop(`<h1>${ymB(y+'년 '+m+'월','ym')}</h1>`,`${U.sel===t?'오늘은':dm(U.sel)+'에는'} ${sb||'적어 둔 것이 없어요'}`,`<div class="mnav"><button class="ib" data-a="mon" data-k="ym" data-v="-1" aria-label="이전 달">${PREV}</button><button class="btn" data-a="mon" data-k="ym" data-v="0">오늘</button><button class="ib" data-a="mon" data-k="ym" data-v="1" aria-label="다음 달">${NEXT}</button></div><button class="ib fb8" data-a="cfl" aria-haspopup="dialog" aria-label="달력에 보일 것 고르기" title="달력에 보일 것 고르기">${SVG(FLT,18)}${cflOff()?'<u></u>':''}</button>`);
   let g=`<section class="card pbx c8" id="cal" style="--w:${wk}"><div class="cd8">${[...W].map(x=>`<span>${x}</span>`).join('')}</div>`;
   for(let w=0;w<wk;w++){let a=plus(s,w*7),b=plus(a,6),lanes=[],mr=Array(7).fill(0),ov='';
     all.filter(e=>e.e>=a&&e.s<=b).forEach(e=>{let c0=Math.max(0,diff(a,e.s)),c1=Math.min(6,diff(a,e.e)),l=0;while(lanes[l]&&lanes[l].slice(c0,c1+1).some(Boolean))l++;if(l>=ln){for(let i=c0;i<=c1;i++)mr[i]++;return}
@@ -6823,7 +6841,7 @@ PCW.ocal=()=>{let r=r8(),own=r==='shifts'?U.sm:r==='money'?U.mm:'',ym=own||U.pcy
   else S.money.forEach(x=>put(x.date,x));
   let V9=Object.values(by),N=V9.reduce((a,l)=>a+l.length,0);if(r!=='events')cnt=r==='money'?'':`${cnt} ${N}건`;n=Math.min(3,Math.max(2,...V9.map(l=>l.length)));
   let cell=r==='money'?d=>{let f=flow(by[d]||[]),z=v=>v>=1e4?(Math.round(v/1e3)/10).toLocaleString('ko-KR')+'만':won(v).replace('원','');return (f.i?`<i class="k-in">+${z(f.i)}</i>`:'')+(f.o?`<i class="k-out">−${z(f.o)}</i>`:'')}:d=>{let a=by[d]||[],k=a.length>3?2:3;return a.slice(0,k).map(chip).join('')+(a.length>k?`<i>+${a.length-k}</i>`:'')};
-  return `<section class="card pbx oc9 o-${r}"><h2>${ymN(ym)}<small>${cnt}</small>${own?'':`<span class="pcv"><button class="tdy9" data-a="tdy9" data-k="pcy">오늘</button><button class="ib" data-a="pcmon" data-v="-1" aria-label="이전 달">${PREV}</button><button class="ib" data-a="pcmon" data-v="1" aria-label="다음 달">${NEXT}</button></span>`}</h2>${kgrid(ym,'pcal2','ocday',U[DV[r]]||'',cell).replace(/(<button class="[^"]*)("[^>]*data-d="([^"]*)")/g,(m,a,b,d)=>r==='weights'&&by[d]?a+' on9'+b:m).replace('card k-cal"',`k-cal evc" style="--n:${r==='money'||r==='weights'?1:n}"`)}</section>`};
+  return `<section class="card pbx oc9 o-${r}"><h2>${ymB(ymN(ym),r==='shifts'?'sm':r==='money'?'mm':'pcy')}<small>${cnt}</small>${own?'':`<span class="pcv"><button class="tdy9" data-a="tdy9" data-k="pcy">오늘</button><button class="ib" data-a="pcmon" data-v="-1" aria-label="이전 달">${PREV}</button><button class="ib" data-a="pcmon" data-v="1" aria-label="다음 달">${NEXT}</button></span>`}</h2>${kgrid(ym,'pcal2','ocday',U[DV[r]]||'',cell).replace(/(<button class="[^"]*)("[^>]*data-d="([^"]*)")/g,(m,a,b,d)=>r==='weights'&&by[d]?a+' on9'+b:m).replace('card k-cal"',`k-cal evc" style="--n:${r==='money'||r==='weights'?1:n}"`)}</section>`};
 let p0=pcPut;pcPut=(e,l)=>{let r=r8(),cut=['jobs','shifts','events'].includes(r);p0(e,l.filter(k=>k!=='week'||!cut));if(!cut||!l.includes('week'))return;if(r!=='jobs')return e.insertAdjacentHTML('afterbegin',PCW.ocal());let h=[...e.children].find(x=>x.matches('h2.gh')&&x.textContent.startsWith('최근에 끝낸')||x.matches('.pcjd'));h?h.insertAdjacentHTML('beforebegin',PCW.ocal()):e.insertAdjacentHTML('beforeend',PCW.ocal())};
 let j0=PCM.jobs;PCM.jobs=()=>U.job==='sum'?{s:['pay']}:U.job==='done'?{s:['pay','jbar','cal'],t:['week']}:j0();
 A.dkind=e=>form(e.k,null,e.k==='jobs'?{end:U.sel}:{date:U.sel});
@@ -6837,6 +6855,69 @@ A.tdy9=e=>{let t=now(),m=t.slice(0,7),D9={wm:'ws',jwm:'jd',mm:'ms',sm:'sd',evm:'
   if(e.k==='mo'){MO.ym=m;return moRe()}
   if(e.k==='pcy'){U.pcy='';let k=DV[r8()];if(k)U[k]=t}else{U[e.k]=m;if(D9[e.k])U[D9[e.k]]=t}
   keepY()};
+/* ===== 버전 89.3 : PC 에서 강조할 카드. 메뉴마다 하나만 골라 key9 를 붙여요 ===== */
+{let K9={all:'.pctd1',today:'.t8',cal:'.dy8',events:'.dy9',todos:'.pcp',habits:'.ch8',shifts:'.shb',jobs:'.py8',money:'.mt8',weights:'.pcs .card:has(.num)',works:'.pcs .pbx',places:'.pcs .pbx',periods:'.pcs .card'};
+let r0=pane;pane=()=>{r0();if(!pcOn())return;/* 짙은 포인트 색은 옅게 하면 잿빛이 되어서, 그 테마의 연한 색을 써요 */document.documentElement.style.setProperty('--k9',SK==='plush'?'color-mix(in srgb,var(--s8) 62%,#fff)':SK==='mint'?'#e9e5ff':SK==='cloud'?'#ece7ff':'color-mix(in srgb,var(--a8) 13%,#fff)');let q=K9[r8()],e=q&&$('#app .pcb')&&$('#app .pcb').querySelector(q);if(e&&!e.querySelector('.empty'))e.classList.add('key9')}}
+/* PC 달력 제목을 누르면 년도와 달을 바로 골라요. k 는 달을 적어 둔 곳(U 의 이름, pcy 는 메뉴 달력, mo 는 마음 일기) */
+let ymB=(t,k)=>pcOn()?`<button class="ym9" data-a="ym9" data-k="${k}" aria-haspopup="dialog" aria-label="${t}, 년도와 달 고르기">${t}${CHEV}</button>`:t;
+let ymV=k=>(k==='mo'?MO.ym:U[k])||now().slice(0,7),YM9=null;
+let ymDraw=()=>{let e=$('#ymp');if(!e)return;let {k,y}=YM9,v=ymV(k),t=now().slice(0,7),ty=+t.slice(0,4),lim=k==='mo'?t:'9999',a=Math.min(ty-10,+v.slice(0,4)),b=k==='mo'?ty:Math.max(ty+3,+v.slice(0,4)),Y=[];for(let i=b;i>=a;i--)Y.push(i);
+  e.innerHTML=`<div class="yy9" role="group" aria-label="년도">${Y.map(i=>`<button data-y="${i}" aria-pressed="${i===y}">${i}년</button>`).join('')}</div><div class="mm9" role="group" aria-label="${y}년 달">${[...Array(12)].map((_,i)=>{let m=y+'-'+p2(i+1);return `<button data-m="${m}" class="${m===t?'td':''}" aria-pressed="${m===v}" ${m>lim?'disabled':''}>${i+1}월</button>`}).join('')}</div>`;
+  let s=e.querySelector('.yy9'),o=s.querySelector('[aria-pressed=true]');if(o)s.scrollTop=o.offsetTop-s.clientHeight/2+18};
+let ymClose=()=>{let e=$('#ymp');if(e)e.remove();YM9=null};
+let ymBt=k=>[...document.querySelectorAll('.ym9')].find(x=>x.dataset.k===k&&x.offsetWidth);
+let ymAt=()=>{let p=$('#ymp'),b=YM9&&ymBt(YM9.k);if(!p||!b)return ymClose();let r=b.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;if(r.bottom<0||r.top>innerHeight)return ymClose();p.style.left=Math.max(8,Math.min(r.left-8,innerWidth-w-12))+'px';p.style.top=(r.bottom+6+h>innerHeight?Math.max(8,r.top-h-6):r.bottom+6)+'px'};
+A.ym9=e=>{let k=e.k,on=YM9&&YM9.k===k;ymClose();if(on)return;if(!ymBt(k))return;YM9={k,y:+ymV(k).slice(0,4)};
+  let p=document.createElement('div');p.id='ymp';p.setAttribute('role','dialog');p.setAttribute('aria-label','년도와 달 고르기');document.body.append(p);ymDraw();
+  ymAt();let o=p.querySelector('.mm9 [aria-pressed=true]')||p.querySelector('.mm9 button');o.focus({preventScroll:true})};
+document.addEventListener('click',e=>{if(!YM9)return;let p=e.target.closest('#ymp');if(!p){if(!e.target.closest('.ym9'))ymClose();return}e.stopImmediatePropagation();
+  let y=e.target.closest('[data-y]'),m=e.target.closest('[data-m]');if(y){YM9.y=+y.dataset.y;ymDraw();let o=$('#ymp [data-y="'+YM9.y+'"]');if(o)o.focus({preventScroll:true});return}
+  if(!m||m.disabled)return;let k=YM9.k,v=ymV(k),z=m.dataset.m,n=(+z.slice(0,4)-+v.slice(0,4))*12+ +z.slice(5)-+v.slice(5);ymClose();if(!n)return;k==='mo'?A.momon({v:n}):k==='pcy'?A.pcmon({v:n}):A.mon({k,v:n})},true);
+document.addEventListener('keydown',e=>{if(YM9&&e.key==='Escape'){e.stopImmediatePropagation();ymClose()}},true);
+addEventListener('scroll',e=>{if(YM9&&!(e.target.closest&&e.target.closest('#ymp')))ymAt()},true);addEventListener('resize',()=>{if(YM9)ymAt()});
+/* 체중 그래프 : 날짜 간격대로 그리면 오래 쉰 뒤의 기록이 한쪽에 몰려서, 최근 기록 열두 개를 같은 간격으로 그려요.
+   같은 날 두 번 적었으면 마지막 것만, 위아래 폭은 적어도 2kg 로 두어 조금 달라진 것이 크게 보이지 않아요 */
+let wGr=l=>{let by={};l.forEach(x=>by[x.date]=x);let a=Object.values(by).sort((a,b)=>a.date<b.date?-1:1),r=a.slice(-12),n=r.length,z=r[n-1],p=a[a.length-2],v=r.map(x=>+x.kg),mn=Math.min(...v),mx=Math.max(...v),c=(mn+mx)/2,h=Math.max(1,(mx-mn)/2),yr=now().slice(0,4),
+  X=i=>n<2?150:20+i/(n-1)*260,Y=k=>28+(c+h-k)/(2*h)*68,pt=v.map((k,i)=>[X(i).toFixed(1),Y(k).toFixed(1)]),dt=x=>(x.date.slice(0,4)===yr?'':x.date.slice(2,4)+'.')+ +x.date.slice(5,7)+'.'+ +x.date.slice(8),
+  iv=n<8?v.map((_,i)=>i):[...new Set([0,v.indexOf(mx),v.indexOf(mn),n-1])].filter((i,_,q)=>i===n-1||!q.some(k=>k===n-1&&k-i<2)),id=n<6?r.map((_,i)=>i):[0,Math.round((n-1)/3),Math.round((n-1)*2/3),n-1],
+  t=(x,y,s,w)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${w?11.5:10.5}" font-weight="${w?700:500}" fill="currentColor" ${w?'':'opacity=".72"'}>${s}</text>`;
+  return `<section class="card wg9"><span style="color:var(--sub)">${md(z.date)}</span><div class="num">${+z.kg}kg</div>${p?`<p class="wd8">${kgGap(z,p)?`지난번보다 ${kgD(kgGap(z,p))}kg`:'지난번과 같아요'}</p>`:''}${n>1?`<svg viewBox="0 0 300 128" role="img" aria-label="최근 기록 ${n}개, ${v[0]}kg에서 ${v[n-1]}kg"><path d="M${pt[0]} ${pt.slice(1).map(q=>'L'+q).join(' ')} L${pt[n-1][0]} 106 L${pt[0][0]} 106Z" fill="${K.line[0]}" opacity=".12"/><polyline points="${pt.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${K.line[0]}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${pt.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="${i===n-1?4.5:2.8}" fill="${K.line[2]}"/>`).join('')}${iv.map(i=>t(pt[i][0],pt[i][1]-9,v[i],1)).join('')}${id.map(i=>t(pt[i][0],123,dt(r[i]))).join('')}</svg>${a.length>12?'<p class="wd8">최근 기록 12개예요</p>':''}`:'<p class="wd8">한 번 더 적으면 변화를 그래프로 보여 드려요</p>'}</section>`};
+/* PC 에서 창이 열리면 첫 칸에 커서를 두어요. 손가락으로 쓰는 태블릿에서는 자판이 튀어나오지 않게 그대로 둬요.
+   저절로 채워진 칸은 건너뛰고, 고치는 창에서 숫자는 통째로 골라 두어 바로 새로 적을 수 있어요 */
+let MOU=matchMedia('(hover:hover) and (pointer:fine)');
+let foc9=()=>{if(!pcOn()||!MOU.matches)return;let s=$('#layer .sheet');if(!s||s.contains(document.activeElement)&&document.activeElement.matches('input,textarea'))return;
+  let l=[...s.querySelectorAll('input:not([type=hidden]):not([type=radio]):not([type=checkbox]):not([type=file]):not([readonly]):not([disabled]),textarea')].filter(e=>e.offsetWidth&&!(e.id||'').startsWith('cb-'));if(!l.length)return;
+  /* 공고문은 맨 위 요청자부터, 엔터를 누르면 목록이 열려요 */let sb=[...s.querySelectorAll('form button')].find(b=>b.offsetWidth&&b.getBoundingClientRect().bottom<l[0].getBoundingClientRect().top&&/누가 맡겼나요/.test(b.textContent));if(sb)return sb.focus({preventScroll:true});let au=s.querySelector('#shau:not([hidden])'),e=au?l.find(x=>!x.value)||l[0]:l[0];e.focus({preventScroll:true});if(e.value&&e.inputMode==='decimal'||e.inputMode==='numeric')e.select();else if(e.setSelectionRange)try{e.setSelectionRange(e.value.length,e.value.length)}catch(x){}};
+{let s0=sheet;sheet=(...a)=>{let r=s0(...a);if(pcOn()&&MOU.matches)setTimeout(foc9,0);return r}}
+/* 엔터를 눌렀는데 더 적을 칸이 남아 저장되지 않으면, 다음 빈칸으로 커서를 옮겨요 */
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||e.keyCode===229||e.shiftKey||e.ctrlKey||e.metaKey||!pcOn()||!MOU.matches)return;let t=e.target,s=t.closest&&t.closest('#layer .sheet');if(!s||t.tagName!=='INPUT'||(t.id||'').startsWith('cb-'))return;
+  setTimeout(()=>{if(!s.isConnected||document.activeElement!==t||ASK)return;let l=[...s.querySelectorAll('input:not([type=hidden]):not([type=radio]):not([type=checkbox]):not([type=file]),textarea')].filter(x=>x.offsetWidth&&!(x.id||'').startsWith('cb-')),n=l.slice(l.indexOf(t)+1).find(x=>!x.value);if(n)n.focus()},80)},true);
+/* 찾기와 빠른 추가는 메뉴를 누르면 바로 적을 수 있게 */
+{let g0=go;go=(...a)=>{let r=g0(...a);if(pcOn()&&MOU.matches&&!modal()&&['find','qadd'].includes(U.r)){let i=$(U.r==='find'?'#app #q':'#app #qi');if(i&&i.offsetWidth)i.focus({preventScroll:true})}return r}}
+/* 가계부의 추가 단추는 보고 있는 탭의 것을 추가해요 */
+{let r0=pane;pane=()=>{r0();if(!pcOn()||U.r!=='money')return;let v={fx:['new','fixed','고정 추가'],sv:['svn','','모은 돈 적기'],as:['new','assets','자산 추가']}[U.gb],b=$('.pnw');if(v&&b){let o=$('#app [data-a=svn][data-v]');b.dataset.a=v[0];b.dataset.k=v[1];if(v[0]==='svn')b.dataset.v=o?o.dataset.v:now().slice(0,7);b.innerHTML=SVG(PLUS,17)+v[2]}}}
+/* ----- 달력 날짜를 누르면 : 빈 날은 바로 새로 적기, 적힌 날은 상세 창을 보여 주고 거기서 수정 (휴대폰, PC 모두) ----- */
+let DSC={events:x=>[['시간',tm(x.time)||'하루 종일'],['날짜',x.end&&x.end>x.date?`${md(x.date)} ~ ${md(x.end)}`:''],['반복',REP[x.repeat]],['메모',x.memo]],
+  todos:x=>[['시간',tm(x.time)||'시간 없음'],['반복',REP[x.repeat]],['상태',x.done?'다 했어요':ug6(x)?'긴급':''],['메모',x.memo]],
+  jobs:x=>[['재단',x.org],['요청자',x.client],['금액',won(+x.amount||0)],['상태',x.paid?`${md(x.paid)} 입금`:x.status||'대기'],['비고',x.note]],
+  shifts:x=>[['근무',x.kind],['장소',[x.place,x.duty,x.floor].filter(Boolean).join(' ')],['금액',won(shT(x))],['연장',+x.ot?otS(x.ot):''],['입금',x.paid?`${md(x.paid)} 입금`:'아직이에요'],['비고',x.note]],
+  weights:x=>{let l=[...S.weights].sort((a,b)=>a.date<b.date?-1:1),p=l[l.indexOf(x)-1];return [['지난번보다',p?kgD(kgGap(x,p))+'kg':'첫 기록이에요'],['메모',x.memo]]},
+  money:x=>[['구분',{out:'지출',in:'수입',mv:'이체'}[x.kind]||'지출'],['카테고리',x.cat],['금액',won(+x.amount||0)],['메모',x.memo]],
+  periods:x=>[['기간',x.end?`${md(x.date)} ~ ${md(x.end)}`:'끝난 날은 아직 안 적었어요'],['메모',x.memo]]};
+let dsL=(r,d)=>{if(r==='cal')return bars(d,d).filter(b=>['events','todos','jobs','shifts','periods'].includes(b.k)&&(b.id||b.k==='todos')).map(b=>({k:b.k,x:b.id&&find(b.k,b.id),t:b.t}));
+  if(r==='events')return bars(d,d,1).filter(b=>b.k==='events').map(b=>({k:r,x:find(r,b.id)}));
+  if(r==='todos')return bars(d,d,1).filter(b=>b.k===r).map(b=>({k:r,x:b.id&&find(r,b.id),t:b.t})).concat(S.todos.filter(x=>x.done&&(x.date===d||(x.doneAt||'').slice(0,10)===d)).map(x=>({k:r,x})));
+  return S[r].filter(x=>(r==='jobs'?x.end:x.date)===d&&(r!=='jobs'||U.job!=='done'||x.paid)).map(x=>({k:r,x}))};
+/* 달력의 빈 날에서 연 창에는 그 달력에 나오는 종류만, 고른 날짜로 */
+let QD9=0;{let l0=qaL;qaL=()=>QD9?l0().filter(k=>['todos','events','jobs','shifts','periods'].includes(k)):l0();let c0=close;close=()=>{QD9=0;c0()};let q0=A.qak;A.qak=e=>QD9&&e.k==='periods'?form('periods',null,{date:U.sel}):q0(e)}
+let dsNew=(r,d)=>r==='cal'?(QD9=1,U.qd='',qaOpen(),($('#layer .sheet h2')||{}).textContent=md(d)+'에 추가'):form(r,null,r==='jobs'?{end:d}:{date:d});
+let dayGo=(r,d)=>{if(U.pick)return;let l=dsL(r,d),t=o=>({k:o.k,x:o.x,n:o.x?nameOf(o.k,o.x)||'':o.t});if(!l.length){if(r==='weights'&&d>now())return toast('아직 오지 않은 날이에요');return dsNew(r,d)}
+  QD9=0;sheet(`<h2>${md(d)}</h2><div class="ds9">${l.map(t).map(({k,x,n})=>`<section><h3>${icon(R[k].i,30)}<b>${esc(k==='periods'?'생리':n)}</b>${x?`<button class="de9" data-a="dsed" data-k="${k}" data-id="${esc(x.id)}">수정</button>`:''}</h3><dl>${x?DSC[k](x).filter(v=>v[1]).map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(String(b))}</dd></div>`).join(''):'<div><dt>반복</dt><dd>반복 예정이에요</dd></div>'}</dl></section>`).join('')}</div><div class="acts"><button class="btn gray" data-a="close">닫기</button>${r==='weights'?'':`<button class="btn fill" data-a="dsadd" data-k="${r}" data-d="${d}">이날에 더 적기</button>`}</div>`)};
+A.dsed=e=>{dirty=false;close();A.edit({k:e.k,id:e.id})};A.dsadd=e=>{dirty=false;close();dsNew(e.k,e.d)};
+{let W9=(a,r,go1)=>{let f=A[a];A[a]=e=>{f(e);dayGo(r,e.d)}};
+W9('day','cal');W9('day8','cal');W9('jday2','jobs');W9('sday','shifts');W9('wday','weights');W9('mday','money');W9('eday','events');W9('tday','todos');
+let own=e=>{let r=r8();U[DV[r]]=e.d;keepY();dayGo(r,e.d)};A.ocday=own;
+A.pcday=e=>{if(r8()==='todos')return own(e);U.sel=e.d;U.ym=e.d.slice(0,7);go('cal');dayGo('cal',e.d)}}
 {let v0=V.set;V.set=()=>v0()+`<section class="card"><h2>앱이 멈췄을 때</h2><p class="hint" style="margin:4px 0 12px">멈춘 적이 있다면 눌러서 복사해 주세요. 누른 단추와 시각만 있고, 적은 글은 들어 있지 않아요.</p><button class="btn big gray" data-a="trcopy">멈춤 기록 복사</button></section>`}
 (async()=>{
   try{db=await openDB();let o=await load();if(o)S=Object.assign(blank(),o);migrate(S);mgBase();noteBack()}
