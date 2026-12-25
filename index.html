@@ -2868,6 +2868,16 @@ html:not(.dsk) .mw91>.mo91 button{background:var(--fill)}
 #app .evc .k-gr .sp92{position:relative;z-index:1;align-self:flex-start;box-sizing:border-box;width:calc(var(--w)*100% + (var(--w) - 1)*var(--g92,0px) - 2px)}html:not(.dsk) #app .sp92{pointer-events:none}#app .evc .k-gr .fl92{border-top-left-radius:0;border-bottom-left-radius:0}#app .evc .k-gr .fr92{border-top-right-radius:0;border-bottom-right-radius:0}
 @media (min-width:960px),(min-width:700px) and (min-height:480px){#app .evc .k-gr .sp92{width:calc(var(--w)*100% + (var(--w) - 1)*var(--g92,0px) - 8px)}}
 </style>
+<style>
+/* 버전 94 : 휴대폰 일정, 체중의 달력과 리스트 */
+.gap94{height:14px}
+</style>
+<style>
+/* 버전 95 : 내 폼에서 적은 뒤에 나오는 공휴일 단추 */
+.k-ex .hp95{display:flex;align-items:center;gap:8px;margin:0 13px 10px 0;width:calc(100% - 13px);min-height:42px;padding:0 13px;border-radius:12px;background:var(--card,#fff);color:var(--ink);font-size:14px;font-weight:600;text-align:left}
+.k-ex .hp95 small{margin-left:auto;font-size:12.5px;font-weight:500;color:inherit;opacity:.8}
+.k-ex .hp95[aria-pressed=true]{background:var(--main-bg);color:var(--main-ink)}
+</style>
 </head>
 <body>
 <main id="app"></main>
@@ -4974,10 +4984,10 @@ function kpDraw(){
   $('#kph').textContent=KP.ed?'고칠 것을 누르세요':KP.d===now()||KP.load?'자주 쓴 순서':`${dm(KP.d)}로 적어요`;$('.k-pop [data-a=kped]').textContent=KP.ed?'다 했어요':'편집';
   b.innerHTML=l.map(x=>{let n=KP.n[x.id],c=u(x);return `<div class="row k-pk ${n?'dn':''}">${catPill(x)}<span class="tx"><b>${esc(x.title)}</b><span class="s">${n?`${when(KP.d)} 날짜로 적었어요${n>1?` (${n}번)`:''}`:c[0]?`이번 달 ${c[0]}번`:c[1]?`지난달 ${c[1]}번`:x.kind==='mv'?'이체':esc(x.cat)}</span></span>${+x.amount?amtS(x):'<span class="amt k-mv">금액 적기</span>'}<button class="k-pb" data-a="kput" data-id="${esc(x.id)}" aria-label="${esc(x.title)} ${KP.ed?'고치기':KP.load?'불러오기':'적기'}">${SVG(KP.ed?PEN:n?TICK:PLUS,19)}</button></div>`}).join('')||`<p class="k-em0">${S.quicks.length?'찾는 내역이 없어요':'커피, 장보기, 월급처럼 자주 적는 것을<br>저장해 두면 한 번만 눌러 적을 수 있어요'}</p>`;b.scrollTop=y}
 /* ===== 부업 : 풀필먼트 ===== */
-let shT=x=>(+x.amount||0)+Math.round((+x.inc||0)*1e4);
+let shT=x=>Math.round((+x.amount||0)*(x.hp?1.5:1))+Math.round((+x.inc||0)*1e4);
 let shAuto=(p,k)=>`${p||'풀필먼트'} ${k}`;
 let otS=n=>{n=+n||0;return n>=60?`${Math.floor(n/60)}시간${n%60?` ${n%60}분`:''}`:`${n}분`};
-let shSub=(x,d)=>mdot([d?+x.date.slice(8)+'일':'',[x.duty,x.floor].filter(Boolean).map(esc).join(' '),+x.inc?`인센 ${+x.inc}만`:'',+x.ot?`연장 ${otS(x.ot)}`:'',x.note?esc(x.note.split('\n')[0]):'']);
+let shSub=(x,d)=>mdot([d?+x.date.slice(8)+'일':'',[x.duty,x.floor].filter(Boolean).map(esc).join(' '),x.hp?'공휴일 1.5배':'',+x.inc?`인센 ${+x.inc}만`:'',+x.ot?`연장 ${otS(x.ot)}`:'',x.note?esc(x.note.split('\n')[0]):'']);
 let shRow=(x,d)=>row('shifts',{id:x.id,title:x.title},shSub(x,d)||(x.date>now()?'예정':''),shPill(x),shPay(x));
 /* ===== 풀필먼트 화면 (버전 83) : 단추는 제목 옆으로, 숫자와 입금 전은 카드 하나로 ===== */
 let shBtns=()=>`<button class="rb" data-a="spop" data-d="${U.sv!=='list'?U.sd:''}" aria-label="내 폼" title="내 폼">${SVG(STARP,19)}</button><button class="rb fl" data-a="new" data-k="shifts" aria-label="직접 적기" title="직접 적기">${SVG(PEN,18)}</button>`;
@@ -4998,7 +5008,7 @@ function shForm(k,x,pre){
   let nw=!x,v={title:'',kind:'주간',amount:'',place:'',duty:'',floor:'',inc:'',ot:'',note:'',date:U.r==='cal'?U.sel:U.r==='shifts'&&U.sv!=='list'?U.sd:now(),...pre,...x},auto=shAuto(v.place,v.kind);if(!v.title)v.title=auto;KF={auto:v.title===auto};
   sheet(`<h2>${k==='forms'?(nw?'새 폼 만들기':'폼 고치기'):nw?'풀필먼트 적기':'풀필먼트 고치기'}</h2><form id="form" class="k-f" novalidate>${k==='shifts'&&nw&&S.forms.length&&!KB?`<button type="button" class="k-ld" data-a="sload">${SVG(REPI,18)}<b>내 폼에서 불러오기</b><span>${S.forms.length}개</span>${CHEV}</button>`:''}
   <div class="f"><span><label for="sht">제목</label></span><div class="k-won"><input id="sht" name="title" autocomplete="off" maxlength="60" value="${esc(v.title)}"><u class="k-au" id="shau" ${KF.auto?'':'hidden'}>자동</u></div></div>
-  ${k==='shifts'?`<div class="f"><span>날짜</span>${kDay(v.date,[0,1])}</div>`:''}${k==='shifts'&&v.paid?dateF('paid','입금된 날',v.paid,1):''}<div class="f"><span>근무</span>${kRad('kind',SHK,v.kind,'k-seg')}</div>${kAmt('금액','amount',v.amount,'')}
+  ${k==='shifts'?`<div class="f"><span>날짜</span>${kDay(v.date,[0,1])}</div>`:''}${k==='shifts'&&v.paid?dateF('paid','입금된 날',v.paid,1):''}<div class="f"><span>근무</span>${kRad('kind',SHK,v.kind,'k-seg')}</div>${kAmt('금액','amount',v.amount,'')}${k==='shifts'?hpSw(v,nw):''}
   ${combo('place',v.place,'고르거나 적으세요')}<div class="k-2">${combo('duty',v.duty,'예) 집품')}${combo('floor',v.floor,'예) 3층')}</div>
   ${k==='shifts'?kNum('inc','인센티브',v.inc,INC,'')+kNum('ot','연장',v.ot,OTS,'k-6'):''}
   <label class="f"><span>비고</span><textarea name="note" placeholder="길게 적어도 돼요">${esc(v.note)}</textarea></label>${k==='shifts'&&!KB?kSw('keep','이 내용을 폼으로 저장','다음부터 한 번에 채워져요'):''}
@@ -5009,7 +5019,7 @@ function shSubmit(fm){
   let {k,id}=cur,x=id&&find(k,id),fd=new FormData(fm),g=n=>String(fd.get(n)??'').trim(),c=n=>{let v=$('#cb-'+n).value.trim();return v&&canon(n,v)},back=KB,dec=s=>{let n=+s.replace(',','.');return n>0?String(n):''};
   let base={title:g('title'),kind:g('kind')||'주간',amount:num(g('amount'))||'0',place:c('place'),duty:c('duty'),floor:c('floor'),note:g('note')};if(/^\d+$/.test(base.floor))base.floor+='층';if(!base.title||KF.auto)base.title=shAuto(base.place,base.kind);
   if((g('inc')&&!dec(g('inc')))||(g('ot')&&!dec(g('ot'))))return bad45('인센티브와 연장은 숫자로 적어 주세요');
-  ['place','duty','floor'].forEach(n=>base[n]&&keepOpt(n,base[n]));let v=k==='forms'?base:{...base,date:g('date')||now(),inc:dec(g('inc')),ot:dec(g('ot')),...(fd.has('paid')?{paid:g('paid')}:{})},nw=!x,say='수정했어요',fn=null;
+  ['place','duty','floor'].forEach(n=>base[n]&&keepOpt(n,base[n]));let v=k==='forms'?base:{...base,date:g('date')||now(),inc:dec(g('inc')),ot:dec(g('ot')),hp:g('hp'),...(fd.has('paid')?{paid:g('paid')}:{})},nw=!x,say='수정했어요',fn=null;
   if(x)Object.assign(x,v);else{x={id:uid(),at:Date.now(),...v};S[k].push(x);say=k==='forms'?'폼을 저장했어요':`${when(v.date)} ${v.title}, 적었어요`;if(k==='shifts'){let y=x;fn=()=>{S.shifts=S.shifts.filter(z=>z!==y);save();render()}}}
   if(k==='shifts'&&g('keep'))S.forms.push({id:uid()+'f',at:Date.now(),...base});
   if(k==='shifts'){if(nw)showNew(k,x);U.sm=v.date.slice(0,7);U.sd=v.date;if(U.r==='cal'){U.sel=v.date;U.ym=v.date.slice(0,7)}}
@@ -5024,7 +5034,7 @@ function spDraw(){
   let b=$('#spl');if(!b)return;let y=b.scrollTop,cnt=new Map(),lim=plus(now(),-120);S.shifts.forEach(x=>{if(x.date>=lim&&x.form)cnt.set(x.form,(cnt.get(x.form)||0)+1)});
   let q=FP.q.trim(),l=S.forms.filter(x=>(FP.c==='all'||x.kind===FP.c)&&(!q||fits(q,[x.title,x.place,x.duty,x.floor].join(' ')))).sort((a,b)=>(cnt.get(b.id)||0)-(cnt.get(a.id)||0)||b.at-a.at);
   $('#sph').textContent=FP.ed?'고칠 폼을 누르세요':'자주 쓴 순서';$('.k-pop [data-a=sped]').textContent=FP.ed?'다 했어요':'편집';
-  b.innerHTML=l.map(x=>{let n=FP.n[x.id],s=n&&FP.last&&find('shifts',FP.last),mine=s&&s.form===x.id;return `<div class="row k-pk ${n?'dn':''}">${shPill(x)}<span class="tx"><b>${esc(x.title)}</b><span class="s">${n?`${when(FP.d)} 날짜로 적었어요${n>1?` (${n}번)`:''}`:[x.duty,x.floor].filter(Boolean).map(esc).join(' ')||esc(x.kind)}</span></span><span class="amt" ${mine?'id="spa"':''}>${won(mine?shT(s):x.amount)}</span><button class="k-pb" data-a="sput" data-id="${esc(x.id)}" aria-label="${esc(x.title)} ${FP.ed?'고치기':FP.load?'불러오기':'적기'}">${SVG(FP.ed?PEN:n?TICK:PLUS,19)}</button></div>`+(mine&&!FP.ed?`<div class="k-ex"><div class="lb2"><span>인센티브 (만원)</span><small>안 골라도 돼요</small></div><div class="k-hs">${INC.map(i=>`<button data-a="spx" data-n="inc" data-v="${i}" aria-pressed="${+s.inc===i}">${i}</button>`).join('')}</div><div class="lb2"><span>연장 (분)</span></div><div class="k-hs">${OTS.map(i=>`<button data-a="spx" data-n="ot" data-v="${i}" aria-pressed="${+s.ot===i}">${i}</button>`).join('')}</div></div>`:'')}).join('')||`<p class="k-em0">${S.forms.length?'찾는 폼이 없어요':'자주 가는 곳을 폼으로 만들어 두면<br>다음부터 한 번만 눌러 적을 수 있어요'}</p>`;b.scrollTop=y}
+  b.innerHTML=l.map(x=>{let n=FP.n[x.id],s=n&&FP.last&&find('shifts',FP.last),mine=s&&s.form===x.id;return `<div class="row k-pk ${n?'dn':''}">${shPill(x)}<span class="tx"><b>${esc(x.title)}</b><span class="s">${n?`${when(FP.d)} 날짜로 적었어요${n>1?` (${n}번)`:''}`:[x.duty,x.floor].filter(Boolean).map(esc).join(' ')||esc(x.kind)}</span></span><span class="amt" ${mine?'id="spa"':''}>${won(mine?shT(s):x.amount)}</span><button class="k-pb" data-a="sput" data-id="${esc(x.id)}" aria-label="${esc(x.title)} ${FP.ed?'고치기':FP.load?'불러오기':'적기'}">${SVG(FP.ed?PEN:n?TICK:PLUS,19)}</button></div>`+(mine&&!FP.ed?`<div class="k-ex"><button class="hp95" data-a="spx" data-n="hp" data-v="1" aria-pressed="${!!s.hp}">공휴일 1.5배<small>${HOL[s.date]||''}</small></button><div class="lb2"><span>인센티브 (만원)</span><small>안 골라도 돼요</small></div><div class="k-hs">${INC.map(i=>`<button data-a="spx" data-n="inc" data-v="${i}" aria-pressed="${+s.inc===i}">${i}</button>`).join('')}</div><div class="lb2"><span>연장 (분)</span></div><div class="k-hs">${OTS.map(i=>`<button data-a="spx" data-n="ot" data-v="${i}" aria-pressed="${+s.ot===i}">${i}</button>`).join('')}</div></div>`:'')}).join('')||`<p class="k-em0">${S.forms.length?'찾는 폼이 없어요':'자주 가는 곳을 폼으로 만들어 두면<br>다음부터 한 번만 눌러 적을 수 있어요'}</p>`;b.scrollTop=y}
 /* ----- 공고문 카드의 진행 상태 : 작은 단추를 누르면 네 가지가 펴져요 ----- */
 let stBtn=x=>{let s=x.status||'대기';return `<button class="k-st" data-a="stop45" data-id="${esc(x.id)}" aria-haspopup="menu" aria-label="진행 상태 ${s}, 바꾸기" style="color:${STC[s][0]};background:${STC[s][1]}">${s}${SVG(DOWN,12)}</button>`};
 function stClose(){let w=$('#kst');if(w)w.remove()}
@@ -5083,7 +5093,7 @@ Object.assign(A,{
     toast(`${q.title} ${won(q.amount)}, 적었어요`,()=>{S.money=S.money.filter(m=>m!==x);if(KP.n[q.id])KP.n[q.id]--;save();keepY();kpDraw()})},
   sput:e=>{let q=find('forms',e.id);if(!q)return;let v={title:q.title,kind:q.kind,amount:q.amount,place:q.place,duty:q.duty,floor:q.floor,note:q.note||''};
     if(FP.ed){KB=()=>sPop('',1);return shForm('forms',q)}if(FP.load)return shForm('shifts',null,{...v,date:FP.d});
-    let x={id:uid(),at:Date.now(),...v,date:FP.d,inc:'',ot:'',form:q.id};S.shifts.push(x);first45();showNew('shifts',x);FP.n[q.id]=(FP.n[q.id]||0)+1;FP.last=x.id;U.sm=x.date.slice(0,7);U.sd=x.date;save();keepY();spDraw();
+    let x={id:uid(),at:Date.now(),...v,date:FP.d,inc:'',ot:'',hp:hpOf(FP.d),form:q.id};S.shifts.push(x);first45();showNew('shifts',x);FP.n[q.id]=(FP.n[q.id]||0)+1;FP.last=x.id;U.sm=x.date.slice(0,7);U.sd=x.date;save();keepY();spDraw();
     let ex=$('.k-ex');if(ex)ex.scrollIntoView({block:'nearest'});toast(`${when(x.date)} ${q.title}, 적었어요`,()=>{S.shifts=S.shifts.filter(m=>m!==x);if(FP.n[q.id])FP.n[q.id]--;FP.last='';save();keepY();spDraw()})},
   spx:e=>{let x=find('shifts',FP.last);if(!x)return;x[e.n]=x[e.n]===e.v?'':e.v;save();qa(`[data-a=spx][data-n=${e.n}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===x[e.n]));let a=$('#spa');if(a)a.textContent=won(shT(x));keepY()},
   kday0:e=>KCB.kd(e.v),kadd:e=>{let i=$('#'+e.n);dirty=true;i.value=(+num(i.value)+ +e.v).toLocaleString('ko-KR')},
@@ -6462,13 +6472,13 @@ addEventListener('pointerdown',e=>{if(!modal())return;trace('누름',trEl(e.targ
   setTimeout(()=>{removeEventListener('pointermove',m,true);if(mv||pressed||tapped!==n||layN!==l||!modal())return;dead=[...dead.filter(q=>at-q<9000),at];if(dead.length>=2)stuck()},900)},true);
 addEventListener('click',alive,true);
 /* 앱 관리에서 기록 복사하기 */
-A.trcopy=async()=>{let t=`하루 v93 ${SK} ${isPhone()?'phone':'pc'} ${icAlone()?'app':'web'}\n${navigator.userAgent}\n`+TR.join('\n');try{await navigator.clipboard.writeText(t);toast('복사했어요. 대화창에 붙여 넣어 주세요')}catch(e){toast('복사하지 못했어요')}};
+A.trcopy=async()=>{let t=`하루 v95 ${SK} ${isPhone()?'phone':'pc'} ${icAlone()?'app':'web'}\n${navigator.userAgent}\n`+TR.join('\n');try{await navigator.clipboard.writeText(t);toast('복사했어요. 대화창에 붙여 넣어 주세요')}catch(e){toast('복사하지 못했어요')}};
 /* ===== 버전 84 : 빠른 추가를 한곳에, 달력 정리 ===== */
 let CLIP='<rect x="5.500" y="5" width="13" height="15.500" rx="3"/><path d="M9 5.200a3 2.200 0 0 1 6 0M12 10v6M9.300 13.400L12 16l2.700-2.600"/>',FLT='<path d="M4 7.500h8.500M17.500 7.500H20M4 16.500h2.500M11.500 16.500H20"/><circle cx="15" cy="7.500" r="2.500"/><circle cx="9" cy="16.500" r="2.500"/>';
 /* 제목 옆 동그란 추가 단추. 달력으로 보고 있으면 고른 날짜로 적어요 */
 let ttl=r=>`<button class="rb fl" data-a="addr" data-r="${r}" aria-label="${R[r].n} 추가" title="${R[r].n} 추가">${SVG(PLUS,19)}</button>`;
 let lpB=()=>`<button class="rb" data-a="paste" aria-label="복사한 링크 붙여 넣기" title="복사한 링크 붙여 넣기">${SVG(CLIP,19)}</button>`;
-A.addr=e=>{let r=e.r,d=r==='events'&&U.evv==='cal'&&U.r==='events'?U.evs:r==='todos'&&U.tdv==='cal'?U.tds:r==='weights'&&U.wv==='cal'&&U.ws<=now()?U.ws:'';let p={...(r==='memo'||r==='idea'?{kind:r}:{}),...(d?{date:d}:{})};form(real(r),null,Object.keys(p).length?p:undefined)};
+A.addr=e=>{let r=e.r,d=r==='events'&&(U.evv==='cal'||!pcOn())&&U.r==='events'?U.evs:r==='todos'&&U.tdv==='cal'?U.tds:r==='weights'&&!pcOn()&&U.r==='weights'&&U.ws<=now()&&!S.weights.some(x=>x.date===U.ws)?U.ws:'';let p={...(r==='memo'||r==='idea'?{kind:r}:{}),...(d?{date:d}:{})};form(real(r),null,Object.keys(p).length?p:undefined)};
 /* ----- 빠른 추가 : 그림을 고르고 한 칸에 적어요. 메뉴로도, 추가 단추로도 열려요 ----- */
 let QAK=['todos','events','jobs','shifts','money','memo','idea','links','habits','weights','periods','works','places'],qaL=()=>QAK.filter(k=>!off(k)),qaN=k=>k==='money'?'지출 · 수입':R[k].n;
 let QAO=['shifts','periods','works','places'];
@@ -7022,7 +7032,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||e.key
 let DSC={events:x=>[['시간',tm(x.time)||'하루 종일'],['장소',x.place],['날짜',x.end&&x.end>x.date?`${md(x.date)} ~ ${md(x.end)}`:''],['반복',REP[x.repeat]],['메모',x.memo]],
   todos:x=>[['시간',tm(x.time)||'시간 없음'],['반복',REP[x.repeat]],['상태',x.done?'다 했어요':ug6(x)?'긴급':''],['메모',x.memo]],
   jobs:x=>[['재단',x.org],['요청자',x.client],['금액',won(+x.amount||0)],['상태',x.paid?`${md(x.paid)} 입금`:x.status||'대기'],['비고',x.note]],
-  shifts:x=>[['근무',x.kind],['장소',[x.place,x.duty,x.floor].filter(Boolean).join(' ')],['금액',won(shT(x))],['연장',+x.ot?otS(x.ot):''],['입금',x.paid?`${md(x.paid)} 입금`:'아직이에요'],['비고',x.note]],
+  shifts:x=>[['근무',x.kind],['장소',[x.place,x.duty,x.floor].filter(Boolean).join(' ')],['금액',won(shT(x))],['공휴일',x.hp?`1.5배 (평소 ${won(+x.amount||0)})`:''],['연장',+x.ot?otS(x.ot):''],['입금',x.paid?`${md(x.paid)} 입금`:'아직이에요'],['비고',x.note]],
   weights:x=>{let l=[...S.weights].sort((a,b)=>a.date<b.date?-1:1),p=l[l.indexOf(x)-1];return [['지난번보다',p?kgD(kgGap(x,p))+'kg':'첫 기록이에요'],['메모',x.memo]]},
   money:x=>[['구분',{out:'지출',in:'수입',mv:'이체'}[x.kind]||'지출'],['카테고리',x.cat],['금액',won(+x.amount||0)],['메모',x.memo]],
   periods:x=>[['기간',x.end?`${md(x.date)} ~ ${md(x.end)}`:'끝난 날은 아직 안 적었어요'],['메모',x.memo]]};
@@ -7274,6 +7284,25 @@ function ln92(ym,B,chip){
         let c=1;while(on(i+c))c++;let q=chip(b);h+=lg(b)?q.replace('class="k-ev',`class="k-ev sp92${d>b.s?' fl92':''}${w[i+c-1]<b.e?' fr92':''}`).replace('style="',`style="--w:${c};`):q}
       let r=L[d].filter((b,k)=>b&&k>=up).length;M[d]=h+(r?`<i>+${r}</i>`:'')})});
   return {n,cell:d=>M[d]||''}}
+/* ===== 버전 94 : 휴대폰의 일정과 체중에서 달력과 리스트를 한 화면에 =====
+   달력은 위에, 리스트는 아래에 있어요. 날짜를 누르면 창이 열리니 달력 아래의 '그날' 칸은 넣지 않아요. PC 는 그대로예요 */
+let noV94=h=>h.replace(/<div class="k-v2".*?<\/div>/g,''),cut94=h=>{let i=h.indexOf('<h2 class="gh">');return noV94(i<0?h:h.slice(0,i))};
+{let v0=V.events;V.events=(...a)=>{if(pcOn())return v0(...a);U.evv='list';let t=headX(head('events'),ttl('events')),h=noV94(v0(...a));return h.startsWith(t)?t+cut94(calOf('events'))+'<div class="gap94"></div>'+h.slice(t.length):h}}
+/* 체중 : 달력, 최근 기록 10개, 그래프 순서 */
+let WK94=()=>{let l=[...S.weights].sort((a,b)=>a.date<b.date?-1:1),t=now(),q=l.map((x,i)=>[x,l[i-1]]).filter(([x])=>x.date<=t).slice(-10).reverse();
+  return `<section class="card pbx wk79 wk94 z9-${SK}"><h2>최근 기록<button data-a="wall9">전체 기록 보기</button></h2><div class="wtb79 few79">${q.map(([x,b])=>`<button data-a="edit" data-k="weights" data-id="${esc(x.id)}"><span>${x.date===t?'오늘':(x.date.slice(0,4)===t.slice(0,4)?'':x.date.slice(0,4)+'년 ')+md(x.date)}</span><b>${+x.kg}kg</b><em>${b?kgD(kgGap(x,b))||0:''}</em></button>`).join('')}</div></section>`};
+{let v0=V.weights;V.weights=(...a)=>{if(pcOn()||U.wf9&&S.weights.length)return v0(...a);U.pick=null;U.wv='cal';let h=cut94(v0(...a)),s='';U.wv='list';
+  h=h.replace(/<section class="card sum k-s3">.*?<\/section>/,m=>(s=m,''));
+  return h+s+(S.weights.length?WK94()+wGr([...S.weights].sort((a,b)=>a.date<b.date?-1:1)):none('weights'))}}
+/* ===== 버전 95 : 풀필먼트 공휴일 1.5배 =====
+   기록의 hp 가 '1' 이면 금액을 1.5배로 세요 (shT). amount 에는 평소 금액이 그대로 남고, 인센티브는 곱하지 않아요.
+   새 기록은 달력에 있는 공휴일(HOL)이면 저절로 켜지고, 이미 적은 기록은 건드리지 않아요 */
+let hp95=0,hpOf=d=>HOL[d]?'1':'';
+let hpSw=(v,nw)=>{hp95=nw?0:1;return kSw('hp','공휴일 1.5배',hpSay(num(v.amount),v.date,nw&&v.hp===undefined?hpOf(v.date):v.hp),nw&&v.hp===undefined?hpOf(v.date):v.hp)};
+let hpSay=(a,d,on)=>{a=+a||0;let h=HOL[d]?HOL[d]+' · ':'';return on?a?`${h}${won(a)} → ${won(Math.round(a*1.5))}`:`${h}금액이 1.5배로 계산돼요`:`${h}켜면 금액이 1.5배로 계산돼요`};
+let hpSync=()=>{let i=$('#form input[name=hp]'),b=$('[data-a=ksw][data-n=hp]');if(!i||!b)return;let d=$('#form [name=date]').value;if(!hp95){i.value=hpOf(d);b.setAttribute('aria-checked',!!i.value)}b.querySelector('small').textContent=hpSay(num($('#k-amount').value),d,i.value)};
+{let k0=KCB.kd;KCB.kd=d=>{k0(d);hpSync()};let s0=A.ksw;A.ksw=e=>{s0(e);if(e.n==='hp'){hp95=1;hpSync()}};let a0=A.kadd;A.kadd=e=>{a0(e);hpSync()}}
+document.addEventListener('input',e=>{if(e.target.id==='k-amount')hpSync()});
 {let v0=V.set;V.set=()=>v0()+`<section class="card"><h2>앱이 멈췄을 때</h2><p class="hint" style="margin:4px 0 12px">멈춘 적이 있다면 눌러서 복사해 주세요. 누른 단추와 시각만 있고, 적은 글은 들어 있지 않아요.</p><button class="btn big gray" data-a="trcopy">멈춤 기록 복사</button></section>`}
 (async()=>{
   try{db=await openDB();let o=await load();if(o)S=Object.assign(blank(),o);migrate(S);mgBase();noteBack()}
