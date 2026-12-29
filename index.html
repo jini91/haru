@@ -2908,7 +2908,7 @@ html:not(.dsk) #app .plx+.ghm0{margin-top:12px}
 #rx101.kb101{display:flex;align-items:center;justify-content:space-between;padding:5px 8px;border-top:1px solid #0000000f;box-shadow:0 -4px 16px #0000000d}#rx101.kb101[hidden]{display:none}#rx101 .dn{font-weight:700;color:var(--main-ink,#d61f68)}
 #rx101.bb101{padding:4px;border-radius:15px;box-shadow:0 6px 24px #0000002b,0 0 0 1px #0000000f}#rx101.bb101 .dn{display:none}#rx101.bb101 button{height:34px;min-width:38px;font-size:13.5px;border-radius:11px}#rx101.bb101 b{font-size:13.5px}#rx101.bb101 b.h{font-size:15px}#rx101.bb101 button svg{width:18px;height:18px}@media (hover:hover){#rx101.bb101 button:hover{background:var(--fill,#f3f3f7)}}
 .sheet.nv .nv-b{padding-bottom:var(--rx101,0px);scroll-padding-bottom:var(--rx101,0px)}.rxf .nvm{min-height:26px}
-.sheet:not(.nv):has(.rx:focus){padding-bottom:calc(var(--rx101,0px) + 20px)!important}
+html.kb109 .sheet:not(.nv):has(.rx:focus){padding-bottom:calc(var(--rx101,0px) + 20px)!important}
 .due101{display:flex;gap:7px;margin:-4px 0 14px}.due101 button{min-height:36px;padding:0 14px;border-radius:18px;background:var(--fill,#f3f3f7);color:var(--ink);font-size:13px;font-weight:600;box-shadow:none;border:0}.due101 [aria-pressed=true]{background:var(--main-bg);color:var(--main-ink)}
 .qp .nd101.nd101{height:30px;min-height:0;padding:0 11px;border-radius:15px;background:var(--fill,#f3f3f7);color:var(--ink);font-weight:600;align-self:center}.qp .nd101.nd101[aria-pressed=true]{background:var(--main-bg);color:var(--main-ink)}
 /* 할 일의 동그라미는 오늘, 습관과 같이 오른쪽에 */
@@ -3120,11 +3120,12 @@ function openDB(){return new Promise((ok,no)=>{let r=indexedDB.open('haru',1);r.
 /* 앱을 나갔다 오면 아이폰이 저장소 연결을 끊을 때가 있어서, 끊겼으면 다시 열어 읽어요 */
 async function load(){try{return await load0()}catch(e){db=await openDB();return load0()}}
 function load0(){return new Promise((ok,no)=>{let r=db.transaction('kv').objectStore('kv').get('state');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+let SV9=0,SW9=false;
 function save(){
-  if(!db){toast('저장할 수 없는 브라우저예요. Safari 일반 모드에서 열어 주세요');return}
+  SV9++;if(!db){toast('저장할 수 없는 브라우저예요. Safari 일반 모드에서 열어 주세요');return}
   tidyTodos();
   try{let t=db.transaction('kv','readwrite');t.objectStore('kv').put(S,'state');t.oncomplete=()=>{if(bc)bc.postMessage('s');plan()};t.onerror=t.onabort=()=>toast('저장하지 못했어요. 저장 공간을 확인해 주세요')}
-  catch(e){openDB().then(d=>{db=d;save()}).catch(()=>toast('저장하지 못했어요. 앱을 다시 열어 주세요'))}
+  catch(e){SW9=true;openDB().then(d=>{db=d;SW9=false;save()}).catch(()=>{SW9=false;toast('저장하지 못했어요. 앱을 다시 열어 주세요')})}
 }
 /* ===== 도구 ===== */
 let $=s=>document.querySelector(s);
@@ -4527,13 +4528,16 @@ document.addEventListener('focusout',e=>{composing=false;if(!needDraw||!e.target
   let f=()=>setTimeout(()=>{if(needDraw)redraw()},120);
   /* 단추를 누르느라 끝난 것이면 손을 뗀 뒤에 그려서, 누른 것이 빗나가지 않게 해요 */
   if(pressed)['pointerup','pointercancel'].forEach(n=>addEventListener(n,f,{once:true}));else f()});
-async function adopt(){noteSave();amtSave();let o=await load();if(o&&js(o)!==js(S)){S=migrate(Object.assign(blank(),o));mgBase();let n=noteWait&&find(noteWait.k,noteWait.id);if(n)n.note=noteWait.v;return true}return false}
+async function adopt(){let o;
+  for(let i=0;;i++){noteSave();amtSave();e8Save();if(SW9&&i<40){await new Promise(r=>setTimeout(r,50));continue}let n=SV9;o=await load();if(n===SV9&&!E8&&!noteWait&&!amtWait&&!SW9)break;if(i>50)return false}
+  if(o&&js(o)!==js(S)){S=migrate(Object.assign(blank(),o));mgBase();let n=noteWait&&find(noteWait.k,noteWait.id);if(n)n.note=noteWait.v;return true}return false}
 let un5=()=>{let m=S.meta,v=m.v5;if(!v)return;delete m.v5;if(m.skin==='pop')m.skin=m.v4||m.theme70?'fur':m.theme56?'plush':'room';try{localStorage.removeItem('haru-v5')}catch(e){}save()};
 let wear=()=>{un5();let s=skinKey(S.meta.skin);if(s!==SK)dress(s);applyTheme(myTheme())};
 function redraw(){
   if(modal()||DP||U.pick||P||opened||writing()){needDraw=true;return}needDraw=false;let a=document.activeElement,i=a&&a.id,s=a&&'selectionStart' in a?a.selectionStart:null,y=scrollY;
   wear();render();scrollTo(0,y);if(i&&/^(qi|q)$/.test(i)){let n=$('#'+i);if(n){n.focus({preventScroll:true});try{n.setSelectionRange(s,s)}catch(e){}}}}
 /* 마지막으로 맞췄을 때(base)와 비교해서 한쪽만 바뀌었으면 바뀐 쪽을, 둘 다 바뀌었으면 나중에 고친 쪽을 남겨요 */
+function undue(L,R){let m=new Map(L.todos.map(x=>[x.id,x]));R.todos.forEach(y=>{let x=m.get(y.id),k='todos/'+y.id;if(!x||x.done||x.date||y.done||!y.date||y.repeat||y.time||((R.mt||{})[k]||0)>((L.mt||{})[k]||0))return;y.date='';delete y.base;delete y.dom})}
 function ghJoin(R,b){
   let x=mgMap(S),y=mgMap(R),B=b.base,ta=S.mt||{},tb=R.mt||{},out=new Map();
   new Set([...x.keys(),...y.keys()]).forEach(k=>{
@@ -4570,7 +4574,7 @@ async function sync(){
           let j;try{j=JSON.parse(new TextDecoder().decode(buf))}catch(e){}if(!j||j.app!=='haru-sync'||!j.s)throw new Oops('file');
           let R=Object.assign(blank(),j.s);await unpack(R,j.pic||{});
           /* 여기부터 저장까지는 끊기지 않고 한 번에 */
-          if(!AU)return;noteSave();amtSave();mgBase();mgStamp();let old=S;migrate(R);try{S=R;upgrade()}finally{S=old}MGo=S;
+          if(!AU)return;noteSave();amtSave();mgBase();mgStamp();let old=S;migrate(R);try{S=R;upgrade()}finally{S=old}undue(S,R);MGo=S;
           let hr=recHs(mgMap(R)),n=ghApply(ghJoin(R,b),R);ch+=n;b.base=hr;b.meta=JSON.parse(JSON.stringify(Object.fromEntries(MGM.filter(k=>R.meta[k]!==undefined&&R.meta[k]!==null).map(k=>[k,R.meta[k]]))));b.pic=j.pic||{};b.sha=sha;
           if(n){tidyTodos();if(bc)setTimeout(()=>bc.postMessage('s'),300)}
           await new Promise((ok,no)=>{let t=db.transaction('kv','readwrite'),s=t.objectStore('kv');s.put(S,'state');s.put({...b,tag},'sync');t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error)})}
@@ -4714,7 +4718,7 @@ function dpOpen(e){
   DP={v,time:e.t==='time',step:'half',min:st?st.value:'',opt:!!e.opt,ym:(v||(st&&st.value)||now()).slice(0,7),mon:false,b,put:d=>{
     if(x)return dpJob(e.jd,d);
     if(d===v)return;if(cb)return cb(d);dirty=true;if(e.n==='jend'){$('#jd').innerHTML=dayPick(d);return}if(e.n==='jpd'){if(d>now()){dirty=false;return toast('입금일은 오늘까지 고를 수 있어요')}$('#jp107').innerHTML=paidPick(d);return}
-    set(inn,b,d);due101();
+    set(inn,b,d);if(!d&&e.n==='date'&&cur&&cur.k==='todos')A.due101({v:''});else due101();
     /* 시작일을 종료일 뒤로 옮기면, 종료일도 같은 기간만큼 따라가요 */
     let en=e.n==='date'&&$('#form input[name=end]'),eb=en&&$('#form .dbt[data-n=end]');
     if(eb&&en.value&&en.value<d){set(en,eb,plus(d,v?Math.max(0,diff(v,en.value)):0));if(FUN())an(eb,[{boxShadow:'inset 0 0 0 2px var(--acc)'},{boxShadow:'inset 0 0 0 2px transparent'}],{duration:900})}}};
@@ -5708,7 +5712,7 @@ function mgJoin(L,Rr){
   out.forEach((v,k)=>{let i=k.indexOf('/'),t=k.slice(0,i),r=k.slice(i+1);if(t==='log'){let j=r.lastIndexOf('/'),h=r.slice(0,j);(N.log[h]=N.log[h]||{})[r.slice(j+1)]=1}else if(t==='meta')N.meta[r]=v;else if(t==='trash'){if(!out.has(r))N.trash.push(v)}else N[t].push(v)});
   N.trash.sort((x,y)=>x.at<y.at?1:x.at>y.at?-1:0);N.meta.backup=L.meta.backup;return {N,c}}
 /* 예전 버전에서 내보낸 파일도 지금 모양으로 맞춘 다음 비교해요 */
-function mgPlan(){let old=S,wt=x=>x.id==='water',hw=incoming.habits.some(wt);try{S=incoming;upgrade()}finally{S=old}if(!hw)incoming.habits=incoming.habits.filter(x=>!wt(x));return mgJoin(S,incoming)}
+function mgPlan(){let old=S,wt=x=>x.id==='water',hw=incoming.habits.some(wt);try{S=incoming;upgrade()}finally{S=old}if(!hw)incoming.habits=incoming.habits.filter(x=>!wt(x));undue(S,incoming);return mgJoin(S,incoming)}
 let mgSheet=()=>{
   let {c}=mgPlan(),n=LISTS.reduce((s,k)=>s+incoming[k].length,0),m=LISTS.reduce((s,k)=>s+S[k].length,0),l=[['새로 들어와요',c.add],['새 내용으로 바뀌어요',c.upd],['저쪽에서 지워서 같이 지워져요',c.del]].filter(x=>x[1]);
   sheet(`<h2>두 기기의 기록을 합칠까요?</h2><p class="mg-s">이 기기 ${m}개 + 가져온 파일 ${n}개</p>${l.length?`<div class="mg-l">${l.map(([t,v])=>`<div>${t}<b>${v}개</b></div>`).join('')}</div>`:'<p class="mg-s">이 기기에 이미 다 있어요. 새로 들어올 기록이 없어요.</p>'}<p class="mg-s">어느 쪽 기록도 통째로 사라지지 않아요. 같은 기록을 양쪽에서 고쳤다면 나중에 고친 것이 남아요.</p><button class="btn big fill" data-a="mgok">합치기</button><button class="btn big gray" style="margin-top:8px" data-a="close">취소</button><button class="mg-r" data-a="mgrep">합치지 않고, 이 기기 기록을 지우고 파일로 바꾸기</button>`)};
@@ -6134,14 +6138,15 @@ function moMk(re){
   <div class="mop c">${MOC.map((c,i)=>bt('co',i,k.co===i,`<i style="background:${c}"></i>`,'색 '+(i+1))).join('')}</div>
   <div class="mop f">${Object.keys(MOF).map(v=>bt('fa',v,k.fa===v,NF[v],NF[v])).join('')}</div>
   <h3>어느 묶음에 넣을까요?</h3><div class="mop g">${MOG.map(([n],i)=>bt('g',i,k.g===i,n,n)).join('')}</div></div><div class="acts"><button class="btn gray" data-a="close">취소</button><button class="btn fill" data-a="momo">${k.id?'저장':'만들기'}</button></div>`);if(y)$('.sheet').scrollTop=y}
-let moFit=t=>{if(t){t.style.height='auto';t.style.height=Math.max(150,t.scrollHeight+4)+'px'}};
+let stay9=(t,f)=>{let l=[],e=t.parentElement;for(;e;e=e.parentElement)if(e.scrollTop)l.push([e,e.scrollTop]);f();l.forEach(([e,y])=>{if(e.scrollTop!==y)e.scrollTop=y})};
+let moFit=t=>{if(t)stay9(t,()=>{t.style.height='auto';t.style.height=Math.max(150,t.scrollHeight+4)+'px'})};
 document.addEventListener('input',e=>{let i=e.target.id;if(i==='mot'){MO.ed=e.target.value;moFit(e.target)}if(i==='moe'){MO.f.tx=e.target.value;moFit(e.target)}if(i==='mom')MO.f.more=e.target.value;if(i==='mon'&&MO.mk)MO.mk.n=e.target.value});
 let moR=()=>['mood','mdd','mdw'].includes(U.r);
 {let r0=render;render=()=>{let o=$('.mow'),k=o&&o.dataset.k,y=o?o.scrollTop:0,ys=o?qa('.mocd',o).map(c=>c.scrollTop):[],sl=o&&o.querySelector('.mosl'),x=sl?sl.scrollLeft:0;r0();let on=moR(),b=document.body.classList;b.toggle('moon',on);b.toggle('mofl',on&&U.r!=='mood');if(!on)return;
   let n=$('.mow');if(!n)return;if(n.dataset.k===k){n.scrollTop=y;qa('.mocd',n).forEach((c,i)=>c.scrollTop=ys[i]||0);let s=n.querySelector('.mosl');if(s)s.scrollLeft=x}moFit($('#mot'));moFit($('#moe'));moVV()}}
 /* 적는 동안 다른 기기의 기록이 들어와도 화면을 새로 그리지 않아요 */
 {let r0=redraw;redraw=()=>{let a=document.activeElement;if(moR()&&(U.r==='mdw'||MO.ed!==null||a&&/^mo[tme]$/.test(a.id))){needDraw=true;return}r0()}}
-function moVV(){let w=$('.mow'),v=window.visualViewport;if(!w||!v)return;let kb=innerHeight-v.height>120;w.style.top=kb?v.offsetTop+'px':'';w.style.height=kb?v.height+'px':'';w.classList.toggle('kb',kb);if(kb&&w.contains(document.activeElement)&&document.activeElement.matches('textarea'))document.activeElement.scrollIntoView({block:'center'})}
+function moVV(){let w=$('.mow'),v=window.visualViewport;if(!w||!v)return;let kb=innerHeight-v.height>120;w.style.top=kb?v.offsetTop+'px':'';w.style.height=kb?v.height+'px':'';let was=w.classList.contains('kb');w.classList.toggle('kb',kb);if(kb&&!was&&w.contains(document.activeElement)&&document.activeElement.matches('textarea'))document.activeElement.scrollIntoView({block:'center'})}
 if(window.visualViewport)visualViewport.addEventListener('resize',moVV);
 SAY.mood=()=>[moOn(now())?'오늘 마음을 간직했어요':'오늘은 어떤 마음이에요?','hi'];TILE.mood=()=>{let n=moIn(now().slice(0,7)).length;return moOn(now())?'오늘 적음':n?`이번 달 ${n}일`:'기록 전'};
 {let e0=A.edit;A.edit=e=>{let x=e.k==='notes'&&find('notes',e.id);if(x&&x.kind==='mood'){if(modal())close();MO.ed=null;MO.d=x.date;MO.ym=x.date.slice(0,7);go('mdd')}else e0(e)}}
@@ -6721,7 +6726,7 @@ addEventListener('pointerdown',e=>{if(!modal())return;trace('누름',trEl(e.targ
   setTimeout(()=>{removeEventListener('pointermove',m,true);if(mv||pressed||tapped!==n||layN!==l||!modal())return;dead=[...dead.filter(q=>at-q<9000),at];if(dead.length>=2)stuck()},900)},true);
 addEventListener('click',alive,true);
 /* 앱 관리에서 기록 복사하기 */
-A.trcopy=async()=>{let t=`하루 v108 ${SK} ${isPhone()?'phone':'pc'} ${icAlone()?'app':'web'}\n${navigator.userAgent}\n`+TR.join('\n');try{await navigator.clipboard.writeText(t);toast('복사했어요. 대화창에 붙여 넣어 주세요')}catch(e){toast('복사하지 못했어요')}};
+A.trcopy=async()=>{let t=`하루 v109 ${SK} ${isPhone()?'phone':'pc'} ${icAlone()?'app':'web'}\n${navigator.userAgent}\n`+TR.join('\n');try{await navigator.clipboard.writeText(t);toast('복사했어요. 대화창에 붙여 넣어 주세요')}catch(e){toast('복사하지 못했어요')}};
 /* ===== 버전 84 : 빠른 추가를 한곳에, 달력 정리 ===== */
 let CLIP='<rect x="5.500" y="5" width="13" height="15.500" rx="3"/><path d="M9 5.200a3 2.200 0 0 1 6 0M12 10v6M9.300 13.400L12 16l2.700-2.600"/>',FLT='<path d="M4 7.500h8.500M17.500 7.500H20M4 16.500h2.500M11.500 16.500H20"/><circle cx="15" cy="7.500" r="2.500"/><circle cx="9" cy="16.500" r="2.500"/>';
 /* 제목 옆 동그란 추가 단추. 달력으로 보고 있으면 고른 날짜로 적어요 */
@@ -7086,7 +7091,8 @@ addEventListener('pagehide',e8Save);document.addEventListener('visibilitychange'
 {let e0=A.edit;A.edit=e=>{let k=k8();if(k&&k===e.k&&!modal()&&!U.pick&&find(k,e.id)&&(k!=='notes'||noMo(find(k,e.id)))){e8Save();U['id8'+k]=e.id;draw8();return}e0(e)}}
 {let n0=showNew;showNew=(k,x)=>{n0(k,x);if(k==='todos'||k==='notes')U['id8'+k]=x.id}}
 let set8=(x,f)=>{f(x);save();U['id8'+k8()]=x.id;keepY()};
-KCB.td8d=d=>{let x=cur8();if(x)set8(x,x=>{x.date=d||(x.repeat||x.time?now():'');setBase(x)})};KCB.td8t=t=>{let x=cur8();if(x)set8(x,x=>{x.time=t;if(t&&!x.date){x.date=now();setBase(x)}})};
+KCB.td8d=d=>{let x=cur8();if(!x)return;let o={date:x.date,time:x.time||'',repeat:x.repeat||'',base:x.base,dom:x.dom},id=x.id,w=!d&&[o.time&&'시간',o.repeat&&'반복'].filter(Boolean).join('과 ');set8(x,x=>{x.date=d;if(!d){x.time='';x.repeat=''}setBase(x)});
+  if(w)toast(`기한 없음으로 바꾸면서 ${w}도 지웠어요`,()=>{let y=find('todos',id);if(!y)return;Object.assign(y,o);['base','dom'].forEach(k=>{if(y[k]===undefined)delete y[k]});save();keepY()})};KCB.td8t=t=>{let x=cur8();if(x)set8(x,x=>{x.time=t;if(t&&!x.date){x.date=now();setBase(x)}})};
 Object.assign(A,{rep8:e=>{let x=cur8();if(x)set8(x,x=>{x.repeat=e.v;if(e.v&&!x.date)x.date=now();setBase(x)})},urg8:()=>{let x=cur8();if(x)set8(x,x=>{x.urg=x.urg?'':'1'})},pin8:()=>{let x=cur8();if(x)set8(x,x=>{x.pin=!x.pin})},rm8:()=>{let x=cur8(),k=k8();if(!x)return;e8Save();let l=l8[k](),i=l.indexOf(x),n=l[i+1]||l[i-1];U['id8'+k]=n?n.id:'';trash(k,[x.id])}});
 /* '지난 할 일' 띠를 그 묶음의 제목 자리에 놓아요 */
 let tg8=l=>{let g=todoGroups(l),m=g.match(/<h2>지난 할 일<small>[^<]*<\/small><\/h2>/);return m?g.replace(m[0],lateBar()):lateBar()+g};
@@ -7804,7 +7810,7 @@ let ro101=()=>{let a=document.activeElement;return a&&a.matches&&a.matches('.rx'
 let rs101=()=>{let s=getSelection();return s&&s.rangeCount?s.getRangeAt(0):null};
 let rr101=r=>{let l=[...r.getClientRects()].filter(b=>b.height);if(l.length)return l;let n=r.startContainer;n=n.nodeType===1?n.children[r.startOffset]||n:n.parentNode;return [n.getBoundingClientRect()]};
 let rxDraw=()=>{let w=rb101(),o=ro101(),pc=MOU.matches,r=o&&rs101();
-  if(!o||!r||!o.contains(r.startContainer)){w.hidden=true;document.documentElement.style.removeProperty('--rx101');return}
+  if(!o||!r||!o.contains(r.startContainer)){w.hidden=true;rxPad(0);return}
   let b=w.firstElementChild;if(b.dataset.for!==o.id){b.dataset.for=o.id;rxLit()}
   w.className=pc?'bb101':'kb101';
   if(pc){let bl=rxBls(o)[0];/* 글자를 골랐거나 빈 줄에 있을 때만 */if(R101.down||r.collapsed&&!(bl&&!bl.textContent)){w.hidden=true;return}
@@ -7812,15 +7818,19 @@ let rxDraw=()=>{let w=rb101(),o=ro101(),pc=MOU.matches,r=o&&rs101();
     let sc=o.closest('.nv-b,.rx'),v=sc&&sc.getBoundingClientRect();if(z.bottom<(v?Math.max(0,v.top):0)-4||z.top>innerHeight){w.hidden=true;return}
     w.style.left=Math.max(8,Math.min(x,document.documentElement.clientWidth-W-8))+'px';w.style.top=Math.max(8,y)+'px';return}
   w.hidden=false;let v=visualViewport,bt=v?v.offsetTop+v.height:innerHeight,H=w.offsetHeight;w.style.left=(v?v.offsetLeft:0)+'px';w.style.width=(v?v.width:innerWidth)+'px';w.style.top=Math.round(bt-H)+'px';
-  document.documentElement.style.setProperty('--rx101',Math.max(0,Math.round(innerHeight-bt))+H+'px')};
+  rxPad(Math.max(0,Math.round(innerHeight-(v?v.height:innerHeight)))+H)};
+/* 창 아래 여백 : 키보드가 열리고 닫힐 때만 바꿔요. 화면이 밀리거나 글을 고르는 동안에는 그대로 두고, 누른 직후에는 두 번째 누름을 기다려요 */
+let rxPad=h=>{let e=document.documentElement;clearTimeout(R101.pt);if(!h){R101.pd=0;e.classList.remove('kb109');e.style.removeProperty('--rx101');return}
+  if(R101.pd&&Math.abs(h-R101.pd)<70)return;let q=rxWait();if(q){R101.pt=setTimeout(()=>rxGo(1),q);return}R101.pd=h;e.classList.add('kb109');e.style.setProperty('--rx101',h+'px')};
+let rxWait=()=>R101.down?120:Math.max(0,420-(Date.now()-(R101.tap||0)));
 /* 적는 줄이 단추 줄이나 키보드 뒤로 숨지 않게 */
-let rxSee=()=>{let w=R101.el,o=ro101(),r=o&&rs101();if(!w||w.hidden||MOU.matches||!r||!r.collapsed||R101.down)return;let z=rr101(r)[0],lim=w.getBoundingClientRect().top-10,d=z.bottom-lim;if(d<=0)return;
+let rxSee=()=>{let w=R101.el,o=ro101(),r=o&&rs101();if(!w||w.hidden||MOU.matches||!r||!r.collapsed)return;let q=rxWait();if(q){clearTimeout(R101.st);R101.st=setTimeout(()=>rxGo(1),q);return}let z=rr101(r)[0],lim=w.getBoundingClientRect().top-10,d=z.bottom-lim;if(d<=0)return;
   let e=o;while(e&&d>0&&e!==document.body){if(e.scrollHeight>e.clientHeight+1&&/auto|scroll/.test(getComputedStyle(e).overflowY)){let y=e.scrollTop;e.scrollTop+=Math.ceil(d);d-=e.scrollTop-y}e=e.parentElement}};
 let rxGo=(see)=>{R101.see=R101.see||see;if(R101.t)return;R101.t=requestAnimationFrame(()=>{R101.t=0;let s=R101.see;R101.see=0;rxDraw();if(s)rxSee()})};
 document.addEventListener('focusin',()=>rxGo(1));document.addEventListener('focusout',()=>setTimeout(()=>rxGo(),0));document.addEventListener('selectionchange',()=>{if(ro101()||R101.el&&!R101.el.hidden)rxGo(1)});
 document.addEventListener('input',e=>{if(rxOf(e.target))rxGo(1)});
 document.addEventListener('mousedown',e=>{if(MOU.matches&&!e.target.closest('#rx101')){R101.down=1;rxGo()}},true);addEventListener('mouseup',()=>{if(R101.down){R101.down=0;setTimeout(()=>rxGo(),0)}},true);
-addEventListener('touchstart',()=>{if(!MOU.matches)R101.down=1},{passive:true,capture:true});for(const n of ['touchend','touchcancel'])addEventListener(n,()=>{R101.down=0},{passive:true,capture:true});
+addEventListener('touchstart',()=>{if(!MOU.matches)R101.down=1},{passive:true,capture:true});for(const n of ['touchend','touchcancel'])addEventListener(n,()=>{R101.down=0;R101.tap=Date.now()},{passive:true,capture:true});
 addEventListener('scroll',()=>{if(R101.el&&!R101.el.hidden)rxGo()},{passive:true,capture:true});addEventListener('resize',()=>rxGo(1));if(window.visualViewport)for(const n of ['resize','scroll'])visualViewport.addEventListener(n,()=>rxGo(n==='resize'));
 A.rxdn=()=>{let o=ro101();if(o)o.blur();rxGo()};
 {let c0=close;close=()=>{c0();rxGo()};let r0=render;render=(...a)=>{let x=r0(...a);if(R101.el&&!R101.el.hidden)rxGo();return x}}
@@ -8269,7 +8279,7 @@ document.addEventListener('input',e=>{let t=e.target;if(!t.dataset)return;let rx
   if(p){let x=find('notes',p.dataset.id);if(x){x.memo=rxOut(rx);wEd(x);wLater();let r=qa('.wmr0').find(r=>r.dataset.w===x.id);if(r)r.querySelector('small').textContent=wmP(x)||x.pj||'아직 내용이 없어요'}return}
   if(t.dataset.wf){let x=find('notes',t.dataset.id),k=t.dataset.wf;if(!x)return;if(t.value.includes('\n')&&k==='title')t.value=t.value.replace(/\n+/g,' ');wGrow1(t);if(k==='title'&&x.kind!=='wm'&&!t.value.trim())return;x[k]=k==='title'?t.value.trim():t.value;wEd(x);wLater();if(k==='title'){qa('[data-wt]').forEach(b=>{if(b.dataset.wt===x.id)b.textContent=x.title});let r=x.kind==='wm'&&qa('.wmr0').find(r=>r.dataset.w===x.id);if(r)r.querySelector('b').textContent=wmN(x)}}
   else if(t.dataset.wl){let x=find('notes',t.dataset.id),o=x&&x.logs&&x.logs[+t.dataset.wl];if(!o)return;if(t.value.includes('\n'))t.value=t.value.replace(/\n+/g,' ');wGrow1(t);if(!t.value.trim())return;x.logs=x.logs.map((q,i)=>i===+t.dataset.wl?{...q,t:t.value.trim()}:q);wEd(x);wLater()}});
-let wGrow1=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+let wGrow1=t=>stay9(t,()=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'});
 document.addEventListener('focusout',e=>{let t=e.target;if(!t.closest||!t.closest('.w108'))return;let f=t.closest('.wad');if(f){if(f.isConnected&&t.value.trim())wCom(f,1)}else{if(E8)e8Save();let x=t.dataset.id&&find('notes',t.dataset.id);if(x&&x.kind!=='wm'&&t.dataset.wf==='title'&&!t.value.trim()){t.value=x.title;wGrow1(t)}}
   if(needDraw&&!WS)setTimeout(()=>{if(needDraw&&!wOn()&&!modal()&&!PK&&!DP)redraw()},260)});
 document.addEventListener('keydown',e=>{let t=e.target;if(e.key!=='Enter'||e.isComposing||e.keyCode===229||!t.dataset||!(t.dataset.wf==='title'||t.dataset.wl))return;e.preventDefault();let r=t.closest('.wmd')&&t.closest('.wmd').querySelector('.rx');if(r)rxFocus(r);else t.blur()},true);
