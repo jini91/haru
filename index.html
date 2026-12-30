@@ -3617,9 +3617,9 @@ let leftToday=()=>{let t=now();return S.todos.filter(x=>show('todos')&&!x.done&&
 let DEC='<svg class="dec" viewBox="0 0 150 92" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g fill="#fff" opacity=".6"><circle cx="118" cy="50" r="44"/><circle cx="22" cy="20" r="5"/><circle cx="36" cy="74" r="3"/><circle cx="142" cy="10" r="7"/></g></svg>';
 /* 옆으로 넘기는 배너. 하루는 첫 장에만 나와요 */
 let banner=()=>{
-  let n=leftToday(),hr=new Date().getHours(),l=[],b=(c,r,s,t,i)=>l.push([c,r,s,t,i]),e=coming()[0],j=openJobs().find(x=>x.end>=now()),m=spent(now().slice(0,7));
+  let n=leftToday(),hr=new Date().getHours(),l=[],b=(c,r,s,t,i)=>l.push([c,r,s,t,i]),e=next111(),j=openJobs().find(x=>x.end>=now()),m=spent(now().slice(0,7));
   b('pink','today',n?'오늘 챙길 일이':'오늘 할 일을 다 챙겼어요',n?`${n}개 남았어요`:'푹 쉬어도 돼요');
-  if(e)b('blue','events',`${e.d<=now()?'오늘':when(e.d)}${e.x.time?' '+tm(e.x.time):''}`,esc(e.x.title),'events');
+  if(e)b('blue',e.k,`${nm111(e)} · ${say111(e)}`,esc(e.x.title),e.k);
   if(j)b('green','ads',`다음 공고문 ${dday2(j)}`,esc(jobName(j)),'jobs');
   if(m)b('violet','money',`${+now().slice(5,7)}월에 쓴 돈`,won(m),'money');
   return `<div class="bns">${l.map(([c,r,s,t,i],k)=>`<div class="bn c-${c}">${DEC}<button class="bt" data-a="go" data-r="${r}">${s}<b>${t}</b></button>${i?icon(i,58):`<button class="pet" id="pet" data-a="poke" aria-label="하루 콕 누르기">${haru(hr>=22||hr<5?'sleep':'hi')}</button>`}${l.length>1?`<em>${k+1}/${l.length}</em>`:''}</div>`).join('')}</div>`};
@@ -3704,12 +3704,12 @@ let circles=()=>{
   let c=cycle(),t=now(),hb=TILE.habits().replace('오늘 ',''),l=[['habits','#19e6cd',hb,hb==='시작 전'?'':'오늘',1],['money','#ffcb05',TILE.money(),+t.slice(5,7)+'월 지출',1],['weights','#e00019',S.weights.length?+[...S.weights].sort((a,b)=>a.date<b.date?1:-1)[0].kg+'kg':'기록 전',''],['periods','#e00019',TILE.periods(),c?'예상일':''],['memo','#ffb400',TILE.memo(),'',1],['links','#652d90',TILE.links(),'']];if(LK)l=l.map(([r,b,v,f],q)=>[r,LK.c[q%5],v,f,1]);
   return `<div class="crc">${ord(l.map(x=>x[0])).map(r=>l.find(x=>x[0]===r)).map(([r,bg,v,f,k])=>`<button data-a="go" data-r="${r}"><i class="${k?'k':''}" style="background:${bg}">${f?`<u>${f}</u>`:''}<b style="font-size:${v.length>8?10:v.length>6?11.5:v.length>4?13:16}px">${v}</b></i>${R[r].n}</button>`).join('')}</div>`};
 let banner=()=>{
-  let l=[],e=coming()[0],j=openJobs().find(x=>x.end>=now()),m=spent(now().slice(0,7));
-  if(e)l.push(['events','다음 일정',esc(e.x.title),`${e.d<=now()?'오늘':when(e.d)}${e.x.time?' '+tm(e.x.time):' 하루 종일'}`,'#ffdfb8']);
+  let l=[],e=next111(),j=openJobs().find(x=>x.end>=now()),m=spent(now().slice(0,7));
+  if(e)l.push([e.k,nm111(e),esc(e.x.title),say111(e),'#ffdfb8']);
   if(j)l.push(['ads','공고문 작업',esc(jobName(j)),`${dday2(j)} · ${won(j.amount)}`,'#d9f7e4']);
   if(m)l.push(['money','이번 달',won(m)+' 썼어요','가계부에서 자세히 보기','#ffe0ec']);
   if(!l.length)l.push(['events','첫 기록','일정 적어 보기','‘금요일 3시 미팅’처럼 적으면 돼요','#ffdfb8']);
-  if(LK)l.forEach(x=>x[4]=LK.n3[{events:0,jobs:1,money:2}[x[0]]]);
+  if(LK)l.forEach(x=>x[4]=LK.n3[{events:0,todos:0,jobs:1,money:2}[x[0]]]);
   return `<div class="bns">${l.map(([r,s,t,p,c],i)=>`<div class="bn" style="background:${c}"><s>${s}</s>${icon(r,78)}<button class="bt" data-a="go" data-r="${r}"><b>${t}</b>${p}</button>${l.length>1?`<em>${i+1}/${l.length}</em>`:''}</div>`).join('')}</div>`};
 let home=()=>{
   let t=now(),n=leftToday(),hr=new Date().getHours(),g=GRP[U.mt]&&ord(GRP[U.mt][1]).length?U.mt:'all',[nm,ls,to]=GRP[g],
@@ -3778,10 +3778,10 @@ let CP='M29 0Q102-5 175 0Q199 0 200 24Q209 113 200 202Q199 226 175 226Q102 231 2
 let cut=s=>`<span class="ln">${s}</span>`;
 let leftToday=()=>{let t=now();return S.todos.filter(x=>show('todos')&&!x.done&&x.date&&x.date<=t).length+S.habits.filter(x=>show('habits')&&habitOn(x,t)&&!habitDone(x,t)).length};
 let cards=()=>{
-  let t=now(),n=leftToday(),e=coming()[0],td=S.todos.filter(x=>!x.done).sort(byTodo),j=openJobs().find(x=>x.end>=t),wk=bars(t,plus(t,6),1).filter(b=>['events','shifts','jobs','todos'].includes(b.k)&&!b.g).length,out=spent(t.slice(0,7)),inn=S.money.filter(x=>x.kind==='in'&&x.date.slice(0,7)===t.slice(0,7)).reduce((a,x)=>a+(+x.amount||0),0),m0=U.mm;U.mm=t.slice(0,7);
+  let t=now(),n=leftToday(),e=coming()[0],e1=next111(),td=S.todos.filter(x=>!x.done).sort(byTodo),j=openJobs().find(x=>x.end>=t),wk=bars(t,plus(t,6),1).filter(b=>['events','shifts','jobs','todos'].includes(b.k)&&!b.g).length,out=spent(t.slice(0,7)),inn=S.money.filter(x=>x.kind==='in'&&x.date.slice(0,7)===t.slice(0,7)).reduce((a,x)=>a+(+x.amount||0),0),m0=U.mm;U.mm=t.slice(0,7);
   let d={
    cal:[+t.slice(5,7),`일주일 안에 ${wk}개 있어요.`,'한 달을 한눈에 봐요.','이번 주<br>'+wk+'개'],
-   today:[+t.slice(8),n?`챙길 일이 ${n}개 있어요.`:'오늘 할 일을 다 챙겼어요.',e?`다음은 ${e.d<=t?'':when(e.d)+' '}${e.x.time?tm(e.x.time)+' ':''}${esc(e.x.title)}`:off('events')?'오늘도 천천히 해요.':'다음 일정은 아직 없어요.',n?'남은 일<br>'+n+'개':'다<br>챙겼어요'],
+   today:[+t.slice(8),n?`챙길 일이 ${n}개 있어요.`:'오늘 할 일을 다 챙겼어요.',e1?`다음은 ${e1.d<=t?'':when(e1.d)+' '}${e1.x.time?tm(e1.x.time)+' ':''}${esc(e1.x.title)}`:off('events')?'오늘도 천천히 해요.':'다음 일정은 아직 없어요.',n?'남은 일<br>'+n+'개':'다<br>챙겼어요'],
    todos:[td.length,SAY.todos()[0],td[0]?esc(td[0].title):'편하게 적어 보세요.'],
    events:[coming().length,SAY.events()[0],e?esc(e.x.title):'‘금요일 3시 미팅’처럼 적어요.'],
    jobs:[unpaid().length,SAY.jobs()[0],j?esc(jobName(j)):'새 작업을 적어 보세요.'],
@@ -3854,12 +3854,12 @@ let leftToday=()=>{let t=now();return S.todos.filter(x=>show('todos')&&!x.done&&
 let LB={cal:[0,0],todos:[2,.5],plants:[-5,1],links:[3,2.5],memo:[-7,-1.5,1],events:[4,.5],money:[4,-1,1],jobs:[-3,.5],habits:[-1,-1,1],weights:[-1,1],periods:[2,.5]};
 let count=r=>{let t=now();return r==='events'?bars(t,t,1).filter(b=>b.k==='events').length:r==='todos'?dueTodos().length:r==='jobs'?unpaid().length:0};
 let home=()=>{
-  let t=now(),h=nextHol(7),nt=night()?' mrnt':'',n=leftToday(),e=coming().find(o=>o.d>t||!o.x.time||o.x.time>=new Date().toTimeString().slice(0,5)),td=show('todos')?S.todos.filter(x=>!x.done&&x.date&&x.date<=t).sort(byTodo):[],hb=show('habits')?S.habits.filter(x=>habitOn(x,t)&&!habitDone(x,t)):[],l=[...td.map(todoRow),...hb.map(habitRow)],[x,y,w,q]=RC,hr=new Date().getHours();
+  let t=now(),h=nextHol(7),nt=night()?' mrnt':'',n=leftToday(),e=next111(),td=show('todos')?S.todos.filter(x=>!x.done&&x.date&&x.date<=t).sort(byTodo):[],hb=show('habits')?S.habits.filter(x=>habitOn(x,t)&&!habitDone(x,t)):[],l=[...td.map(todoRow),...hb.map(habitRow)],[x,y,w,q]=RC,hr=new Date().getHours();
   let spot=Object.keys(LB).sort((a,b)=>ROOM.b[b][2]*ROOM.b[b][3]-ROOM.b[a][2]*ROOM.b[a][3]).map(r=>{let [a,b,c,d]=ROOM.b[r],[dx,dy,un]=LB[r],k=count(r);return `<button class="mro${un?' mrun':''}" data-a="room" data-r="${r}" style="left:${a}%;top:${b}%;width:${c}%;height:${d}%"><span style="--dx:${dx};--dy:${dy}">${R[r].n}${k?`<b>${k>99?'99+':k}</b>`:''}</span></button>`}).join('');
   return hero(md(t))+`<div class="spsky${nt}"${FR&&q4On()?` style="background:${q4Bg()};${q4Sv()}"`:''}></div><div class="mrg"><small>${md(t).replace(/ \((.)\)/,' $1요일')}${h?` · ${h[0]?`${h[1]} ${h[0]}일 전`:h[1]}`:''}</small><h1 id="say">${hr<5||hr>=22?'오늘도 수고했어요':hr<11?'좋은 아침이에요':hr<18?'오늘은 뭐부터 할까요?':'오늘 하루 어땠어요?'}</h1><button class="mrn" data-a="go" data-r="today">${n?`오늘 <b>${n}개</b> 남았어요`:'오늘 할 일을 다 했어요'}${CHEV}</button></div>
   ${FR&&q4On()?q4Room():`<div class="mroom${nt}${n?'':' mrup'}"><div class="mrm"><img src="${FR?frSrc(room3(),nt):`room${nt?'-n':''}.webp`}" width="1240" height="1200" alt="" draggable="false"><i class="mrc" style="left:${x/12.4}%;top:${y/12}%;width:${w/12.4}%;height:${q/12}%"></i>${date(ROOM.m,'1240 1200')}</div><button class="mro pet" id="pet" data-a="cat" aria-label="고양이 쓰다듬기" style="left:13%;top:39%;width:16%;height:22%"></button>${spot}${FR?frLamp():''}</div>`}
   <section class="card"><h2>모든 메뉴</h2><div class="g5">${ord(MENU).slice(0,U.mx?99:10).map(r=>B.tile(r)).join('')}</div><button class="gm ${U.mx?'x':'d'}" data-a="mmore" aria-expanded="${!!U.mx}"><span>${U.mx?'접기':'메뉴 더보기'}</span>${CHEV}</button></section>
-  <button class="mrx" data-a="go" data-r="events">${B.icon('events',46)}<span><small>다음 일정</small><b>${e?esc(e.x.title):'아직 없어요'}</b>${e?`${e.d<=t?'오늘':when(e.d)} ${e.x.time?tm(e.x.time):'하루 종일'}`:'일정을 적어 보세요'}</span>${CHEV}</button>
+  <button class="mrx" data-a="go" data-r="${e?e.k:'events'}">${B.icon(e?e.k:'events',46)}<span><small>${nm111(e)}</small><b>${e?esc(e.x.title):'아직 없어요'}</b>${e?say111(e):'일정이나 할 일을 적어 보세요'}</span>${CHEV}</button>
   <section class="card mrl"><h2>오늘 챙길 일<button class="mr" data-a="go" data-r="today">더보기${CHEV}</button></h2>${l.slice(0,5).join('')||'<p class="empty">남은 일이 없어요. 고양이도 일어났어요!</p>'}</section>`};
 /* 화면을 옮겼을 때만 그 자리로 한 번 다가가요 */
 let lr='',after=()=>{tint();let k=[U.r,U.todo,U.rec].join();if(k!==lr){let i=$('.mrp i');if(i&&POP())an(i,[{transform:'scale(1.14)'},{transform:'none'}],{duration:380})}lr=k};
@@ -3897,11 +3897,11 @@ let sideBtns=t=>{let h=show('habits')?S.habits.filter(x=>habitOn(x,t)):[],d=h.fi
   return `<div class="gbs l">${gb('set','data-a="go" data-r="set"',icSrcOf('set'),'설정')}${off('habits')?'':gb('hab','data-a="go" data-r="habits"',icSrcOf('habits'),'습관',h.length?`<u${d===h.length?' class="ok"':''}>${d}/${h.length}</u>`:'')}</div><div class="gbs r">${gb('doll','data-a="pickd" aria-haspopup="dialog"',`p-h-${nx}.webp`,'인형')}${gb('th','data-a="pickt" aria-haspopup="dialog"','p-i-palette.webp','테마')}</div>`};
 /* 첫 화면 : 모든 메뉴(한 줄에 다섯), 다음 일정, 오늘 챙길 일, 날씨(wxDraw 가 맨 아래에 붙여요) */
 let home=()=>{
-  let t=now(),h=nextHol(7),hr=new Date().getHours(),e=coming().find(o=>o.d>t||!o.x.time||o.x.time>=new Date().toTimeString().slice(0,5)),
+  let t=now(),h=nextHol(7),hr=new Date().getHours(),e=next111(),
   td=show('todos')?S.todos.filter(x=>!x.done&&x.date&&x.date<=t).sort(byTodo):[],hb=show('habits')?S.habits.filter(x=>habitOn(x,t)&&!habitDone(x,t)):[],l=[...td.map(todoRow),...hb.map(habitRow)],n=l.length,m=ord(MENU);
   return `<header class="hero t-all"><div class="hin"><div class="plh"><small>${md(t).replace(/ \((.)\)/,' $1요일')}${h?` · ${h[0]?`${h[1]} ${h[0]}일 전`:h[1]}`:''}</small><h1 id="say">${hr<5||hr>=22?'오늘도 수고했어요':hr<11?'좋은 아침이에요':hr<18?'오늘은 뭐부터 할까요?':'오늘 하루 어땠어요?'}</h1><button class="pln" data-a="go" data-r="today">${n?`오늘 <b>${n}개</b> 남았어요`:'오늘 할 일을 다 했어요'}${CHEV}</button></div><div class="plt"><button class="menu" data-a="go" data-r="find" aria-label="모든 기록에서 찾기">${SVG(LENS,20)}</button>${burger()}</div><button class="pet" id="pet" data-a="poke" aria-label="인형 콕 누르기">${haru(night()?'sleep':'hi')}</button>${sideBtns(t)}</div></header><div class="body">
   <section class="card"><h2>모든 메뉴</h2><div class="g5">${m.slice(0,U.mx?99:10).map(tile).join('')}</div>${m.length>10?`<button class="gm ${U.mx?'x':'d'}" data-a="mmore" aria-expanded="${!!U.mx}"><span>${U.mx?'접기':'메뉴 더보기'}</span>${CHEV}</button>`:''}</section>
-  <button class="plx" data-a="go" data-r="events">${icon('events',46)}<span><small>다음 일정</small><b>${e?esc(e.x.title):'아직 없어요'}</b>${e?`${e.d<=t?'오늘':when(e.d)} ${e.x.time?tm(e.x.time):'하루 종일'}`:'일정을 적어 보세요'}</span>${CHEV}</button>
+  <button class="plx" data-a="go" data-r="${e?e.k:'events'}">${icon(e?e.k:'events',46)}<span><small>${nm111(e)}</small><b>${e?esc(e.x.title):'아직 없어요'}</b>${e?say111(e):'일정이나 할 일을 적어 보세요'}</span>${CHEV}</button>
   <section class="card pll"><h2>오늘 챙길 일<button class="mr" data-a="go" data-r="today">더보기${CHEV}</button></h2>${l.slice(0,5).join('')||'<p class="empty">남은 일이 없어요</p>'}</section>`};
 let legend=()=>`</div><div class="chips">${[['event','일정'],['job','공고문'],['ship','풀필먼트'],['todo','할 일'],['period','생리 주기'],['hol','공휴일'],['water','물 주기']].map(([k,n])=>`<button data-a="hide" data-k="${k}" aria-pressed="${!U.hide[k]}" style="${U.hide[k]?'background:var(--chip);color:var(--sub)':`background:${k==='hol'?'#ffe3e3':k==='water'?'#dcf1ff':`var(--${k}-bg)`};color:${k==='water'?'#17609c':`var(--${k})`}`}">${n}</button>`).join('')}</div>`;
 let evs=e=>`background:var(--${e.c}-bg);color:var(--${e.c})`;
@@ -4107,6 +4107,11 @@ let em=(late,t)=>`<em style="font-style:normal" class="${late?'late':''}">${t}</
 let todoRow=x=>{let late=x.date&&x.date<now()&&!x.done;return row('todos',x,mdot([...(x.done?doneSub(x):[x.date?em(late,when(x.date)):'',tm(x.time),REP[x.repeat]]),esc((x.memo||'').split('\n')[0])]),'',(ug6(x)?UG6:'')+(x.date>now()&&!x.done?ddC(x.date):'')+bell('todos',x)+check('todo',x.id,x.done,x.title),(x.done?'done ':'')+'tr101')};
 let habitRow=x=>{let ds='',t=now();for(let i=6;i>=0;i--){let d=plus(t,-i),on=habitDone(x,d);ds+=`<i class="${on||x.id==='water'||habitOn(x,d)?'':'off'}${on&&!i&&justNow===x.id+t?'pop':''}">${on?K.stamp:W[D(d).getDay()]}</i>`}let n=streak(x),wt=x.id==='water'&&dueW()&&!habitDone(x,t);return sw('habits',x.id,`<div class="row">${check('habit',x.id,habitDone(x,t),x.title,t)}<button class="tx" data-a="edit" data-k="habits" data-id="${esc(x.id)}"><b>${esc(x.title)}</b><span class="stamps" role="img" aria-label="최근 7일 중 ${[0,1,2,3,4,5,6].filter(i=>habitDone(x,plus(t,-i))).length}일 완료">${ds}</span></button>${n||wt?`<span class="tag" style="${K.tag}">${wt?'줄 차례':n+'일째'}</span>`:''}</div>`)};
 let justNow='';
+/* 같은 날이면 시간이 있는 것이 먼저, 그다음 하루 종일 일정, 시간 없는 할 일 */
+let next111=()=>{let t=now(),c=new Date().toTimeString().slice(0,5),ok=(d,h)=>d>t||!h||h>=c,
+  l=[...coming().filter(o=>ok(o.d,o.x.time)).map(o=>({k:'events',x:o.x,d:o.d<t?t:o.d,h:o.d<t?'98':o.x.time||'98'})),...(show('todos')?S.todos.filter(x=>!x.done&&x.date&&x.date>=t&&ok(x.date,x.time)).map(x=>({k:'todos',x,d:x.date,h:x.time||'99'})):[])];
+  return l.sort((a,b)=>a.d+a.h<b.d+b.h?-1:a.d+a.h>b.d+b.h?1:0)[0]};
+let say111=e=>`${when(e.d)}${e.x.time?' '+tm(e.x.time):e.k==='events'?' 하루 종일':''}`,nm111=e=>e&&e.k==='todos'?'다음 할 일':'다음 일정';
 let byTodo=(a,b)=>((a.date||'9')+(a.time||'99')<(b.date||'9')+(b.time||'99')?-1:1);
 let byPin=(a,b)=>(!!b.pin-!!a.pin)||b.at-a.at;
 let nextOcc=(e,on)=>{if(!e.repeat)return e.date;let n=on&&e.end>e.date?diff(e.date,e.end):0,d=plus(now(),-n);if(e.date>d)d=e.date;for(let i=0;i<1500;i++,d=plus(d,1))if(occurs(e,d))return d;return e.date};
@@ -6797,7 +6802,7 @@ addEventListener('pointerdown',e=>{if(!modal())return;trace('누름',trEl(e.targ
   setTimeout(()=>{removeEventListener('pointermove',m,true);if(mv||pressed||tapped!==n||layN!==l||!modal())return;dead=[...dead.filter(q=>at-q<9000),at];if(dead.length>=2)stuck()},900)},true);
 addEventListener('click',alive,true);
 /* 앱 관리에서 기록 복사하기 */
-A.trcopy=async()=>{let t=`하루 v110 ${SK} ${isPhone()?'phone':'pc'} ${icAlone()?'app':'web'}\n${navigator.userAgent}\n`+TR.join('\n');try{await navigator.clipboard.writeText(t);toast('복사했어요. 대화창에 붙여 넣어 주세요')}catch(e){toast('복사하지 못했어요')}};
+A.trcopy=async()=>{let t=`하루 v111 ${SK} ${isPhone()?'phone':'pc'} ${icAlone()?'app':'web'}\n${navigator.userAgent}\n`+TR.join('\n');try{await navigator.clipboard.writeText(t);toast('복사했어요. 대화창에 붙여 넣어 주세요')}catch(e){toast('복사하지 못했어요')}};
 /* ===== 버전 84 : 빠른 추가를 한곳에, 달력 정리 ===== */
 let CLIP='<rect x="5.500" y="5" width="13" height="15.500" rx="3"/><path d="M9 5.200a3 2.200 0 0 1 6 0M12 10v6M9.300 13.400L12 16l2.700-2.600"/>',FLT='<path d="M4 7.500h8.500M17.500 7.500H20M4 16.500h2.500M11.500 16.500H20"/><circle cx="15" cy="7.500" r="2.500"/><circle cx="9" cy="16.500" r="2.500"/>';
 /* 제목 옆 동그란 추가 단추. 달력으로 보고 있으면 고른 날짜로 적어요 */
